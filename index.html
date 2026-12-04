@@ -37,10 +37,10 @@ footer{margin-top:34px;font-size:12px;color:rgba(255,255,255,.68)}
 </main>
 <script>
 /* لإضافة فعالية أو فتحها: عدّل هذه القائمة فقط. status: "open" تفتح، "soon" ترقبوا، "closed" تُخفى */
-var T={h1:["فعاليات أولياء الأمور","Parent Events"],school:["أكاديمية نهضة العالمية","Nahda International Academy"],hint:["اختر الفعالية للمشاركة","Choose an event to take part"],foot:["مشاركتكم تمنح أبناءكم نقاطاً مكافأة","Your participation earns your children bonus points"],lang:["English","عربي"],title:["أكاديمية نهضة · فعاليات أولياء الأمور","Nahda Academy · Parent Events"]};
+var T={h1:["فعاليات أولياء الأمور","Parent Events"],school:["أكاديمية نهضة العالمية","Nahda International Academy"],hint:["اختاروا الفعالية للمشاركة","Choose an event to take part in"],foot:["مشاركتكم تمنح أبناءكم نقاطاً مكافأة","Your participation earns your children bonus points"],lang:["English","عربي"],title:["أكاديمية نهضة · فعاليات أولياء الأمور","Nahda Academy · Parent Events"]};
 var EVENTS=[
- {id:"arabic-day",status:"open",icon:"ض",title:["يوم اللغة العربية","Arabic Language Day"],desc:["مسابقة أو استبيان · ديسمبر 2026","A quiz or a survey · December 2026"],tag:["متاح الآن","Open now"]},
- {id:"sports-day",status:"soon",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>',title:["ترقبوا اليوم الرياضي","Coming soon: Sports Day"],desc:["تُفتح المشاركة في يوم الفعالية","Opens on the day of the event"],tag:["قريباً","Soon"]}
+ {id:"arabic-day",status:"open",icon:"ض",title:["يوم اللغة العربية","Arabic Language Day"],desc:["مسابقة واستبيان · ديسمبر 2026","A quiz and a survey · December\u00a02026"],tag:["متاح الآن","Open now"]},
+ {id:"sports-day",status:"soon",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>',title:["ترقبوا اليوم الرياضي","Coming soon: Sports Day"],desc:["تُفتح المشاركة في يوم الفعالية","Opens on the day of the event"],tag:["قريباً","Coming soon"]}
 ];
 var L=0;try{L=localStorage.getItem("nv_lang")==="en"?1:0;}catch(e){}
 var box=document.getElementById("events");

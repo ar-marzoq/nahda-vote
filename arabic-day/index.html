@@ -105,6 +105,11 @@ textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227
 .topbtn{position:fixed;top:max(10px,env(safe-area-inset-top));z-index:50;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;text-decoration:none;background:#2a0817;border:1px solid rgba(227,210,170,.4);padding:0 15px;border-radius:22px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
 .wrap{padding-top:calc(max(10px,env(safe-area-inset-top)) + 62px)}
 body.inq #back{display:none}
+body::before{content:'';position:fixed;left:0;right:0;top:0;height:calc(max(10px,env(safe-area-inset-top)) + 58px);background:linear-gradient(#1a0510 0%,rgba(26,5,16,.92) 70%,rgba(26,5,16,0));z-index:40;pointer-events:none}
+input,select,textarea{scroll-margin-top:100px}
+button,input,select,textarea{font-family:inherit}
+.mean{font-size:15px;font-style:italic;color:rgba(255,255,255,.75);text-align:center;margin-top:8px;line-height:1.6}
+.word.ar{word-break:normal}
 .rm,.qback{min-height:44px}
 .foot{color:rgba(255,255,255,.68)!important}
 .star{color:rgba(227,210,170,.6)!important}.star.on{color:#F0C46A!important}
@@ -143,7 +148,7 @@ input.bad,select.bad{border-color:#ffb4a8}
  <section class="scr" id="s-form">
   <div class="h2" data-t="yourInfo"></div>
   <div class="sub" data-t="onceOnly"></div>
-  <label for="f-parent" data-t="parentName"></label><input id="f-parent" autocomplete="name" maxlength="60">
+  <label for="f-parent" data-t="parentName"></label><input id="f-parent" autocomplete="name" maxlength="60" dir="auto">
   <label for="f-phone" data-t="parentPhone"></label><input id="f-phone" type="tel" inputmode="numeric" placeholder="05XXXXXXXX" maxlength="20">
   <div id="kids"></div>
   <button class="add" id="add" data-t="addKid"></button>
@@ -179,10 +184,10 @@ window.SB_URL="https://ttbzddqkiwzvwxzqkplm.supabase.co";window.SB_KEY="sb_publi
 const T={
  back:{ar:'→ الفعاليات',en:'← Events'}, langBtn:{ar:'English',en:'عربي'},
  kick:{ar:'اليوم العالمي للغة العربية · لأولياء الأمور',en:'World Arabic Language Day · For Parents'},
- lead:{ar:'شاركونا الاحتفال بلغتنا الجميلة:<br><b>المسابقة</b> في بداية الحفل، و<b>الاستبيان</b> في نهايته،<br>ولكلٍّ منهما 5 نقاط مكافأة لكل ابن.',en:'Join us in celebrating our beautiful language:<br><b>the quiz</b> at the start of the event and <b>the survey</b> at the end,<br>each worth 5 bonus points per child.'},
- quiz:{ar:'المسابقة',en:'The Quiz'}, survey:{ar:'الاستبيان',en:'The Survey'},
- quizPrize:{ar:'في البداية · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر',en:'At the start · <strong>5 points</strong> per child<br>for 4 or more correct answers'},
- surveyPrize:{ar:'في النهاية · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله',en:'At the end · <strong>5 points</strong> per child<br>when completed'},
+ lead:{ar:'شاركونا الاحتفال بلغتنا الجميلة:<br><b>المسابقة</b> في بداية الحفل، و<b>الاستبيان</b> في نهايته،<br>ولكلٍّ منهما 5 نقاط مكافأة لكل ابن.',en:'Join us in celebrating our beautiful language: <b>the quiz</b> at the start of the event and <b>the survey</b> at the end, each worth 5&nbsp;bonus&nbsp;points per&nbsp;child.'},
+ quiz:{ar:'المسابقة',en:'Quiz'}, survey:{ar:'الاستبيان',en:'Survey'},
+ quizPrize:{ar:'في البداية · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر',en:'At the start · <strong>5&nbsp;points</strong> per&nbsp;child for 4 or more correct answers'},
+ surveyPrize:{ar:'في النهاية · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله',en:'At the end · <strong>5&nbsp;points</strong> per&nbsp;child when completed'},
  start:{ar:'ابدأ',en:'Start'},
  yourInfo:{ar:'بياناتكم',en:'Your details'}, onceOnly:{ar:'مرة واحدة فقط، لنرصد النقاط باسم كل ابن',en:'Just once, so we can record the points for each child'},
  parentName:{ar:'اسم ولي الأمر',en:'Parent’s name'}, parentPhone:{ar:'رقم جوال ولي الأمر',en:'Parent’s mobile number'},
@@ -193,9 +198,9 @@ const T={
  grade:{ar:'الصف',en:'Year'}, choose:{ar:'اختاروا',en:'Select'},
  eParent:{ar:'اكتبوا اسم ولي الأمر',en:'Please enter the parent’s name'},
  ePhone:{ar:'اكتبوا رقم جوال سعودي صحيحاً مثل 05XXXXXXXX',en:'Please enter a valid Saudi mobile number, e.g. 05XXXXXXXX'},
- eKid:{ar:n=>'اكتبوا اسم '+n+' كاملاً',en:n=>'Please enter the '+n.toLowerCase()+'’s full name'},
+ eKid:{ar:n=>'اكتبوا اسم '+n+' كاملاً',en:n=>'Please enter the '+n.toLowerCase()+'’s full name (three names)'},
  eGrade:{ar:n=>'اختاروا صف '+n,en:n=>'Please select the '+n.toLowerCase()+'’s year'},
- pickOne:{ar:'اختاروا النشاط',en:'Choose the activity'}, kids:{ar:'الأبناء: ',en:'Children: '},
+ pickOne:{ar:'اختاروا النشاط',en:'Choose the activity'}, kids:{ar:'الأبناء: ',en:'Children: '},kid1:{ar:'الابن: ',en:'Child: '},
  quizDesc:{ar:'في بداية الحفل · 7 أسئلة عن العربية',en:'At the start of the event · 7 questions about Arabic'},
  quizPts:{ar:'5 نقاط لكل ابن عند 4 إجابات صحيحة أو أكثر',en:'5 points per child for 4 or more correct answers'},
  surveyDesc:{ar:'في نهاية الحفل · رأيكم يهمنا',en:'At the end of the event · Your opinion matters'},
@@ -206,13 +211,13 @@ const T={
  thanksDone:{ar:'شكراً لكم! سُجّلت مشاركتكم.',en:'Thank you! Your participation has been recorded.'},
  sending:{ar:'نرسل إجاباتكم…',en:'Sending your answers…'},
  weak:{ar:'ضعيف',en:'Poor'}, excellent:{ar:'ممتاز',en:'Excellent'}, of5:{ar:' من 5',en:' of 5'},
- next:{ar:'التالي',en:'Next'}, writeHere:{ar:'اكتبوا هنا…',en:'Write here…'}, sendSurvey:{ar:'إرسال الاستبيان',en:'Submit the survey'},
+ next:{ar:'التالي',en:'Next'}, writeHere:{ar:'اكتبوا هنا…',en:'Write here…'}, sendSurvey:{ar:'إرسال الاستبيان',en:'Submit survey'},
  prev:{ar:'→ السابق',en:'← Previous'},
  great:{ar:'أحسنتم! معرفتكم بلغة الضاد مميزة.',en:'Well done! Your knowledge of Arabic is impressive.'},
  thanksPart:{ar:'شكراً لمشاركتكم! كل عام ولغتنا بخير.',en:'Thank you for taking part! Happy Arabic Language Day.'},
  thanks:{ar:'شكراً لكم',en:'Thank you'}, helps:{ar:'رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.',en:'Your feedback helps us serve your children better.'},
  bonus:{ar:p=>p+' نقاط مكافأة',en:p=>p+' bonus points'},
- forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'لـ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>'for '+n.join(' and ')+(m>1?' (each)':'')},
+ forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'للابن: ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>(m>1?'each for ':'for ')+(m>2?n.slice(0,-1).join(', ')+' and '+n[m-1]:n.join(' and '))},
  need4:{ar:'مكافأة المسابقة تحتاج 4 إجابات صحيحة. ولا تنسوا الاستبيان في نهاية الحفل، وله 5 نقاط لكل ابن.',en:'The quiz reward needs 4 correct answers. Don’t miss the survey at the end of the event — it is worth 5 points per child.'},
  gotPts:{ar:'سُجّل رأيكم، وقد سبق تسجيل نقاط الاستبيان لأبنائكم.',en:'Your feedback has been recorded; your children’s survey points were already registered.'},
  backHub:{ar:'العودة إلى الأنشطة',en:'Back to activities'},
@@ -220,7 +225,7 @@ const T={
  eDupKid:{ar:'اسم الابن مكرر في النموذج',en:'The same child is entered twice'},
  invT:{ar:'تحقّقوا من البيانات',en:'Please check your details'},invM:{ar:'بعض البيانات غير صحيحة، ارجعوا إلى النموذج وصحّحوها.',en:'Some details are not valid. Please go back and correct them.'},back2form:{ar:'العودة إلى البيانات',en:'Back to my details'},
  limT:{ar:'محاولات كثيرة',en:'Too many attempts'},limM:{ar:'تجاوزتم عدد المحاولات المسموح لهذا الرقم، حاولوا بعد ساعة.',en:'Too many submissions from this number. Please try again in an hour.'},
- already:{ar:n=>'سبق تسجيل مشاركة لـ: '+n.join('، ')+'، فلم تُضف نقاط جديدة.',en:n=>'Already took part: '+n.join(', ')+', so no new points were added for them.'},
+ already:{ar:n=>'سبق تسجيل مشاركة لـ: '+n.join('، ')+'، فلم تُضف نقاط جديدة.',en:n=>'Already taken part: '+n.join(', ')+'. No new points were added for them.'},
  dupT:{ar:'شاركتم من قبل',en:'You have already taken part'},
  dupM:{ar:'سبق تسجيل هذه المشاركة، والمشاركة في كل نشاط مرة واحدة. شكراً لكم!',en:'This participation has already been recorded; each activity can be done once. Thank you!'},
  closedT:{ar:'انتهت المشاركة',en:'Participation has closed'}, closedM:{ar:'شكراً لاهتمامكم، انتهى وقت المشاركة.',en:'Thank you for your interest; the participation period has ended.'},
@@ -237,17 +242,17 @@ const QUIZ=[
  {w:'1973',q:'لماذا اختير هذا اليوم؟ في 18 ديسمبر 1973:',qe:'Why was this day chosen? On 18 December 1973:',o:['اعتمدت الأمم المتحدة العربية لغةً رسمية','تأسست جامعة الدول العربية في القاهرة','طُبع أول معجم عربي حديث كامل','افتُتحت أول جامعة عربية حديثة'],oe:['The UN adopted Arabic as an official language','The Arab League was founded in Cairo','The first complete modern Arabic dictionary was printed','The first modern Arab university opened']},
  {w:'الأمم المتحدة',we:'United Nations',q:'كم عدد اللغات الرسمية فيها، والعربية واحدة منها؟',qe:'How many official languages does it have, Arabic being one of them?',o:['6','4','8','10']},
  {w:'أ ب ت ث',q:'كم عدد حروف الهجاء العربية؟',qe:'How many letters are in the Arabic alphabet?',o:['28','24','26','32']},
- {w:'لُغَةُ الـ…',q:'تُلقَّب العربية بلغة:',qe:'Arabic is nicknamed “the language of…”',o:['الضاد','الظاء','العين','الحاء'],oe:['Ḍād (ض)','Ẓāʾ (ظ)','ʿAyn (ع)','Ḥāʾ (ح)']},
- {w:'قُرْآنًا عَرَبِيًّا',q:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ في أي سورة؟',qe:'In which surah is this verse? ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ “We have sent it down as an Arabic Qur’an so that you may understand.”',o:['يوسف','البقرة','الكهف','مريم'],oe:['Yusuf','Al-Baqarah','Al-Kahf','Maryam']},
- {w:'كِتابُ العَيْن',we:'Kitab al-ʿAyn',q:'أول معجم عربي شامل… من صاحبه؟',qe:'The first comprehensive Arabic dictionary… who wrote it?',o:['الخليل بن أحمد الفراهيدي','سيبويه','ابن منظور','الجاحظ'],oe:['Al-Khalil ibn Ahmad al-Farahidi','Sibawayh','Ibn Manzur','Al-Jahiz']}
+ {w:'لُغَةُ الـ…',q:'تُلقَّب العربية بلغة:',qe:'Arabic is nicknamed “the language of…”',o:['الضاد','الظاء','العين','الحاء'],oe:['Ḍād (ض)','Ẓā’ (ظ)','‘Ayn (ع)','Ḥā’ (ح)']},
+ {w:'قُرْآنًا عَرَبِيًّا',we:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾',q:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ في أيّ سورة وردت هذه الآية؟',qe:'In which surah does this verse appear?',me:'Meaning: “Indeed, We have sent it down as an Arabic Qur’an so that you may understand.”',o:['يوسف','البقرة','الكهف','مريم'],oe:['Yusuf','Al‑Baqarah','Al‑Kahf','Maryam']},
+ {w:'كِتابُ العَيْن',we:'Kitab al‑‘Ayn',q:'أول معجم عربي شامل… من صاحبه؟',qe:'The first comprehensive Arabic dictionary… who wrote it?',o:['الخليل بن أحمد الفراهيدي','سيبويه','ابن منظور','الجاحظ'],oe:['Al‑Khalil ibn Ahmad al‑Farahidi','Sibawayh','Ibn Manzur','Al‑Jahiz']}
 ];
 const SURVEY=[
  {t:'rate',w:'احتفالنا',we:'Our celebration',q:'ما تقييمكم لاحتفال المدرسة باليوم العالمي للغة العربية؟',qe:'How do you rate the school’s celebration of World Arabic Language Day?'},
  {t:'one',w:'في البيت',we:'At home',q:'كم يستخدم أبناؤكم العربية في البيت؟',qe:'How often do your children use Arabic at home?',o:['دائماً','غالباً','أحياناً','نادراً'],oe:['Always','Often','Sometimes','Rarely']},
  {t:'rate',w:'العربية في نهضة',we:'Arabic at Nahda',q:'ما مدى رضاكم عن تعليم اللغة العربية في المدرسة؟',qe:'How satisfied are you with Arabic teaching at the school?'},
- {t:'multi',w:'المهارات',we:'Skills',q:'ما المهارات التي يحتاج أبناؤكم دعماً فيها؟ اختاروا كل ما ينطبق',qe:'Which skills do your children need support in? Select all that apply',o:['القراءة','الكتابة والإملاء','المحادثة','القواعد','الخط','لا يحتاجون دعماً'],oe:['Reading','Writing & spelling','Speaking','Grammar','Handwriting','No support needed'],x:'لا يحتاجون دعماً'},
+ {t:'multi',w:'المهارات',we:'Skills',q:'ما المهارات التي يحتاج أبناؤكم دعماً فيها؟ (اختاروا كل ما ينطبق)',qe:'Which skills do your children need support in? (Select all that apply)',o:['القراءة','الكتابة والإملاء','المحادثة','القواعد','الخط','لا يحتاجون دعماً'],oe:['Reading','Writing & spelling','Speaking','Grammar','Handwriting','No support needed'],x:'لا يحتاجون دعماً'},
  {t:'one',w:'القراءة معاً',we:'Reading together',q:'كم مرة تقرؤون مع أبنائكم بالعربية؟',qe:'How often do you read in Arabic with your children?',o:['يومياً','أسبوعياً','شهرياً','نادراً'],oe:['Daily','Weekly','Monthly','Rarely']},
- {t:'multi',w:'أفكاركم',we:'Your ideas',q:'ما الأنشطة التي تقترحونها لتعزيز العربية؟ اختاروا كل ما ينطبق',qe:'Which activities would you suggest to strengthen Arabic? Select all that apply',o:['مسابقات قراءة','مسرح وإلقاء','نادي الخط العربي','رحلات ثقافية','مسابقات شعر','ورش للأسرة'],oe:['Reading competitions','Drama & public speaking','Arabic calligraphy club','Cultural trips','Poetry competitions','Family workshops']},
+ {t:'multi',w:'أفكاركم',we:'Your ideas',q:'ما الأنشطة التي تقترحونها لتعزيز العربية؟ (اختاروا كل ما ينطبق)',qe:'Which activities would you suggest to strengthen Arabic? (Select all that apply)',o:['مسابقات قراءة','مسرح وإلقاء','نادي الخط العربي','رحلات ثقافية','مسابقات شعر','ورش للأسرة'],oe:['Reading competitions','Drama & public speaking','Arabic calligraphy club','Cultural trips','Poetry competitions','Family workshops']},
  {t:'text',w:'كلمتكم',we:'Your words',q:'اقتراح أو ملاحظة (اختياري)',qe:'A suggestion or comment (optional)'}
 ];
 const lbl=(q,v)=>{if(LANG!=='en'||!q.oe)return v;const i=q.o.indexOf(v);return i<0?v:q.oe[i];};
@@ -277,7 +282,7 @@ $('go1').onclick=()=>show('s-form');
 const kidsBox=$('kids');
 function addKid(){const n=kidsBox.children.length;if(n>=3)return;
  const d=document.createElement('div');d.className='kid';
- d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl1"></label><input class="kn" maxlength="60"><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select>';
+ d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl1"></label><input class="kn" maxlength="60" dir="auto"><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select>';
  d.querySelector('.rm').onclick=()=>{d.remove();relabel();};kidsBox.appendChild(d);relabel();}
 function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=t('kidN')[i];const rm=k.querySelector('.rm');rm.textContent=t('remove');rm.style.display=i?'':'none';
   k.querySelector('.kl1').textContent=t('kidName');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kg option').textContent=t('choose');});
@@ -298,7 +303,7 @@ function validate(quiet){
 const hk=x=>{let h=5381;for(const c of 'ald:'+x)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};const DK='ald_done_v2',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
 const saveDone=()=>{try{const m=loadDone();m[hk(fam.phone.slice(-9))]=done;localStorage.setItem(DK,JSON.stringify(m));}catch(e){}};
 $('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;const sv=loadDone()[hk(f.phone.slice(-9))];done={quiz:!!(sv&&sv.quiz),survey:!!(sv&&sv.survey)};fillHub();show('s-hub');};
-function fillHub(){$('hub-kids').textContent=t('kids')+fam.children.map(k=>fname(k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
+function fillHub(){$('hub-kids').textContent=t(fam.children.length>1?'kids':'kid1')+fam.children.map(k=>fname(k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
  $('c-quiz').classList.toggle('done',done.quiz);$('c-survey').classList.toggle('done',done.survey);
  $('hub-note').textContent=done.survey?t('thanksDone'):done.quiz?t('surveyLeft'):t('oneOnly');}
 $('c-quiz').onclick=()=>{if(done.quiz)return;start('quiz');};
@@ -315,6 +320,7 @@ function render(){
  const wt=LANG==='en'&&q.we?q.we:q.w;
  const w=el('div','word'+(/[؀-ۿ]/.test(wt)?' ar':''),wt);if(wt.length>14)w.style.fontSize='clamp(30px,9vw,42px)';b.appendChild(w);
  b.appendChild(el('div','q',LANG==='en'?q.qe:q.q));
+ if(LANG==='en'&&q.me)b.appendChild(el('div','mean',q.me));
  const tp=mode==='quiz'?'one':q.t;
  if(tp==='one'){const os=el('div','opts');(mode==='quiz'?quizOrd[cur]:q.o).forEach((val,i)=>{const txt=lbl(q,val);const o=el('button','opt'+(txt.length>12?' long':''));
    o.innerHTML='<span class="k">'+(LANG==='en'?'ABCDEF':'أبجدهو')[i]+'</span><span class="t"></span>';o.querySelector('.t').textContent=txt;if(ans[cur]===val)o.classList.add('sel');
@@ -326,7 +332,7 @@ function render(){
    q.o.forEach(val=>{const c=el('button','chip'+(sel.has(val)?' on':''),lbl(q,val));c.dataset.v=val;c.onclick=()=>{if(sel.has(val))sel.delete(val);else{if(val===q.x)sel.clear();else sel.delete(q.x);sel.add(val);}
      [...os.children].forEach(x=>x.classList.toggle('on',sel.has(x.dataset.v)));nx.disabled=!sel.size;ans[cur]=q.o.filter(o=>sel.has(o));};os.appendChild(c);});
    nx.disabled=!sel.size;nx.onclick=()=>{ans[cur]=q.o.filter(o=>sel.has(o));advance();};b.appendChild(os);b.appendChild(nx);}
- if(tp==='text'){const ta=el('textarea');ta.maxLength=500;ta.placeholder=t('writeHere');ta.value=ans[cur]||'';ta.oninput=()=>{ans[cur]=ta.value;};const nx=el('button','btn next',t('sendSurvey'));
+ if(tp==='text'){const ta=el('textarea');ta.dir='auto';ta.maxLength=500;ta.placeholder=t('writeHere');ta.value=ans[cur]||'';ta.oninput=()=>{ans[cur]=ta.value;};const nx=el('button','btn next',t('sendSurvey'));
    nx.onclick=()=>{ans[cur]=ta.value.trim();submit();};b.appendChild(ta);b.appendChild(nx);}
  if(cur>0){const bk=el('button','qback',t('prev'));bk.onclick=()=>{cur--;render();};b.appendChild(bk);}
 }
@@ -344,9 +350,9 @@ function result(r,relang){lastRes=r;const s=$('s-res');s.innerHTML='';const add=
   if(mode==='quiz'){const sc=add('div','score');sc.innerHTML='<span id="cnt">'+(relang?r.score:0)+'</span><small> / '+r.total+'</small>';
    add('div','msg',r.eligible?t('great'):t('thanksPart'));}
   else{add('div','big',t('thanks'));add('div','msg',t('helps'));}
-  if(r.eligible){const st=add('div','stamp'+(relang?' go':''));st.innerHTML='<b></b><span></span>';st.querySelector('b').textContent=t('bonus',r.points);st.querySelector('span').textContent=t('forKids',r.awarded.map(first),r.awarded.length);}
+  if(r.eligible){const st=add('div','stamp'+(relang?' go':''));st.innerHTML='<b></b><span></span>';st.querySelector('b').textContent=t('bonus',r.points);st.querySelector('span').textContent=t('forKids',r.awarded.map(n=>'\u2068'+first(n)+'\u2069'),r.awarded.length);}
   else add('div','msg',mode==='quiz'?t('need4'):t('gotPts'));
-  if(r.already&&r.already.length)add('div','fine',t('already',r.already));
+  if(r.already&&r.already.length)add('div','fine',t('already',r.already.map(n=>'\u2068'+n+'\u2069')));
  }else if(r&&r.duplicate){add('div','big',t('dupT'));add('div','msg',t('dupM'));if(!done.quiz||!done.survey){const b=add('button','btn',t('backHub'));b.style.marginTop='30px';b.onclick=()=>{fillHub();show('s-hub');};}}
  else if(r&&r.invalid){add('div','big',t('invT'));add('div','msg',t('invM'));const b=add('button','btn',t('back2form'));b.style.marginTop='30px';b.onclick=()=>show('s-form');}
  else if(r&&r.limited){add('div','big',t('limT'));add('div','msg',t('limM'));}
