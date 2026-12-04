@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>يوم لغة الضاد · أكاديمية نهضة العالمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Kufi+Arabic:wght@800;900&family=Playfair+Display:ital,wght@1,700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#812146;--b:#E3D2AA;--o:#CF8044;--s:#99DAEE;--bg:#1a0510}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:#fff;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden}
+#fx{position:fixed;inset:0;width:100%;height:100%;
+ background:radial-gradient(ellipse 120% 80% at 50% 20%,#6d1a3b 0%,#3b0c21 45%,#14030a 100%)}
+#app{position:fixed;inset:0;overflow-y:auto;display:flex;justify-content:center}
+.wrap{width:100%;max-width:560px;min-height:100%;padding:max(28px,env(safe-area-inset-top)) 22px 34px;display:flex;flex-direction:column}
+.scr{display:none;flex:1;flex-direction:column}
+.scr.on{display:flex}
+.in>*{opacity:0;transform:translateY(22px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.in>*:nth-child(1){animation-delay:.05s}.in>*:nth-child(2){animation-delay:.18s}.in>*:nth-child(3){animation-delay:.31s}
+.in>*:nth-child(4){animation-delay:.44s}.in>*:nth-child(5){animation-delay:.57s}.in>*:nth-child(6){animation-delay:.7s}.in>*:nth-child(7){animation-delay:.83s}
+@keyframes up{to{opacity:1;transform:none}}
+.logo{width:154px;height:112px;margin:8px auto 0;display:block}
+.kick{font-family:'Noto Kufi Arabic';font-weight:800;font-size:14px;color:var(--o);text-align:center;letter-spacing:0;margin-top:26px}
+h1{font-family:'Noto Kufi Arabic';font-weight:900;font-size:clamp(40px,12vw,60px);line-height:1.35;text-align:center;color:var(--b);margin-top:6px;
+ background:linear-gradient(180deg,#fff 0%,var(--b) 60%,#c9a96a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.08em 0 .14em}
+.en{font-family:'Playfair Display';font-style:italic;font-weight:700;color:var(--s);text-align:center;direction:ltr;font-size:20px}
+.lead{font-size:17px;line-height:1.9;color:rgba(255,255,255,.88);text-align:center;margin-top:22px}
+.prize{margin:24px auto 0;border:2px dashed rgba(227,210,170,.7);border-radius:22px;padding:16px 18px;text-align:center;background:rgba(0,0,0,.25);max-width:420px}
+.prize b{display:block;font-family:'Noto Kufi Arabic';font-weight:900;font-size:24px;color:#fff}
+.prize span{font-size:14px;color:rgba(227,210,170,.85)}
+.btn{margin-top:auto;display:block;width:100%;border:0;border-radius:18px;padding:17px 20px;font:800 20px 'Noto Kufi Arabic';color:#26070f;
+ background:linear-gradient(180deg,#f3e3bd,var(--b));box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.12);cursor:pointer}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.45}
+.spacer{flex:1;min-height:26px}
+.fine{font-size:12.5px;color:rgba(255,255,255,.55);text-align:center;margin-top:14px;line-height:1.7}
+/* form */
+.h2{font-family:'Noto Kufi Arabic';font-weight:900;font-size:28px;color:var(--b);line-height:1.5;margin-top:16px}
+.sub{color:rgba(255,255,255,.75);font-size:15px;margin-top:4px}
+label{display:block;font-size:14px;color:rgba(227,210,170,.9);margin:18px 0 7px}
+input,select{width:100%;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:14px;padding:14px 15px;font:600 17px 'IBM Plex Sans Arabic';outline:none}
+input:focus,select:focus{border-color:var(--b);background:rgba(0,0,0,.45)}
+select option{color:#000}
+.row{display:flex;gap:12px}.row>div{flex:1}
+input[type=tel]{direction:ltr;text-align:right}
+.err{color:#ffb4a8;font-size:14px;min-height:22px;margin-top:12px}
+/* question */
+.top{display:flex;align-items:center;gap:12px;margin-top:4px}
+.qn{direction:ltr;font-family:'Noto Kufi Arabic';font-weight:900;font-size:15px;color:var(--o);white-space:nowrap}
+.route{flex:1;display:flex;gap:5px;direction:rtl}
+.route i{flex:1;height:6px;border-radius:4px;background:rgba(227,210,170,.18);transition:background .4s}
+.route i.d{background:var(--b)}.route i.c{background:var(--o)}
+.word{margin-top:34px;text-align:center;font-family:'Playfair Display';font-style:italic;font-weight:700;font-size:clamp(46px,15vw,74px);color:var(--s);direction:ltr;line-height:1.15;text-shadow:0 0 40px rgba(153,218,238,.25)}
+.word.ar{font-family:'Scheherazade New';font-style:normal;color:#fff;font-size:clamp(40px,12vw,58px);direction:rtl}
+.q{font-size:20px;font-weight:600;line-height:1.8;text-align:center;margin-top:16px;color:#fff}
+.opts{display:grid;gap:12px;margin-top:26px}
+.opt{display:flex;align-items:center;gap:14px;border:1.5px solid rgba(227,210,170,.3);background:rgba(10,2,6,.45);border-radius:18px;padding:15px 16px;font:600 19px 'IBM Plex Sans Arabic';color:#fff;text-align:right;cursor:pointer;transition:all .25s}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 15px 'Noto Kufi Arabic';color:var(--b);border:1.5px solid rgba(227,210,170,.5)}
+.opt .t{font-family:'Scheherazade New','IBM Plex Sans Arabic';font-size:23px;line-height:1.4}
+.opt.long .t{font-family:'IBM Plex Sans Arabic';font-size:18px}
+.opt.sel{border-color:var(--b);background:rgba(227,210,170,.16);transform:scale(1.02);box-shadow:0 0 0 4px rgba(227,210,170,.12)}
+.opt.sel .k{background:var(--b);color:#26070f}
+.opts.lock .opt:not(.sel){opacity:.35}
+.qback{margin-top:18px;background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic';cursor:pointer;align-self:center;padding:8px}
+/* sending & result */
+.orb{width:120px;height:120px;margin:22vh auto 0;border-radius:50%;border:3px solid rgba(227,210,170,.2);border-top-color:var(--b);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.score{margin-top:30px;text-align:center;font-family:'Noto Kufi Arabic';font-weight:900;font-size:110px;line-height:1.2;color:#fff;direction:ltr}
+.score small{font-size:40px;color:rgba(227,210,170,.7)}
+.stamp{margin:20px auto 0;width:min(320px,86%);border:4px solid var(--o);border-radius:24px;padding:16px 14px 18px;text-align:center;color:#fff;
+ transform:rotate(-5deg) scale(1.6);opacity:0;background:rgba(207,128,68,.12)}
+.in>.stamp:not(.go){animation:none}
+.stamp.go{animation:stamp .55s cubic-bezier(.3,1.6,.5,1) .9s forwards}
+@keyframes stamp{to{transform:rotate(-5deg) scale(1);opacity:1}}
+.stamp b{display:block;font-family:'Noto Kufi Arabic';font-weight:900;font-size:30px;color:var(--o)}
+.stamp span{font-size:16px;line-height:1.8}
+.msg{text-align:center;font-size:17px;line-height:1.9;color:rgba(255,255,255,.88);margin-top:22px}
+.big{font-family:'Noto Kufi Arabic';font-weight:900;font-size:30px;color:var(--b);text-align:center;margin-top:18vh;line-height:1.6}
+.foot{margin-top:28px;text-align:center;font-size:12px;color:rgba(255,255,255,.45)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.duo .prize{margin:0;padding:14px 10px}.duo .prize b{font-size:21px}.duo .prize span{font-size:13px;line-height:1.7}.duo strong{color:#fff}
+.kid{margin-top:18px;border:1px solid rgba(227,210,170,.22);border-radius:18px;padding:4px 14px 16px;background:rgba(0,0,0,.18)}
+.kh{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.kt{font-family:'Noto Kufi Arabic';font-weight:800;font-size:15px;color:var(--o)}
+.rm{background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic';padding:8px;cursor:pointer}
+.kid label{margin-top:10px}
+.add{margin-top:14px;width:100%;border:1.5px dashed rgba(227,210,170,.55);background:none;color:var(--b);border-radius:16px;padding:14px;font:800 16px 'Noto Kufi Arabic';cursor:pointer}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;text-align:right;width:100%;margin-top:18px;border:1.5px solid rgba(227,210,170,.4);border-radius:24px;padding:22px 20px;color:#fff;cursor:pointer;
+ background:linear-gradient(160deg,rgba(129,33,70,.55),rgba(20,4,10,.6));box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.card .ct{font-family:'Noto Kufi Arabic';font-weight:900;font-size:30px;color:var(--b);line-height:1.4}
+.card .cd{font-size:16px;color:rgba(255,255,255,.85)}
+.card .cp{font-size:14px;color:var(--o);font-weight:600}
+.card .badge{display:none;position:absolute;left:18px;top:20px;background:var(--b);color:#26070f;font:800 14px 'Noto Kufi Arabic';border-radius:30px;padding:5px 14px}
+.card.done{opacity:.6;cursor:default}.card.done .badge{display:block}
+.stars{display:flex;justify-content:center;gap:8px;margin-top:30px;direction:ltr}
+.star{width:56px;height:56px;border-radius:16px;border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:rgba(227,210,170,.35);font-size:30px;cursor:pointer;transition:all .2s}
+.star.on{color:#F0C46A;border-color:#F0C46A;background:rgba(240,196,106,.12)}
+.slab{display:flex;justify-content:space-between;max-width:320px;width:100%;margin:10px auto 0;font-size:13px;color:rgba(255,255,255,.55);direction:ltr}
+.slab span:first-child{order:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+.chip{border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:#fff;border-radius:40px;padding:12px 18px;font:600 16px 'IBM Plex Sans Arabic';cursor:pointer}
+.chip.on{background:var(--b);color:#26070f;border-color:var(--b)}
+textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic';resize:vertical;outline:none}
+.btn.next{margin-top:26px}
+</style></head><body>
+
+<canvas id="fx"></canvas>
+<div id="app"><div class="wrap">
+
+ <section class="scr on in" id="s-intro">
+  <img class="logo" alt="أكاديمية نهضة العالمية" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOcAAACoCAQAAACx8zESAAAK7klEQVR42u2de5KkKBCHf2P0UXDPAn0X7LNo3QXrLOpd3D/KNw9Rq6sRMitiZ2PGB/KRCSSZ8K8HSTzyFXj5JFhgJXqgC7e6/gWunQ3ywEqUh4wzdO0EgDaQCmTBNa1b4qzxE0Q5OOrQqyqj4UNMQjgJJwnhJCGcJISTcJIQThLCSUI4SQgn4SQhnAhznRS0fB2LKAiwQNZhSDvfABMoUBLOWGAiTaBZtDCTBJpFDDNBoFnUMJMDmkUOMzGgWfQwkwKaJQAzIaBZEjCTAZolAjMRoFkyMF9AFeGMBSYAiLg19L442QmY0WvonXGKk3eK4JIMCSeeKE7j7AhnePI4BVTgScY2FqBRw7z/ROUY0MhhxuBG8AcaPcw4nHx+QBOAGYsLfh9oEjDjWSBzA00EZkzL13agycCMK7jEDDQhmLGFfulAk4IZX2DmGmhiMGMMm56BnoEpCWeIQNtTMBWqey+fxZlB9sD3KZgCgLgz0FgTArsLkQ03BkrpuqYwldsCJZzmmKObAs2iNJzvCCC7JdDwcVZ4/FE04A2Bho6z+OWUeHc04O2AZsEHeP1tnO7NgGY0AIoJaEYwYwKaEcyYgIaPs/yFrJJoc1uy4HfvKgKA+RpjV4QzvM3Y1Onclpxw3j+FkOadEcOswk5XygjmIZg/pJ1XRYATTE/pw/7J/iX84nNUf1XKHuH/wi8ifwPQRGDeAed1oMnAvAfOa0ATgnkXnOeBJgXzPjjPAU0M5p1wHgeaHMx74TwGNEGYd8PpDzRJmPfD6Qc0UZh3xLkPNFmY98TpBpowzLvitANNGuZ9cZqBJg7zzjh1oMnDvDfONVCCiR7/+ntHGHDUAID2cmBW8cupTR+Ru+OcgcYfaZAEzncAjUIzYwn9el6MAqpigRlLJN8VoFVMhyrHYGyvmNwiHs2MK872jIZGBjOusOmjQKODGVsU/BGgVXww40tq8AUa1QAoxqHQkUFREaNmxppytKeh0cKMNYPMBTRimPEmBNqARg0z5vxOE9DIYcadrrsFGj3M2LOvl0ATgBl/Mv0INAmYcc479XlongbMNHCCzlEhIZwkhJOEcJIQTsJJQjhJCCcJ4SQhnISThHCSEE4SwklCOKOUL6oC/PVJMa94iXpniZ1BojaemCjBAHR4AOjp97e/cYuOZndTD9Uzy7/w8V/I2P61tNg/EpqjRo1v4zX58u5MU9xyUm4FFoUxm78oxGPhcq+cmxrfjgZRQEGBb42tnPbXYX3T931jVO87/bZfpII1tsppZk9sE8WnDZNU30wWnTkr63PAWd/08uQpLOsvuhPOfZisl8MPvWVk2y5scucwYxUAZbHp7xUGhRwVcCjEsl38H/PooxBgaqPLzL5qZjyIskZn2hRNTq1GeWyg9pn23kxvYye2eZO3NLZ+ZpYva0b/R7kwVX4FkR88vEqd2LdPLswSboPTt8904jxeFPnBQY2KeN6pTg6AVjiveYW+wY1+it+QB9qPvSuEPvPU7g1fiy5VWAcUT0dKj54PcuT+bbcuHPc9DYco146hzZEv2n/e+DTX14xfv7zGVCP1rtPAdVC06+5BZUvHPq/KcyJRLgYsa/GbYkjtfmUd+PS7/bbrixqt7L3zuAC2elpjPVSgMdSY3Nk7Vze2rG+sNanvvGvoO9V0GTswwTXP8MrZg9ij51PBuGcf0PSsZ9PzbPPaZgdn6fyiYzhHlwrv0bPhGdxZqtLR6NXmGnMts51mpew4ueUj/XGWDm3intOZLfbSWTVunDMeczmP4dwCbKwTpsZr3+r1lEsdHLNv62mFMwOmHqY70FW/fmO/Uww23eRQ6CbfJNvJwVxf301HJZ/x027dCFeGJWJTO52zZ/N3bpzb5dNZL19eTuDtoKCeHvmcvBLtjvcCYBpsDqFhVgjt5G3b3/9c9nS93XWfOdpw67kdGoZ09aNSokYBsbEL3fALfcUjD3G96dq8s/MavtsM4myilxuvFZMxqw55ZY8Yqt+W7gOlaY/GCj0sRoEZZnbd4eLLlVYLq5F7GM3UOL87ViX1jtkzNUq77eoOv2et7/UlE13vaSfTwNUQAHKUi0plC62pPHoCZryCTR/FAIiFqWYDzFHra0Nzqjaa7N8/jV+kVm+c1ySYh7Fllmur4dpqKhUz3FtYy868urbxHU+bG+HMgTJ7E93fl+akC+GsSG1S474OzhqSlw7asroR/vUuZxicTjJ+4SiauZVWp/oQd1/NLp7doBt+AUCgA0MBgday6tquBnHSYaY7pxPQ/eXrgSJbdkt/txGNdPSN4Um5MM61h5EH7SsU/jrHXnzG30ui0a1s0f+U3mfdm3ppPnmtJZ0Q+Fcw50AT5X3WvcubKz8Wl0E4jTBfbm+1szTmF79eeizYfeRHUfC4YYQf9Z1WY1teMLbltCJLxjaYoZC8MBSS07onD2EoRBMVULouCeEkIZwkhBNJ743AwAzhz50zgHgv8HcbUM0NIdZLTyi8/aH2J9mudj+VDWuvrfM611v5Zv7aeV1nCjk3v8OnNl9r1c9x9lRqwZSlMzRQOScB28BFZg1lZNoqZrkzwdgPfNxerTxCSt1h2tI5N/UL9ubaqiU3lJVb7mOaP6rUylDOOSrFsPOF3zEWgDiYndI6VvXm1UMBgRy5IyZQHoqiE8N/mUVjFASAGvVgcwSk8clyqKOnI0qgmyyXgLJcu14n7YzP+c8SWofVeU0tisU+JhI5Wvy8vEKlljnp0s5X3qc70vuYdjYWf43dMvj6XxpnWctNggJbOAW2+vGKvrBH5DOjr+hIThgzen2lJat1nU/XjHo9v35ZrXacbCiqK6r9Ck7XtWO5uGeKsLuszNu5p/q+531pbUSN9pzGcK0Pzm18/StbxdyQ5neU85OzSX1r5B4hy3LIYKqR78SBdyfd2x1qa2BGAaDGEy1ybWBhLutjKCs3BnD5hJMyCLR4OkoFYwykPLUMUKzulMjxsET8jVe+wnSK7UTlGy3EbiHEUNhqNyhfgkNCDn/iLeGTYgiHfHikBLAB/qushTFCr/bsf2vAuxG5v0BOdWLPYi2GmD6GAi0ellHHEzVylMPXdfOKSjkYCz6ZH5uxXRoMe19ii3XzM7b2PGs5lYp57JIgd8paeo6QZ1MqLXc0llEqc45smaEm1Krco3lXO7OCxrze+URhGUktFbxatEDpvFZMvwJ4U7DYY2GQxe7VvmV1j+PHEWQNTJqDk5HrxfAT1g7ogRYCfNLNPdO8tjwL7ZxnNGbtZFOE7Rhl2zi0U0+C89VO81iUe77dt6x+AyqlPUd6aKe0vG9vKKQWJVPTU5XTDq7e86XplBrSgMztvV0k7DHkkNb2s5zrHWnRbOqtdMuwfPsr96xz6Oa2rOuZcgdof7dXlg7C8cV6f4uTZ47WEAurgGPRCOWqdXFryum2B7L1cdfmneb9jPQnuPo+/WpTWfX54XYhu9TuagyTG9O8sz8171TG8l/QzlcPWll7kW41fmsdHhd/r9Dcr7FBBwtLT9it+pgCAg/j24W2IURt8A79QCBHOz1XahohtLFEjRzCoDVy4RXKh4h588jWZ8uKl+3pvO1ZZ9dOW8s3TY1LRx97zmdr0zjTlF85J/bSq0d2+Wy5Ne2e/ZLPtrH238xvlDLmqDy01rZtO6Yjh8cptn0Mav8bUyaHfVVDGt5jX9kxvc1WVgYx7Na8fZb5+Xo9LLNM7F+g583UWopka1lRsR/2vLmHYoWikv8Bmd+q8tL0Fj0AAAAASUVORK5CYII=">
+  <div class="kick">اليوم العالمي للغة العربية · لأولياء الأمور</div>
+  <h1>لُغةُ الضّاد</h1>
+  <div class="en">Arabic Language Day</div>
+  <p class="lead">شاركونا الاحتفال بلغتنا الجميلة،<br>اختاروا <b>المسابقة أو الاستبيان</b>،<br>ويحصل كل ابن على 5 نقاط مكافأة.</p>
+  <div class="duo">
+   <div class="prize"><b>المسابقة</b><span>7 أسئلة · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر</span></div>
+   <div class="prize"><b>الاستبيان</b><span>دقيقتان · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله</span></div>
+  </div>
+  <div class="spacer"></div>
+  <button class="btn" id="go1">ابدأ</button>
+ </section>
+
+ <section class="scr" id="s-form">
+  <div class="h2">بياناتكم</div>
+  <div class="sub">مرة واحدة فقط، لنرصد النقاط باسم كل ابن</div>
+  <label for="f-parent">اسم ولي الأمر</label><input id="f-parent" autocomplete="name" maxlength="60">
+  <label for="f-phone">رقم جوال ولي الأمر</label><input id="f-phone" type="tel" inputmode="numeric" placeholder="05XXXXXXXX" maxlength="14">
+  <div id="kids"></div>
+  <button class="add" id="add">+ إضافة ابن آخر</button>
+  <div class="err" id="f-err"></div>
+  <div class="spacer"></div>
+  <button class="btn" id="go2">متابعة</button>
+  <p class="fine">تُستخدم البيانات لرصد المكافأة فقط.</p>
+ </section>
+
+ <section class="scr" id="s-hub">
+  <div class="h2">اختر نشاطاً واحداً</div>
+  <div class="sub" id="hub-kids"></div>
+  <button class="card" id="c-quiz"><span class="ct">المسابقة</span><span class="cd">7 أسئلة عن العربية ويومها العالمي</span><span class="cp">5 نقاط لكل ابن عند 4 إجابات صحيحة</span><span class="badge">تمّت ✓</span></button>
+  <button class="card" id="c-survey"><span class="ct">الاستبيان</span><span class="cd">رأيكم يهمنا · دقيقتان</span><span class="cp">5 نقاط لكل ابن عند إكماله</span><span class="badge">تمّ ✓</span></button>
+  <div class="spacer"></div>
+  <p class="fine" id="hub-note">يمكنكم اختيار نشاط واحد فقط.</p>
+ </section>
+
+ <section class="scr" id="s-q">
+  <div class="top"><div class="qn" id="qn"></div><div class="route" id="route"></div></div>
+  <div id="qbody"></div>
+ </section>
+
+ <section class="scr" id="s-send"><div class="orb"></div><p class="msg">نرسل إجاباتكم…</p></section>
+
+ <section class="scr" id="s-res"></section>
+
+</div></div>
+<script>
+window.SB_URL="https://ttbzddqkiwzvwxzqkplm.supabase.co";window.SB_KEY="sb_publishable_TwoP6f7968_xGpTpDRwl7g_olvo-ftO";
+{
+const QUIZ=[
+ {w:'اليوم العالمي للغة العربية',q:'في أي يوم يُحتفل به كل عام؟',o:['18 ديسمبر','21 فبراير','23 سبتمبر','5 أكتوبر']},
+ {w:'1973',q:'لماذا اختير هذا اليوم؟ في 18 ديسمبر 1973:',o:['اعتمدت الأمم المتحدة العربية لغةً رسمية','تأسست جامعة الدول العربية','طُبع أول معجم عربي','افتُتحت أول جامعة عربية']},
+ {w:'الأمم المتحدة',q:'كم عدد اللغات الرسمية فيها، والعربية واحدة منها؟',o:['6','4','8','10']},
+ {w:'أ ب ت ث',q:'كم عدد حروف الهجاء العربية؟',o:['28','24','26','32']},
+ {w:'لُغَةُ الـ…',q:'تُلقَّب العربية بلغة:',o:['الضاد','الظاء','العين','الحاء']},
+ {w:'قُرْآنًا عَرَبِيًّا',q:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ في أي سورة؟',o:['يوسف','البقرة','الكهف','مريم']},
+ {w:'كِتابُ العَيْن',q:'أول معجم في العربية… من صاحبه؟',o:['الخليل بن أحمد الفراهيدي','سيبويه','ابن منظور','الجاحظ']}
+];
+const SURVEY=[
+ {t:'rate',w:'احتفالنا',q:'ما تقييمكم لاحتفال المدرسة باليوم العالمي للغة العربية؟'},
+ {t:'one',w:'في البيت',q:'كم يستخدم أبناؤكم العربية في البيت؟',o:['دائماً','غالباً','أحياناً','نادراً']},
+ {t:'rate',w:'العربية في نهضة',q:'ما مدى رضاكم عن تعليم اللغة العربية في المدرسة؟'},
+ {t:'multi',w:'المهارات',q:'ما المهارات التي يحتاج أبناؤكم دعماً فيها؟ اختر ما ينطبق',o:['القراءة','الكتابة والإملاء','المحادثة','القواعد','الخط','لا يحتاجون دعماً'],x:'لا يحتاجون دعماً'},
+ {t:'one',w:'القراءة معاً',q:'كم مرة تقرؤون مع أبنائكم بالعربية؟',o:['يومياً','أسبوعياً','شهرياً','نادراً']},
+ {t:'multi',w:'أفكاركم',q:'ما الأنشطة التي تقترحونها لتعزيز العربية؟ اختر ما ينطبق',o:['مسابقات قراءة','مسرح وإلقاء','نادي الخط العربي','رحلات ثقافية','مسابقات شعر','ورش للأسرة']},
+ {t:'text',w:'كلمتكم',q:'اقتراح أو ملاحظة (اختياري)'}
+];
+const $=id=>document.getElementById(id);
+const GR=Array.from({length:7},(_,i)=>'Y'+(i+7));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const quizOrd=QUIZ.map(q=>shuffle(q.o));
+let fam=null,mode='quiz',set=QUIZ,cur=0,ans=[],done={quiz:false,survey:false};
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','in'));const s=$(id);void s.offsetWidth;s.classList.add('on','in');$('app').scrollTop=0;burst();}
+$('go1').onclick=()=>show('s-form');
+/* children */
+const kidsBox=$('kids');
+function addKid(){const n=kidsBox.children.length;if(n>=3)return;
+ const d=document.createElement('div');d.className='kid';
+ d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button">حذف</button></div><label>اسم الطالب/الطالبة الثلاثي</label><input class="kn" maxlength="60"><label>الصف</label><select class="kg"><option value="">اختر</option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select>';
+ d.querySelector('.rm').onclick=()=>{d.remove();relabel();};kidsBox.appendChild(d);relabel();}
+function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=['الابن الأول','الابن الثاني','الابن الثالث'][i];k.querySelector('.rm').style.display=i?'':'none';});$('add').style.display=kidsBox.children.length>=3?'none':'';}
+addKid();$('add').onclick=()=>{addKid();const k=kidsBox.lastElementChild;k.querySelector('.kn').focus();};
+const toEn=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+$('go2').onclick=()=>{
+ const p=$('f-parent').value.trim(),ph=toEn($('f-phone').value).replace(/\D/g,'');
+ const kids=[...kidsBox.children].map(k=>({name:k.querySelector('.kn').value.trim(),grade:k.querySelector('.kg').value}));
+ let e='';if(!p)e='اكتب اسم ولي الأمر';else if(!/^(9665|05|5)\d{8}$/.test(ph))e='اكتب رقم جوال سعودي صحيحاً مثل 05XXXXXXXX';
+ else kids.some((k,i)=>{if(k.name.split(/\s+/).length<2){e='اكتب اسم '+['الابن الأول','الابن الثاني','الابن الثالث'][i]+' كاملاً';return true;}if(!k.grade){e='اختر صف '+['الابن الأول','الابن الثاني','الابن الثالث'][i];return true;}});
+ $('f-err').textContent=e;if(e)return;
+ fam={parent:p,phone:ph,children:kids};hub();};
+function hub(){$('hub-kids').textContent='الأبناء: '+fam.children.map(k=>k.name.split(' ')[0]+' ('+k.grade+')').join('، ');
+ $('c-quiz').classList.toggle('done',done.quiz);$('c-survey').classList.toggle('done',done.survey);
+ $('hub-note').textContent=done.quiz?'شكراً لكم! سُجّلت مشاركتكم.':'يمكنكم اختيار نشاط واحد فقط.';show('s-hub');}
+$('c-quiz').onclick=()=>{if(done.quiz)return;start('quiz');};
+$('c-survey').onclick=()=>{if(done.survey)return;start('survey');};
+function start(m){mode=m;set=m==='quiz'?QUIZ:SURVEY;cur=0;ans=new Array(set.length).fill(null);
+ const r=$('route');r.innerHTML='';for(let i=0;i<set.length;i++)r.appendChild(document.createElement('i'));render();show('s-q');}
+const pad=n=>String(n).padStart(2,'0');
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(){
+ const q=set[cur];$('qn').textContent=pad(cur+1)+' / '+pad(set.length);
+ [...$('route').children].forEach((r,i)=>{r.className=i<cur?'d':i===cur?'c':'';});
+ const b=$('qbody');b.innerHTML='';b.className='in';b.style.display='flex';b.style.flexDirection='column';
+ const w=el('div','word'+(/[؀-ۿ]/.test(q.w)?' ar':''),q.w);if(q.w.length>14)w.style.fontSize='clamp(30px,9vw,42px)';b.appendChild(w);
+ b.appendChild(el('div','q',q.q));
+ const t=mode==='quiz'?'one':q.t;
+ if(t==='one'){const os=el('div','opts');(mode==='quiz'?quizOrd[cur]:q.o).forEach((txt,i)=>{const o=el('button','opt'+(txt.length>12?' long':''));
+   o.innerHTML='<span class="k">'+'أبجدهو'[i]+'</span><span class="t"></span>';o.querySelector('.t').textContent=txt;if(ans[cur]===txt)o.classList.add('sel');
+   o.onclick=()=>pick(o,txt,os);os.appendChild(o);});b.appendChild(os);}
+ if(t==='rate'){const os=el('div','stars');[1,2,3,4,5].forEach(v=>{const o=el('button','star'+(ans[cur]>=v?' on':''),'★');o.setAttribute('aria-label',v+' من 5');
+   o.onclick=()=>{[...os.children].forEach((c,i)=>c.classList.toggle('on',i<v));pick(o,String(v),os,true);};os.appendChild(o);});
+   const lg=el('div','slab');lg.innerHTML='<span>ضعيف</span><span>ممتاز</span>';b.appendChild(os);b.appendChild(lg);}
+ if(t==='multi'){const sel=new Set(ans[cur]||[]);const os=el('div','chips');const nx=el('button','btn next','التالي');
+   q.o.forEach(txt=>{const c=el('button','chip'+(sel.has(txt)?' on':''),txt);c.onclick=()=>{if(sel.has(txt))sel.delete(txt);else{if(txt===q.x)sel.clear();else sel.delete(q.x);sel.add(txt);}
+     [...os.children].forEach(x=>x.classList.toggle('on',sel.has(x.textContent)));nx.disabled=!sel.size;};os.appendChild(c);});
+   nx.disabled=!sel.size;nx.onclick=()=>{ans[cur]=q.o.filter(o=>sel.has(o));advance();};b.appendChild(os);b.appendChild(nx);}
+ if(t==='text'){const ta=el('textarea');ta.maxLength=500;ta.placeholder='اكتبوا هنا…';ta.value=ans[cur]||'';const nx=el('button','btn next','إرسال الاستبيان');
+   nx.onclick=()=>{ans[cur]=ta.value.trim();submit();};b.appendChild(ta);b.appendChild(nx);}
+ if(cur>0){const bk=el('button','qback','→ السابق');bk.onclick=()=>{cur--;render();};b.appendChild(bk);}
+}
+let busy=false;
+function pick(o,val,os,keep){if(busy)return;busy=true;ans[cur]=val;if(!keep){os.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}os.classList.add('lock');sparkAt(o);
+ setTimeout(()=>{busy=false;advance();},650);}
+function advance(){if(cur<set.length-1){cur++;render();burst();}else submit();}
+function submit(){show('s-send');const payload=Object.assign({answers:ans},fam);const fn=mode==='quiz'?'submitQuiz':'submitSurvey';
+ if(window.SB_URL){fetch(SB_URL+'/rest/v1/rpc/ald_submit',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:Object.assign({kind:mode},payload)})}).then(r=>r.ok?r.json():Promise.reject()).then(result).catch(()=>result({ok:false,net:true}));}
+ else setTimeout(()=>result(mode==='quiz'?{ok:true,score:6,total:7,eligible:true,points:5,awarded:fam.children.map(k=>k.name),already:[],demo:true}:{ok:true,eligible:true,points:5,awarded:fam.children.map(k=>k.name),already:[],demo:true}),1200);}
+function result(r){const s=$('s-res');s.innerHTML='';const add=(tag,cls,txt)=>{const e=el(tag,cls,txt);s.appendChild(e);return e;};
+ const other=mode==='quiz'?'survey':'quiz';
+ if(r&&(r.ok||r.duplicate)){done.quiz=done.survey=true;}
+ if(r&&r.ok){
+  if(mode==='quiz'){const sc=add('div','score');sc.innerHTML='<span id="cnt">0</span><small> / '+r.total+'</small>';
+   add('div','msg',r.eligible?'أحسنتم! معرفتكم بلغة الضاد مميزة.':'شكراً لمشاركتكم! كل عام ولغتنا بخير.');}
+  else{add('div','big','شكراً لكم');add('div','msg','رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.');}
+  if(r.eligible){const st=add('div','stamp');st.innerHTML='<b>'+r.points+' نقاط مكافأة</b><span></span>';st.querySelector('span').textContent='لـ '+r.awarded.map(n=>n.split(' ')[0]).join(' و')+(r.awarded.length>1?' (لكلٍّ منهم)':'');}
+  else add('div','msg','الحصول على المكافأة يحتاج 4 إجابات صحيحة أو أكثر.');
+  if(r.already&&r.already.length)add('div','fine','سبقت مشاركة: '+r.already.join('، ')+'، فلم تُضف لهم نقاط جديدة.');
+ }else if(r&&r.duplicate){add('div','big','شاركتم من قبل');add('div','msg','سبق تسجيل مشاركة لأبنائكم في المسابقة أو الاستبيان، والمشاركة مرة واحدة لكل ابن. شكراً لكم!');}
+ else{add('div','big',r&&r.closed?'انتهت المشاركة':'تعذّر الإرسال');add('div','msg',r&&r.closed?'شكراً لاهتمامكم، انتهى وقت المشاركة.':'تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.');
+  if(r&&(r.net||r.invalid)){const b=add('button','btn','حاول مرة أخرى');b.style.marginTop='30px';b.onclick=submit;}}
+ add('div','spacer');
+ 
+ add('div','foot','أكاديمية نهضة العالمية · كل عام ولغتنا بخير'+'');
+ show('s-res');
+ const c=$('cnt');if(c&&r.score){let n=0;const iv=setInterval(()=>{c.textContent=++n;if(n>=r.score){clearInterval(iv);fin();}},900/r.score);}else fin();
+ function fin(){const st=s.querySelector('.stamp');if(st){st.classList.add('go');setTimeout(confetti,1300);}}
+}
+
+/* background: drifting Arabic letters + gold dust */
+const cv=$('fx'),cx=cv.getContext('2d');let W,H,DPR,P=[],SP=[];
+const L='ضادعربيةكلمسفرقهوصجبطنخز';
+function rs(){DPR=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);}
+rs();addEventListener('resize',rs);
+for(let i=0;i<26;i++)P.push({x:Math.random(),y:Math.random(),s:18+Math.random()*46,v:.004+Math.random()*.01,c:L[i%L.length],a:.04+Math.random()*.07});
+for(let i=0;i<70;i++)SP.push({x:Math.random(),y:Math.random(),r:.4+Math.random()*1.6,v:.01+Math.random()*.03,t:Math.random()*6});
+let BURST=[];
+function burst(){for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*3;BURST.push({x:W/2,y:H*.32,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1});}}
+function sparkAt(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*2.5;BURST.push({x:r.left+r.width*.15,y:r.top+r.height/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1});}}
+function confetti(){const C=['#E3D2AA','#CF8044','#99DAEE','#ffffff'];for(let i=0;i<120;i++)BURST.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*9,vy:-Math.random()*9-2,l:1.6,g:.12,c:C[i%4],sq:1});}
+let t0=performance.now();
+function loop(t){const dt=Math.min(50,t-t0)/16.7;t0=t;cx.clearRect(0,0,W,H);
+ cx.textAlign='center';cx.textBaseline='middle';
+ P.forEach(p=>{p.y-=p.v*dt*.08;if(p.y<-.1)p.y=1.1;cx.globalAlpha=p.a;cx.fillStyle='#E3D2AA';cx.font=p.s+"px 'Scheherazade New',serif";cx.fillText(p.c,p.x*W,p.y*H);});
+ SP.forEach(s=>{s.y-=s.v*dt*.01;s.t+=.03*dt;if(s.y<0)s.y=1;cx.globalAlpha=.25+.35*Math.sin(s.t)**2;cx.fillStyle='#f3e3bd';cx.beginPath();cx.arc(s.x*W,s.y*H,s.r,0,7);cx.fill();});
+ BURST=BURST.filter(b=>b.l>0);BURST.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=(b.g||0)*dt;b.vx*=.98;b.l-=.02*dt;cx.globalAlpha=Math.max(0,Math.min(1,b.l));cx.fillStyle=b.c||'#f3e3bd';
+  if(b.sq){cx.fillRect(b.x,b.y,6,9);}else{cx.beginPath();cx.arc(b.x,b.y,2,0,7);cx.fill();}});
+ cx.globalAlpha=1;requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+}
+</script></body></html>
