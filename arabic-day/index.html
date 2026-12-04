@@ -179,10 +179,10 @@ window.SB_URL="https://ttbzddqkiwzvwxzqkplm.supabase.co";window.SB_KEY="sb_publi
 const T={
  back:{ar:'→ الفعاليات',en:'← Events'}, langBtn:{ar:'English',en:'عربي'},
  kick:{ar:'اليوم العالمي للغة العربية · لأولياء الأمور',en:'World Arabic Language Day · For Parents'},
- lead:{ar:'شاركونا الاحتفال بلغتنا الجميلة:<br><b>المسابقة</b> في بداية الحفل، و<b>الاستبيان</b> في نهايته،<br>ويحصل كل ابن على 5 نقاط مكافأة.',en:'Join us in celebrating our beautiful language:<br><b>the quiz</b> at the start of the event and <b>the survey</b> at the end,<br>and each of your children earns 5 bonus points.'},
+ lead:{ar:'شاركونا الاحتفال بلغتنا الجميلة:<br><b>المسابقة</b> في بداية الحفل، و<b>الاستبيان</b> في نهايته،<br>ولكلٍّ منهما 5 نقاط مكافأة لكل ابن.',en:'Join us in celebrating our beautiful language:<br><b>the quiz</b> at the start of the event and <b>the survey</b> at the end,<br>each worth 5 bonus points per child.'},
  quiz:{ar:'المسابقة',en:'The Quiz'}, survey:{ar:'الاستبيان',en:'The Survey'},
  quizPrize:{ar:'في البداية · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر',en:'At the start · <strong>5 points</strong> per child<br>for 4 or more correct answers'},
- surveyPrize:{ar:'في نهاية الحفل · <strong>5 نقاط</strong><br>لمن لم يحصل عليها في المسابقة',en:'At the end · <strong>5 points</strong><br>if not already earned in the quiz'},
+ surveyPrize:{ar:'في النهاية · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله',en:'At the end · <strong>5 points</strong> per child<br>when completed'},
  start:{ar:'ابدأ',en:'Start'},
  yourInfo:{ar:'بياناتكم',en:'Your details'}, onceOnly:{ar:'مرة واحدة فقط، لنرصد النقاط باسم كل ابن',en:'Just once, so we can record the points for each child'},
  parentName:{ar:'اسم ولي الأمر',en:'Parent’s name'}, parentPhone:{ar:'رقم جوال ولي الأمر',en:'Parent’s mobile number'},
@@ -199,10 +199,10 @@ const T={
  quizDesc:{ar:'في بداية الحفل · 7 أسئلة عن العربية',en:'At the start of the event · 7 questions about Arabic'},
  quizPts:{ar:'5 نقاط لكل ابن عند 4 إجابات صحيحة أو أكثر',en:'5 points per child for 4 or more correct answers'},
  surveyDesc:{ar:'في نهاية الحفل · رأيكم يهمنا',en:'At the end of the event · Your opinion matters'},
- surveyPts:{ar:'5 نقاط لكل ابن لم يحصل عليها في المسابقة',en:'5 points for each child who did not earn them in the quiz'},
+ surveyPts:{ar:'5 نقاط أخرى لكل ابن عند إكماله',en:'5 more points per child when completed'},
  doneBadge:{ar:'تمّ ✓',en:'Done ✓'},
- oneOnly:{ar:'المسابقة في بداية الحفل، والاستبيان في نهايته. ويحصل كل ابن على المكافأة مرة واحدة.',en:'The quiz is at the start of the event and the survey at the end. Each child is rewarded once.'},
- surveyLeft:{ar:'شكراً لمشاركتكم في المسابقة! نلقاكم في الاستبيان بنهاية الحفل.',en:'Thank you for taking the quiz! See you in the survey at the end of the event.'},
+ oneOnly:{ar:'المسابقة في بداية الحفل، والاستبيان في نهايته، ولكلٍّ منهما 5 نقاط لكل ابن.',en:'The quiz is at the start of the event and the survey at the end; each is worth 5 points per child.'},
+ surveyLeft:{ar:'شكراً لمشاركتكم في المسابقة! نلقاكم في الاستبيان بنهاية الحفل، وله 5 نقاط أخرى.',en:'Thank you for taking the quiz! See you in the survey at the end of the event, worth 5 more points.'},
  thanksDone:{ar:'شكراً لكم! سُجّلت مشاركتكم.',en:'Thank you! Your participation has been recorded.'},
  sending:{ar:'نرسل إجاباتكم…',en:'Sending your answers…'},
  weak:{ar:'ضعيف',en:'Poor'}, excellent:{ar:'ممتاز',en:'Excellent'}, of5:{ar:' من 5',en:' of 5'},
@@ -213,8 +213,9 @@ const T={
  thanks:{ar:'شكراً لكم',en:'Thank you'}, helps:{ar:'رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.',en:'Your feedback helps us serve your children better.'},
  bonus:{ar:p=>p+' نقاط مكافأة',en:p=>p+' bonus points'},
  forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'لـ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>'for '+n.join(' and ')+(m>1?' (each)':'')},
- need4:{ar:'مكافأة المسابقة تحتاج 4 إجابات صحيحة. ويمكن أن يحصل أبناؤكم على النقاط بإكمال الاستبيان في نهاية الحفل.',en:'The quiz reward needs 4 correct answers. Your children can still earn the points by completing the survey at the end of the event.'},
- gotPts:{ar:'سُجّل رأيكم. وقد حصل أبناؤكم على النقاط من قبل، فالمكافأة مرة واحدة لكل ابن.',en:'Your feedback has been recorded. Your children have already received their points, as each child is rewarded once.'},
+ need4:{ar:'مكافأة المسابقة تحتاج 4 إجابات صحيحة. ولا تنسوا الاستبيان في نهاية الحفل، وله 5 نقاط لكل ابن.',en:'The quiz reward needs 4 correct answers. Don’t miss the survey at the end of the event — it is worth 5 points per child.'},
+ gotPts:{ar:'سُجّل رأيكم، وقد سبق تسجيل نقاط الاستبيان لأبنائكم.',en:'Your feedback has been recorded; your children’s survey points were already registered.'},
+ backHub:{ar:'العودة إلى الأنشطة',en:'Back to activities'},
  goSurvey:{ar:'أكملوا الاستبيان الآن',en:'Complete the survey now'},
  eDupKid:{ar:'اسم الابن مكرر في النموذج',en:'The same child is entered twice'},
  invT:{ar:'تحقّقوا من البيانات',en:'Please check your details'},invM:{ar:'بعض البيانات غير صحيحة، ارجعوا إلى النموذج وصحّحوها.',en:'Some details are not valid. Please go back and correct them.'},back2form:{ar:'العودة إلى البيانات',en:'Back to my details'},
@@ -287,11 +288,11 @@ const toEn=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace
 function validate(quiet){
  const p=$('f-parent').value.trim(),ph=toEn($('f-phone').value).replace(/\D/g,'');
  const kids=[...kidsBox.children].map(k=>({name:k.querySelector('.kn').value.trim().replace(/\s+/g,' '),grade:k.querySelector('.kg').value}));
- let e='',k='';if(!p){e=t('eParent');k='p';}else if(!/^(009665|9665|05|5)\d{8}$/.test(ph)){e=t('ePhone');k='ph';}
- else kids.some((c,i)=>{if(c.name.split(' ').length<2){e=t('eKid',t('kidN')[i]);k='k';return true;}if(!c.grade){e=t('eGrade',t('kidN')[i]);k='g';return true;}const nk=x=>x.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ');if(kids.slice(0,i).some(o=>nk(o.name)===nk(c.name))){e=t('eDupKid');k='d';return true;}});
+ let e='',k='',bi=0;if(!p){e=t('eParent');k='p';}else if(!/^(009665|9665|05|5)\d{8}$/.test(ph)){e=t('ePhone');k='ph';}
+ else kids.some((c,i)=>{if(c.name.split(' ').length<2){e=t('eKid',t('kidN')[i]);k='k';return true;}if(!c.grade){e=t('eGrade',t('kidN')[i]);k='g';return true;}const nk=x=>x.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ');if(kids.slice(0,i).some(o=>nk(o.name)===nk(c.name))){e=t('eDupKid');k='d';bi=i;return true;}});
  $('f-err').textContent=e;$('f-err').dataset.k=e?k:'';
  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
- if(e&&!quiet){let f=null;if(k==='p')f=$('f-parent');else if(k==='ph')f=$('f-phone');else{const idx=kids.findIndex((c,i)=>k==='g'?!c.grade:true);const box=kidsBox.children[Math.max(0,kids.findIndex(c=>(k==='g'?!c.grade:c.name.split(' ').length<2)))]||kidsBox.lastElementChild;f=box&&box.querySelector(k==='g'?'.kg':'.kn');}if(f){f.classList.add('bad');f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}}
+ if(e){let f=null;if(k==='p')f=$('f-parent');else if(k==='ph')f=$('f-phone');else{const box=kidsBox.children[Math.max(0,k==='d'?bi:kids.findIndex(c=>(k==='g'?!c.grade:c.name.split(' ').length<2)))]||kidsBox.lastElementChild;f=box&&box.querySelector(k==='g'?'.kg':'.kn');}if(f){f.classList.add('bad');if(!quiet){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}}}
  return e?null:{parent:p,phone:ph,children:kids};
 }
 const hk=x=>{let h=5381;for(const c of 'ald:'+x)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};const DK='ald_done_v2',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
@@ -346,7 +347,7 @@ function result(r,relang){lastRes=r;const s=$('s-res');s.innerHTML='';const add=
   if(r.eligible){const st=add('div','stamp'+(relang?' go':''));st.innerHTML='<b></b><span></span>';st.querySelector('b').textContent=t('bonus',r.points);st.querySelector('span').textContent=t('forKids',r.awarded.map(first),r.awarded.length);}
   else add('div','msg',mode==='quiz'?t('need4'):t('gotPts'));
   if(r.already&&r.already.length)add('div','fine',t('already',r.already));
- }else if(r&&r.duplicate){add('div','big',t('dupT'));add('div','msg',t('dupM'));}
+ }else if(r&&r.duplicate){add('div','big',t('dupT'));add('div','msg',t('dupM'));if(!done.quiz||!done.survey){const b=add('button','btn',t('backHub'));b.style.marginTop='30px';b.onclick=()=>{fillHub();show('s-hub');};}}
  else if(r&&r.invalid){add('div','big',t('invT'));add('div','msg',t('invM'));const b=add('button','btn',t('back2form'));b.style.marginTop='30px';b.onclick=()=>show('s-form');}
  else if(r&&r.limited){add('div','big',t('limT'));add('div','msg',t('limM'));}
  else{add('div','big',r&&r.closed?t('closedT'):t('failT'));add('div','msg',r&&r.closed?t('closedM'):t('failM'));
