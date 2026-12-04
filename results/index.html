@@ -119,7 +119,7 @@ function draw(){
  $('upd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
  const V=view(),ids=Object.keys(V);
  const subs=ids.flatMap(i=>V[i].subs.map(s=>Object.assign({ev:i},s))),pts=ids.flatMap(i=>V[i].pts.map(p=>Object.assign({ev:i},p)));
- const K=[[EVENTS.filter(e=>e.status==='open').length+' / '+EVENTS.length,'فعاليات مفتوحة'],[subs.length,'مشاركات أولياء الأمور'],[new Set(subs.map(s=>s.phone)).size,'أولياء أمور مختلفون'],[pts.length,'طلاب مستفيدون'],[pts.reduce((a,p)=>a+p.points,0),'نقاط ممنوحة'],[pts.filter(p=>p.points&&!p.recorded).length,'نقاط لم تُرصد بعد']];
+ const K=[[EVENTS.filter(e=>e.status==='open').length+' من '+EVENTS.length,'فعاليات مفتوحة'],[subs.length,'مشاركات أولياء الأمور'],[new Set(subs.map(s=>s.phone)).size,'أولياء أمور مختلفون'],[pts.length,'طلاب مستفيدون'],[pts.reduce((a,p)=>a+p.points,0),'نقاط ممنوحة'],[pts.filter(p=>p.points&&!p.recorded).length,'نقاط لم تُرصد بعد']];
  $('kpis').innerHTML=K.map(([v,l])=>'<div class="kpi"><div class="v">'+esc(v)+'</div><div class="l">'+l+'</div></div>').join('');
  // event cards (unfiltered by event, filtered by grade)
  $('evs').innerHTML=EVENTS.map(e=>{
