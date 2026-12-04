@@ -101,45 +101,65 @@ input[type=tel]{direction:ltr;text-align:right}
 .chip.on{background:var(--b);color:#26070f;border-color:var(--b)}
 textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic';resize:vertical;outline:none}
 .btn.next{margin-top:26px}
-</style></head><body><a href="../" style="position:fixed;top:12px;right:14px;z-index:50;font:600 13px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;text-decoration:none;background:rgba(0,0,0,.35);border:1px solid rgba(227,210,170,.35);padding:6px 12px;border-radius:20px">→ الفعاليات</a>
+
+.topbtn{position:fixed;top:max(10px,env(safe-area-inset-top));z-index:50;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;text-decoration:none;background:#2a0817;border:1px solid rgba(227,210,170,.4);padding:0 15px;border-radius:22px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
+.wrap{padding-top:calc(max(10px,env(safe-area-inset-top)) + 62px)}
+body.inq #back{display:none}
+.rm,.qback{min-height:44px}
+.foot{color:rgba(255,255,255,.68)!important}
+.star{color:rgba(227,210,170,.6)!important}.star.on{color:#F0C46A!important}
+[dir=rtl] .stars,[dir=rtl] .slab{direction:rtl}
+input.bad,select.bad{border-color:#ffb4a8}
+[dir=ltr] body,[dir=ltr] input,[dir=ltr] textarea,[dir=ltr] .opt,[dir=ltr] .chip,[dir=ltr] .btn,[dir=ltr] .add,[dir=ltr] .rm,[dir=ltr] .qback{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif}
+[dir=ltr] .opt,[dir=ltr] .card{text-align:left}
+[dir=ltr] .card .badge{left:auto;right:18px}
+[dir=ltr] input[type=tel]{text-align:left}
+[dir=ltr] .route{direction:ltr}
+[dir=ltr] .h2,[dir=ltr] .card .ct,[dir=ltr] .big,[dir=ltr] .stamp b,[dir=ltr] .prize b{font-family:'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;letter-spacing:0}
+[dir=ltr] .opt .t{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:19px}
+[dir=ltr] .kick,[dir=ltr] .kt{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
+[dir=ltr] .slab{direction:ltr}
+</style></head><body>
+<a id="back" href="../" class="topbtn" style="right:14px"></a>
+<button id="lang" class="topbtn" type="button" style="left:14px"></button>
 
 <canvas id="fx"></canvas>
 <div id="app"><div class="wrap">
 
  <section class="scr on in" id="s-intro">
-  <img class="logo" alt="أكاديمية نهضة العالمية" src="data:image/png;base64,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">
-  <div class="kick">اليوم العالمي للغة العربية · لأولياء الأمور</div>
-  <h1>لُغةُ الضّاد</h1>
+  <img class="logo" alt="Nahda International Academy" src="data:image/png;base64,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">
+  <div class="kick" data-t="kick"></div>
+  <h1>لُغَةُ الضَّاد</h1>
   <div class="en">Arabic Language Day</div>
-  <p class="lead">شاركونا الاحتفال بلغتنا الجميلة،<br>اختاروا <b>المسابقة أو الاستبيان</b>،<br>ويحصل كل ابن على 5 نقاط مكافأة.</p>
+  <p class="lead" data-h="lead"></p>
   <div class="duo">
-   <div class="prize"><b>المسابقة</b><span>7 أسئلة · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر</span></div>
-   <div class="prize"><b>الاستبيان</b><span>دقيقتان · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله</span></div>
+   <div class="prize"><b data-t="quiz"></b><span data-h="quizPrize"></span></div>
+   <div class="prize"><b data-t="survey"></b><span data-h="surveyPrize"></span></div>
   </div>
   <div class="spacer"></div>
-  <button class="btn" id="go1">ابدأ</button>
+  <button class="btn" id="go1" data-t="start"></button>
  </section>
 
  <section class="scr" id="s-form">
-  <div class="h2">بياناتكم</div>
-  <div class="sub">مرة واحدة فقط، لنرصد النقاط باسم كل ابن</div>
-  <label for="f-parent">اسم ولي الأمر</label><input id="f-parent" autocomplete="name" maxlength="60">
-  <label for="f-phone">رقم جوال ولي الأمر</label><input id="f-phone" type="tel" inputmode="numeric" placeholder="05XXXXXXXX" maxlength="14">
+  <div class="h2" data-t="yourInfo"></div>
+  <div class="sub" data-t="onceOnly"></div>
+  <label for="f-parent" data-t="parentName"></label><input id="f-parent" autocomplete="name" maxlength="60">
+  <label for="f-phone" data-t="parentPhone"></label><input id="f-phone" type="tel" inputmode="numeric" placeholder="05XXXXXXXX" maxlength="20">
   <div id="kids"></div>
-  <button class="add" id="add">+ إضافة ابن آخر</button>
-  <div class="err" id="f-err"></div>
+  <button class="add" id="add" data-t="addKid"></button>
+  <div class="err" id="f-err" role="alert"></div>
   <div class="spacer"></div>
-  <button class="btn" id="go2">متابعة</button>
-  <p class="fine">تُستخدم البيانات لرصد المكافأة فقط.</p>
+  <button class="btn" id="go2" data-t="continue"></button>
+  <p class="fine" data-t="privacy"></p>
  </section>
 
  <section class="scr" id="s-hub">
-  <div class="h2">اختر نشاطاً واحداً</div>
+  <div class="h2" data-t="pickOne"></div>
   <div class="sub" id="hub-kids"></div>
-  <button class="card" id="c-quiz"><span class="ct">المسابقة</span><span class="cd">7 أسئلة عن العربية ويومها العالمي</span><span class="cp">5 نقاط لكل ابن عند 4 إجابات صحيحة</span><span class="badge">تمّت ✓</span></button>
-  <button class="card" id="c-survey"><span class="ct">الاستبيان</span><span class="cd">رأيكم يهمنا · دقيقتان</span><span class="cp">5 نقاط لكل ابن عند إكماله</span><span class="badge">تمّ ✓</span></button>
+  <button class="card" id="c-quiz"><span class="ct" data-t="quiz"></span><span class="cd" data-t="quizDesc"></span><span class="cp" data-t="quizPts"></span><span class="badge" data-t="doneBadge"></span></button>
+  <button class="card" id="c-survey"><span class="ct" data-t="survey"></span><span class="cd" data-t="surveyDesc"></span><span class="cp" data-t="surveyPts"></span><span class="badge" data-t="doneBadge"></span></button>
   <div class="spacer"></div>
-  <p class="fine" id="hub-note">يمكنكم اختيار نشاط واحد فقط.</p>
+  <p class="fine" id="hub-note"></p>
  </section>
 
  <section class="scr" id="s-q">
@@ -147,7 +167,7 @@ textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227
   <div id="qbody"></div>
  </section>
 
- <section class="scr" id="s-send"><div class="orb"></div><p class="msg">نرسل إجاباتكم…</p></section>
+ <section class="scr" id="s-send"><div class="orb"></div><p class="msg" data-t="sending"></p></section>
 
  <section class="scr" id="s-res"></section>
 
@@ -155,105 +175,190 @@ textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227
 <script>
 window.SB_URL="https://ttbzddqkiwzvwxzqkplm.supabase.co";window.SB_KEY="sb_publishable_TwoP6f7968_xGpTpDRwl7g_olvo-ftO";
 {
+/* النصوص بلغتين. القيم المرسلة لقاعدة البيانات تبقى عربية دائماً (o)، والعرض فقط يُترجم (oe) */
+const T={
+ back:{ar:'→ الفعاليات',en:'← Events'}, langBtn:{ar:'English',en:'عربي'},
+ kick:{ar:'اليوم العالمي للغة العربية · لأولياء الأمور',en:'World Arabic Language Day · For Parents'},
+ lead:{ar:'شاركونا الاحتفال بلغتنا الجميلة،<br>اختاروا <b>المسابقة أو الاستبيان</b>،<br>ويحصل كل ابن على 5 نقاط مكافأة.',en:'Join us in celebrating our beautiful language.<br>Choose <b>the quiz or the survey</b>,<br>and each of your children earns 5 bonus points.'},
+ quiz:{ar:'المسابقة',en:'The Quiz'}, survey:{ar:'الاستبيان',en:'The Survey'},
+ quizPrize:{ar:'7 أسئلة · <strong>5 نقاط</strong> لكل ابن<br>عند 4 إجابات صحيحة أو أكثر',en:'7 questions · <strong>5 points</strong> per child<br>for 4 or more correct answers'},
+ surveyPrize:{ar:'دقيقتان · <strong>5 نقاط</strong> لكل ابن<br>عند إكماله',en:'2 minutes · <strong>5 points</strong> per child<br>when completed'},
+ start:{ar:'ابدأ',en:'Start'},
+ yourInfo:{ar:'بياناتكم',en:'Your details'}, onceOnly:{ar:'مرة واحدة فقط، لنرصد النقاط باسم كل ابن',en:'Just once, so we can record the points for each child'},
+ parentName:{ar:'اسم ولي الأمر',en:'Parent’s name'}, parentPhone:{ar:'رقم جوال ولي الأمر',en:'Parent’s mobile number'},
+ addKid:{ar:'+ إضافة ابن آخر',en:'+ Add another child'}, continue:{ar:'متابعة',en:'Continue'},
+ privacy:{ar:'تُستخدم البيانات لرصد المكافأة فقط.',en:'Your details are used only to record the reward.'},
+ kidN:{ar:['الابن الأول','الابن الثاني','الابن الثالث'],en:['First child','Second child','Third child']},
+ remove:{ar:'حذف',en:'Remove'}, kidName:{ar:'اسم الطالب/الطالبة الثلاثي',en:'Student’s full name (three names)'},
+ grade:{ar:'الصف',en:'Year'}, choose:{ar:'اختاروا',en:'Select'},
+ eParent:{ar:'اكتبوا اسم ولي الأمر',en:'Please enter the parent’s name'},
+ ePhone:{ar:'اكتبوا رقم جوال سعودي صحيحاً مثل 05XXXXXXXX',en:'Please enter a valid Saudi mobile number, e.g. 05XXXXXXXX'},
+ eKid:{ar:n=>'اكتبوا اسم '+n+' كاملاً',en:n=>'Please enter the '+n.toLowerCase()+'’s full name'},
+ eGrade:{ar:n=>'اختاروا صف '+n,en:n=>'Please select the '+n.toLowerCase()+'’s year'},
+ pickOne:{ar:'اختاروا نشاطاً',en:'Choose an activity'}, kids:{ar:'الأبناء: ',en:'Children: '},
+ quizDesc:{ar:'7 أسئلة عن العربية ويومها العالمي',en:'7 questions about Arabic and its world day'},
+ quizPts:{ar:'5 نقاط لكل ابن عند 4 إجابات صحيحة أو أكثر',en:'5 points per child for 4 or more correct answers'},
+ surveyDesc:{ar:'رأيكم يهمنا · دقيقتان',en:'Your opinion matters · 2 minutes'},
+ surveyPts:{ar:'5 نقاط لكل ابن عند إكماله',en:'5 points per child when completed'},
+ doneBadge:{ar:'تمّ ✓',en:'Done ✓'},
+ oneOnly:{ar:'يحصل كل ابن على المكافأة مرة واحدة. ومن لم يصل إلى 4 في المسابقة يمكنه إكمال الاستبيان.',en:'Each child is rewarded once. If you score under 4 in the quiz, you can still complete the survey.'},
+ surveyLeft:{ar:'بقي الاستبيان ليحصل أبناؤكم على النقاط.',en:'The survey is still open for your children to earn the points.'},
+ thanksDone:{ar:'شكراً لكم! سُجّلت مشاركتكم.',en:'Thank you! Your participation has been recorded.'},
+ sending:{ar:'نرسل إجاباتكم…',en:'Sending your answers…'},
+ weak:{ar:'ضعيف',en:'Poor'}, excellent:{ar:'ممتاز',en:'Excellent'}, of5:{ar:' من 5',en:' of 5'},
+ next:{ar:'التالي',en:'Next'}, writeHere:{ar:'اكتبوا هنا…',en:'Write here…'}, sendSurvey:{ar:'إرسال الاستبيان',en:'Submit the survey'},
+ prev:{ar:'→ السابق',en:'← Previous'},
+ great:{ar:'أحسنتم! معرفتكم بلغة الضاد مميزة.',en:'Well done! Your knowledge of Arabic is impressive.'},
+ thanksPart:{ar:'شكراً لمشاركتكم! كل عام ولغتنا بخير.',en:'Thank you for taking part! Happy Arabic Language Day.'},
+ thanks:{ar:'شكراً لكم',en:'Thank you'}, helps:{ar:'رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.',en:'Your feedback helps us serve your children better.'},
+ bonus:{ar:p=>p+' نقاط مكافأة',en:p=>p+' bonus points'},
+ forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'لـ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>'for '+n.join(' and ')+(m>1?' (each)':'')},
+ need4:{ar:'المكافأة في المسابقة تحتاج 4 إجابات صحيحة، ولا يزال بإمكانكم إكمال الاستبيان ليحصل أبناؤكم على النقاط.',en:'The quiz reward needs 4 correct answers, but you can still complete the survey so your children earn the points.'},
+ goSurvey:{ar:'أكملوا الاستبيان الآن',en:'Complete the survey now'},
+ eDupKid:{ar:'اسم الابن مكرر في النموذج',en:'The same child is entered twice'},
+ invT:{ar:'تحقّقوا من البيانات',en:'Please check your details'},invM:{ar:'بعض البيانات غير صحيحة، ارجعوا إلى النموذج وصحّحوها.',en:'Some details are not valid. Please go back and correct them.'},back2form:{ar:'العودة إلى البيانات',en:'Back to my details'},
+ limT:{ar:'محاولات كثيرة',en:'Too many attempts'},limM:{ar:'تجاوزتم عدد المحاولات المسموح لهذا الرقم، حاولوا بعد ساعة.',en:'Too many submissions from this number. Please try again in an hour.'},
+ already:{ar:n=>'سبق تسجيل مشاركة لـ: '+n.join('، ')+'، فلم تُضف نقاط جديدة.',en:n=>'Already took part: '+n.join(', ')+', so no new points were added for them.'},
+ dupT:{ar:'شاركتم من قبل',en:'You have already taken part'},
+ dupM:{ar:'سبق تسجيل مشاركة لأبنائكم في المسابقة أو الاستبيان، والمشاركة مرة واحدة لكل ابن. شكراً لكم!',en:'Your children have already been registered in the quiz or the survey, and each child can take part once. Thank you!'},
+ closedT:{ar:'انتهت المشاركة',en:'Participation has closed'}, closedM:{ar:'شكراً لاهتمامكم، انتهى وقت المشاركة.',en:'Thank you for your interest; the participation period has ended.'},
+ failT:{ar:'تعذّر الإرسال',en:'Could not send'}, failM:{ar:'تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.',en:'Please check your internet connection and try again.'},
+ retry:{ar:'حاولوا مرة أخرى',en:'Try again'},
+ foot:{ar:'أكاديمية نهضة العالمية · كل عام ولغتنا بخير',en:'Nahda International Academy · Happy Arabic Language Day'},
+ title:{ar:'يوم اللغة العربية · أكاديمية نهضة العالمية',en:'Arabic Language Day · Nahda International Academy'}
+};
+let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
+const t=(k,...a)=>{const v=T[k][LANG];return typeof v==='function'?v(...a):v;};
+
 const QUIZ=[
- {w:'اليوم العالمي للغة العربية',q:'في أي يوم يُحتفل به كل عام؟',o:['18 ديسمبر','21 فبراير','23 سبتمبر','5 أكتوبر']},
- {w:'1973',q:'لماذا اختير هذا اليوم؟ في 18 ديسمبر 1973:',o:['اعتمدت الأمم المتحدة العربية لغةً رسمية','تأسست جامعة الدول العربية','طُبع أول معجم عربي','افتُتحت أول جامعة عربية']},
- {w:'الأمم المتحدة',q:'كم عدد اللغات الرسمية فيها، والعربية واحدة منها؟',o:['6','4','8','10']},
- {w:'أ ب ت ث',q:'كم عدد حروف الهجاء العربية؟',o:['28','24','26','32']},
- {w:'لُغَةُ الـ…',q:'تُلقَّب العربية بلغة:',o:['الضاد','الظاء','العين','الحاء']},
- {w:'قُرْآنًا عَرَبِيًّا',q:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ في أي سورة؟',o:['يوسف','البقرة','الكهف','مريم']},
- {w:'كِتابُ العَيْن',q:'أول معجم في العربية… من صاحبه؟',o:['الخليل بن أحمد الفراهيدي','سيبويه','ابن منظور','الجاحظ']}
+ {w:'اليوم العالمي للغة العربية',we:'World Arabic Language Day',q:'في أي يوم يُحتفل به كل عام؟',qe:'On which day is it celebrated every year?',o:['18 ديسمبر','21 فبراير','23 سبتمبر','5 أكتوبر'],oe:['18 December','21 February','23 September','5 October']},
+ {w:'1973',q:'لماذا اختير هذا اليوم؟ في 18 ديسمبر 1973:',qe:'Why was this day chosen? On 18 December 1973:',o:['اعتمدت الأمم المتحدة العربية لغةً رسمية','تأسست جامعة الدول العربية في القاهرة','طُبع أول معجم عربي حديث كامل','افتُتحت أول جامعة عربية حديثة'],oe:['The UN adopted Arabic as an official language','The Arab League was founded in Cairo','The first complete modern Arabic dictionary was printed','The first modern Arab university opened']},
+ {w:'الأمم المتحدة',we:'United Nations',q:'كم عدد اللغات الرسمية فيها، والعربية واحدة منها؟',qe:'How many official languages does it have, Arabic being one of them?',o:['6','4','8','10']},
+ {w:'أ ب ت ث',q:'كم عدد حروف الهجاء العربية؟',qe:'How many letters are in the Arabic alphabet?',o:['28','24','26','32']},
+ {w:'لُغَةُ الـ…',q:'تُلقَّب العربية بلغة:',qe:'Arabic is nicknamed “the language of…”',o:['الضاد','الظاء','العين','الحاء'],oe:['Ḍād (ض)','Ẓāʾ (ظ)','ʿAyn (ع)','Ḥāʾ (ح)']},
+ {w:'قُرْآنًا عَرَبِيًّا',q:'﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ في أي سورة؟',qe:'In which surah is this verse? ﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾ “We have sent it down as an Arabic Qur’an so that you may understand.”',o:['يوسف','البقرة','الكهف','مريم'],oe:['Yusuf','Al-Baqarah','Al-Kahf','Maryam']},
+ {w:'كِتابُ العَيْن',we:'Kitab al-ʿAyn',q:'أول معجم عربي شامل… من صاحبه؟',qe:'The first comprehensive Arabic dictionary… who wrote it?',o:['الخليل بن أحمد الفراهيدي','سيبويه','ابن منظور','الجاحظ'],oe:['Al-Khalil ibn Ahmad al-Farahidi','Sibawayh','Ibn Manzur','Al-Jahiz']}
 ];
 const SURVEY=[
- {t:'rate',w:'احتفالنا',q:'ما تقييمكم لاحتفال المدرسة باليوم العالمي للغة العربية؟'},
- {t:'one',w:'في البيت',q:'كم يستخدم أبناؤكم العربية في البيت؟',o:['دائماً','غالباً','أحياناً','نادراً']},
- {t:'rate',w:'العربية في نهضة',q:'ما مدى رضاكم عن تعليم اللغة العربية في المدرسة؟'},
- {t:'multi',w:'المهارات',q:'ما المهارات التي يحتاج أبناؤكم دعماً فيها؟ اختر ما ينطبق',o:['القراءة','الكتابة والإملاء','المحادثة','القواعد','الخط','لا يحتاجون دعماً'],x:'لا يحتاجون دعماً'},
- {t:'one',w:'القراءة معاً',q:'كم مرة تقرؤون مع أبنائكم بالعربية؟',o:['يومياً','أسبوعياً','شهرياً','نادراً']},
- {t:'multi',w:'أفكاركم',q:'ما الأنشطة التي تقترحونها لتعزيز العربية؟ اختر ما ينطبق',o:['مسابقات قراءة','مسرح وإلقاء','نادي الخط العربي','رحلات ثقافية','مسابقات شعر','ورش للأسرة']},
- {t:'text',w:'كلمتكم',q:'اقتراح أو ملاحظة (اختياري)'}
+ {t:'rate',w:'احتفالنا',we:'Our celebration',q:'ما تقييمكم لاحتفال المدرسة باليوم العالمي للغة العربية؟',qe:'How do you rate the school’s celebration of World Arabic Language Day?'},
+ {t:'one',w:'في البيت',we:'At home',q:'كم يستخدم أبناؤكم العربية في البيت؟',qe:'How often do your children use Arabic at home?',o:['دائماً','غالباً','أحياناً','نادراً'],oe:['Always','Often','Sometimes','Rarely']},
+ {t:'rate',w:'العربية في نهضة',we:'Arabic at Nahda',q:'ما مدى رضاكم عن تعليم اللغة العربية في المدرسة؟',qe:'How satisfied are you with Arabic teaching at the school?'},
+ {t:'multi',w:'المهارات',we:'Skills',q:'ما المهارات التي يحتاج أبناؤكم دعماً فيها؟ اختاروا كل ما ينطبق',qe:'Which skills do your children need support in? Select all that apply',o:['القراءة','الكتابة والإملاء','المحادثة','القواعد','الخط','لا يحتاجون دعماً'],oe:['Reading','Writing & spelling','Speaking','Grammar','Handwriting','No support needed'],x:'لا يحتاجون دعماً'},
+ {t:'one',w:'القراءة معاً',we:'Reading together',q:'كم مرة تقرؤون مع أبنائكم بالعربية؟',qe:'How often do you read in Arabic with your children?',o:['يومياً','أسبوعياً','شهرياً','نادراً'],oe:['Daily','Weekly','Monthly','Rarely']},
+ {t:'multi',w:'أفكاركم',we:'Your ideas',q:'ما الأنشطة التي تقترحونها لتعزيز العربية؟ اختاروا كل ما ينطبق',qe:'Which activities would you suggest to strengthen Arabic? Select all that apply',o:['مسابقات قراءة','مسرح وإلقاء','نادي الخط العربي','رحلات ثقافية','مسابقات شعر','ورش للأسرة'],oe:['Reading competitions','Drama & public speaking','Arabic calligraphy club','Cultural trips','Poetry competitions','Family workshops']},
+ {t:'text',w:'كلمتكم',we:'Your words',q:'اقتراح أو ملاحظة (اختياري)',qe:'A suggestion or comment (optional)'}
 ];
+const lbl=(q,v)=>{if(LANG!=='en'||!q.oe)return v;const i=q.o.indexOf(v);return i<0?v:q.oe[i];};
 const $=id=>document.getElementById(id);
 const GR=Array.from({length:7},(_,i)=>'Y'+(i+7));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const quizOrd=QUIZ.map(q=>shuffle(q.o));
-let fam=null,mode='quiz',set=QUIZ,cur=0,ans=[],done={quiz:false,survey:false};
-function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','in'));const s=$(id);void s.offsetWidth;s.classList.add('on','in');$('app').scrollTop=0;burst();}
+let fam=null,mode='quiz',set=QUIZ,cur=0,ans=[],done={quiz:false,survey:false},screen='s-intro',lastRes=null;
+function show(id){screen=id;document.body.classList.toggle('inq',id==='s-q'||id==='s-send');document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on','in'));const s=$(id);void s.offsetWidth;s.classList.add('on','in');$('app').scrollTop=0;burst();}
+
+/* language */
+function applyLang(){
+ document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';document.title=t('title');
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-h]').forEach(e=>e.innerHTML=t(e.dataset.h));
+ $('back').textContent=t('back');$('lang').textContent=t('langBtn');
+ const L=LANG==='ar';$('back').style.right=L?'14px':'auto';$('back').style.left=L?'auto':'14px';$('lang').style.left=L?'14px':'auto';$('lang').style.right=L?'auto':'14px';
+ relabel();
+ if(fam)fillHub();
+ if(screen==='s-q')render();
+ if(screen==='s-res'&&lastRes)result(lastRes,true);
+ const fe=$('f-err');if(fe.dataset.k)validate(true);
+}
+$('lang').onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('nv_lang',LANG);}catch(e){}applyLang();};
 $('go1').onclick=()=>show('s-form');
 /* children */
 const kidsBox=$('kids');
 function addKid(){const n=kidsBox.children.length;if(n>=3)return;
  const d=document.createElement('div');d.className='kid';
- d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button">حذف</button></div><label>اسم الطالب/الطالبة الثلاثي</label><input class="kn" maxlength="60"><label>الصف</label><select class="kg"><option value="">اختر</option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select>';
+ d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl1"></label><input class="kn" maxlength="60"><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select>';
  d.querySelector('.rm').onclick=()=>{d.remove();relabel();};kidsBox.appendChild(d);relabel();}
-function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=['الابن الأول','الابن الثاني','الابن الثالث'][i];k.querySelector('.rm').style.display=i?'':'none';});$('add').style.display=kidsBox.children.length>=3?'none':'';}
+function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=t('kidN')[i];const rm=k.querySelector('.rm');rm.textContent=t('remove');rm.style.display=i?'':'none';
+  k.querySelector('.kl1').textContent=t('kidName');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kg option').textContent=t('choose');});
+ $('add').style.display=kidsBox.children.length>=3?'none':'';}
+document.getElementById('s-form').addEventListener('input',()=>{if($('f-err').textContent){$('f-err').textContent='';$('f-err').dataset.k='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}});
 addKid();$('add').onclick=()=>{addKid();const k=kidsBox.lastElementChild;k.querySelector('.kn').focus();};
-const toEn=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-$('go2').onclick=()=>{
+const toEn=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+function validate(quiet){
  const p=$('f-parent').value.trim(),ph=toEn($('f-phone').value).replace(/\D/g,'');
- const kids=[...kidsBox.children].map(k=>({name:k.querySelector('.kn').value.trim(),grade:k.querySelector('.kg').value}));
- let e='';if(!p)e='اكتب اسم ولي الأمر';else if(!/^(9665|05|5)\d{8}$/.test(ph))e='اكتب رقم جوال سعودي صحيحاً مثل 05XXXXXXXX';
- else kids.some((k,i)=>{if(k.name.split(/\s+/).length<2){e='اكتب اسم '+['الابن الأول','الابن الثاني','الابن الثالث'][i]+' كاملاً';return true;}if(!k.grade){e='اختر صف '+['الابن الأول','الابن الثاني','الابن الثالث'][i];return true;}});
- $('f-err').textContent=e;if(e)return;
- fam={parent:p,phone:ph,children:kids};hub();};
-function hub(){$('hub-kids').textContent='الأبناء: '+fam.children.map(k=>k.name.split(' ')[0]+' ('+k.grade+')').join('، ');
+ const kids=[...kidsBox.children].map(k=>({name:k.querySelector('.kn').value.trim().replace(/\s+/g,' '),grade:k.querySelector('.kg').value}));
+ let e='',k='';if(!p){e=t('eParent');k='p';}else if(!/^(009665|9665|05|5)\d{8}$/.test(ph)){e=t('ePhone');k='ph';}
+ else kids.some((c,i)=>{if(c.name.split(' ').length<2){e=t('eKid',t('kidN')[i]);k='k';return true;}if(!c.grade){e=t('eGrade',t('kidN')[i]);k='g';return true;}const nk=x=>x.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ');if(kids.slice(0,i).some(o=>nk(o.name)===nk(c.name))){e=t('eDupKid');k='d';return true;}});
+ $('f-err').textContent=e;$('f-err').dataset.k=e?k:'';
+ document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
+ if(e&&!quiet){let f=null;if(k==='p')f=$('f-parent');else if(k==='ph')f=$('f-phone');else{const idx=kids.findIndex((c,i)=>k==='g'?!c.grade:true);const box=kidsBox.children[Math.max(0,kids.findIndex(c=>(k==='g'?!c.grade:c.name.split(' ').length<2)))]||kidsBox.lastElementChild;f=box&&box.querySelector(k==='g'?'.kg':'.kn');}if(f){f.classList.add('bad');f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}}
+ return e?null:{parent:p,phone:ph,children:kids};
+}
+const DK='ald_done_v1',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
+const saveDone=()=>{try{const m=loadDone();m[fam.phone.slice(-9)]=done;localStorage.setItem(DK,JSON.stringify(m));}catch(e){}};
+$('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;const sv=loadDone()[f.phone.slice(-9)];done={quiz:!!(sv&&sv.quiz),survey:!!(sv&&sv.survey)};fillHub();show('s-hub');};
+function fillHub(){$('hub-kids').textContent=t('kids')+fam.children.map(k=>fname(k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
  $('c-quiz').classList.toggle('done',done.quiz);$('c-survey').classList.toggle('done',done.survey);
- $('hub-note').textContent=done.quiz?'شكراً لكم! سُجّلت مشاركتكم.':'يمكنكم اختيار نشاط واحد فقط.';show('s-hub');}
+ $('hub-note').textContent=done.survey?t('thanksDone'):done.quiz?t('surveyLeft'):t('oneOnly');}
 $('c-quiz').onclick=()=>{if(done.quiz)return;start('quiz');};
 $('c-survey').onclick=()=>{if(done.survey)return;start('survey');};
 function start(m){mode=m;set=m==='quiz'?QUIZ:SURVEY;cur=0;ans=new Array(set.length).fill(null);
  const r=$('route');r.innerHTML='';for(let i=0;i<set.length;i++)r.appendChild(document.createElement('i'));render();show('s-q');}
 const pad=n=>String(n).padStart(2,'0');
+const fname=n=>{const w=String(n).trim().split(/\s+/);return /^(عبد|ابو|أبو|abd|abdul)$/i.test(w[0])&&w[1]?w[0]+' '+w[1]:w[0];};
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function render(){
  const q=set[cur];$('qn').textContent=pad(cur+1)+' / '+pad(set.length);
  [...$('route').children].forEach((r,i)=>{r.className=i<cur?'d':i===cur?'c':'';});
  const b=$('qbody');b.innerHTML='';b.className='in';b.style.display='flex';b.style.flexDirection='column';
- const w=el('div','word'+(/[؀-ۿ]/.test(q.w)?' ar':''),q.w);if(q.w.length>14)w.style.fontSize='clamp(30px,9vw,42px)';b.appendChild(w);
- b.appendChild(el('div','q',q.q));
- const t=mode==='quiz'?'one':q.t;
- if(t==='one'){const os=el('div','opts');(mode==='quiz'?quizOrd[cur]:q.o).forEach((txt,i)=>{const o=el('button','opt'+(txt.length>12?' long':''));
-   o.innerHTML='<span class="k">'+'أبجدهو'[i]+'</span><span class="t"></span>';o.querySelector('.t').textContent=txt;if(ans[cur]===txt)o.classList.add('sel');
-   o.onclick=()=>pick(o,txt,os);os.appendChild(o);});b.appendChild(os);}
- if(t==='rate'){const os=el('div','stars');[1,2,3,4,5].forEach(v=>{const o=el('button','star'+(ans[cur]>=v?' on':''),'★');o.setAttribute('aria-label',v+' من 5');
+ const wt=LANG==='en'&&q.we?q.we:q.w;
+ const w=el('div','word'+(/[؀-ۿ]/.test(wt)?' ar':''),wt);if(wt.length>14)w.style.fontSize='clamp(30px,9vw,42px)';b.appendChild(w);
+ b.appendChild(el('div','q',LANG==='en'?q.qe:q.q));
+ const tp=mode==='quiz'?'one':q.t;
+ if(tp==='one'){const os=el('div','opts');(mode==='quiz'?quizOrd[cur]:q.o).forEach((val,i)=>{const txt=lbl(q,val);const o=el('button','opt'+(txt.length>12?' long':''));
+   o.innerHTML='<span class="k">'+(LANG==='en'?'ABCDEF':'أبجدهو')[i]+'</span><span class="t"></span>';o.querySelector('.t').textContent=txt;if(ans[cur]===val)o.classList.add('sel');
+   o.onclick=()=>pick(o,val,os);os.appendChild(o);});b.appendChild(os);}
+ if(tp==='rate'){const os=el('div','stars');[1,2,3,4,5].forEach(v=>{const o=el('button','star'+(ans[cur]>=v?' on':''),'★');o.setAttribute('aria-label',v+t('of5'));
    o.onclick=()=>{[...os.children].forEach((c,i)=>c.classList.toggle('on',i<v));pick(o,String(v),os,true);};os.appendChild(o);});
-   const lg=el('div','slab');lg.innerHTML='<span>ضعيف</span><span>ممتاز</span>';b.appendChild(os);b.appendChild(lg);}
- if(t==='multi'){const sel=new Set(ans[cur]||[]);const os=el('div','chips');const nx=el('button','btn next','التالي');
-   q.o.forEach(txt=>{const c=el('button','chip'+(sel.has(txt)?' on':''),txt);c.onclick=()=>{if(sel.has(txt))sel.delete(txt);else{if(txt===q.x)sel.clear();else sel.delete(q.x);sel.add(txt);}
-     [...os.children].forEach(x=>x.classList.toggle('on',sel.has(x.textContent)));nx.disabled=!sel.size;};os.appendChild(c);});
+   const lg=el('div','slab');lg.innerHTML='<span></span><span></span>';lg.children[0].textContent=t('weak');lg.children[1].textContent=t('excellent');b.appendChild(os);b.appendChild(lg);}
+ if(tp==='multi'){const sel=new Set(ans[cur]||[]);const os=el('div','chips');const nx=el('button','btn next',t('next'));
+   q.o.forEach(val=>{const c=el('button','chip'+(sel.has(val)?' on':''),lbl(q,val));c.dataset.v=val;c.onclick=()=>{if(sel.has(val))sel.delete(val);else{if(val===q.x)sel.clear();else sel.delete(q.x);sel.add(val);}
+     [...os.children].forEach(x=>x.classList.toggle('on',sel.has(x.dataset.v)));nx.disabled=!sel.size;ans[cur]=q.o.filter(o=>sel.has(o));};os.appendChild(c);});
    nx.disabled=!sel.size;nx.onclick=()=>{ans[cur]=q.o.filter(o=>sel.has(o));advance();};b.appendChild(os);b.appendChild(nx);}
- if(t==='text'){const ta=el('textarea');ta.maxLength=500;ta.placeholder='اكتبوا هنا…';ta.value=ans[cur]||'';const nx=el('button','btn next','إرسال الاستبيان');
+ if(tp==='text'){const ta=el('textarea');ta.maxLength=500;ta.placeholder=t('writeHere');ta.value=ans[cur]||'';ta.oninput=()=>{ans[cur]=ta.value;};const nx=el('button','btn next',t('sendSurvey'));
    nx.onclick=()=>{ans[cur]=ta.value.trim();submit();};b.appendChild(ta);b.appendChild(nx);}
- if(cur>0){const bk=el('button','qback','→ السابق');bk.onclick=()=>{cur--;render();};b.appendChild(bk);}
+ if(cur>0){const bk=el('button','qback',t('prev'));bk.onclick=()=>{cur--;render();};b.appendChild(bk);}
 }
 let busy=false;
 function pick(o,val,os,keep){if(busy)return;busy=true;ans[cur]=val;if(!keep){os.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}os.classList.add('lock');sparkAt(o);
  setTimeout(()=>{busy=false;advance();},650);}
 function advance(){if(cur<set.length-1){cur++;render();burst();}else submit();}
-function submit(){show('s-send');const payload=Object.assign({answers:ans},fam);const fn=mode==='quiz'?'submitQuiz':'submitSurvey';
- if(window.SB_URL){fetch(SB_URL+'/rest/v1/rpc/ald_submit',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:Object.assign({kind:mode},payload)})}).then(r=>r.ok?r.json():Promise.reject()).then(result).catch(()=>result({ok:false,net:true}));}
- else setTimeout(()=>result(mode==='quiz'?{ok:true,score:6,total:7,eligible:true,points:5,awarded:fam.children.map(k=>k.name),already:[],demo:true}:{ok:true,eligible:true,points:5,awarded:fam.children.map(k=>k.name),already:[],demo:true}),1200);}
-function result(r){const s=$('s-res');s.innerHTML='';const add=(tag,cls,txt)=>{const e=el(tag,cls,txt);s.appendChild(e);return e;};
- const other=mode==='quiz'?'survey':'quiz';
- if(r&&(r.ok||r.duplicate)){done.quiz=done.survey=true;}
+function submit(){show('s-send');const payload=Object.assign({answers:ans},fam);
+ if(window.SB_URL){const ac=new AbortController();setTimeout(()=>ac.abort(),20000);fetch(SB_URL+'/rest/v1/rpc/ald_submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:Object.assign({kind:mode},payload)})}).then(r=>r.ok?r.json():Promise.reject()).then(r=>result(r)).catch(()=>result({ok:false,net:true}));}
+}
+function result(r,relang){lastRes=r;const s=$('s-res');s.innerHTML='';const add=(tag,cls,txt)=>{const e=el(tag,cls,txt);s.appendChild(e);return e;};
+ const failQ=r&&r.ok&&mode==='quiz'&&!r.eligible;
+ if(r&&(r.ok||r.duplicate)){done.quiz=true;done.survey=!failQ;saveDone();}
+ const first=fname;
  if(r&&r.ok){
-  if(mode==='quiz'){const sc=add('div','score');sc.innerHTML='<span id="cnt">0</span><small> / '+r.total+'</small>';
-   add('div','msg',r.eligible?'أحسنتم! معرفتكم بلغة الضاد مميزة.':'شكراً لمشاركتكم! كل عام ولغتنا بخير.');}
-  else{add('div','big','شكراً لكم');add('div','msg','رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.');}
-  if(r.eligible){const st=add('div','stamp');st.innerHTML='<b>'+r.points+' نقاط مكافأة</b><span></span>';st.querySelector('span').textContent='لـ '+r.awarded.map(n=>n.split(' ')[0]).join(' و')+(r.awarded.length>1?' (لكلٍّ منهم)':'');}
-  else add('div','msg','الحصول على المكافأة يحتاج 4 إجابات صحيحة أو أكثر.');
-  if(r.already&&r.already.length)add('div','fine','سبقت مشاركة: '+r.already.join('، ')+'، فلم تُضف لهم نقاط جديدة.');
- }else if(r&&r.duplicate){add('div','big','شاركتم من قبل');add('div','msg','سبق تسجيل مشاركة لأبنائكم في المسابقة أو الاستبيان، والمشاركة مرة واحدة لكل ابن. شكراً لكم!');}
- else{add('div','big',r&&r.closed?'انتهت المشاركة':'تعذّر الإرسال');add('div','msg',r&&r.closed?'شكراً لاهتمامكم، انتهى وقت المشاركة.':'تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.');
-  if(r&&(r.net||r.invalid)){const b=add('button','btn','حاول مرة أخرى');b.style.marginTop='30px';b.onclick=submit;}}
+  if(mode==='quiz'){const sc=add('div','score');sc.innerHTML='<span id="cnt">'+(relang?r.score:0)+'</span><small> / '+r.total+'</small>';
+   add('div','msg',r.eligible?t('great'):t('thanksPart'));}
+  else{add('div','big',t('thanks'));add('div','msg',t('helps'));}
+  if(r.eligible){const st=add('div','stamp'+(relang?' go':''));st.innerHTML='<b></b><span></span>';st.querySelector('b').textContent=t('bonus',r.points);st.querySelector('span').textContent=t('forKids',r.awarded.map(first),r.awarded.length);}
+  else{add('div','msg',t('need4'));if(!relang){}const gs=add('button','btn',t('goSurvey'));gs.style.marginTop='26px';gs.onclick=()=>start('survey');}
+  if(r.already&&r.already.length)add('div','fine',t('already',r.already));
+ }else if(r&&r.duplicate){add('div','big',t('dupT'));add('div','msg',t('dupM'));}
+ else if(r&&r.invalid){add('div','big',t('invT'));add('div','msg',t('invM'));const b=add('button','btn',t('back2form'));b.style.marginTop='30px';b.onclick=()=>show('s-form');}
+ else if(r&&r.limited){add('div','big',t('limT'));add('div','msg',t('limM'));}
+ else{add('div','big',r&&r.closed?t('closedT'):t('failT'));add('div','msg',r&&r.closed?t('closedM'):t('failM'));
+  if(r&&r.net){const b=add('button','btn',t('retry'));b.style.marginTop='30px';b.onclick=submit;}}
  add('div','spacer');
- 
- add('div','foot','أكاديمية نهضة العالمية · كل عام ولغتنا بخير'+'');
+ add('div','foot',t('foot'));
+ if(relang)return;
  show('s-res');
  const c=$('cnt');if(c&&r.score){let n=0;const iv=setInterval(()=>{c.textContent=++n;if(n>=r.score){clearInterval(iv);fin();}},900/r.score);}else fin();
  function fin(){const st=s.querySelector('.stamp');if(st){st.classList.add('go');setTimeout(confetti,1300);}}
 }
-
+applyLang();
 /* background: drifting Arabic letters + gold dust */
 const cv=$('fx'),cx=cv.getContext('2d');let W,H,DPR,P=[],SP=[];
 const L='ضادعربيةكلمسفرقهوصجبطنخز';

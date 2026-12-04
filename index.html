@@ -17,37 +17,50 @@ h1{font-family:'Noto Kufi Arabic';font-weight:900;font-size:28px;color:#E3D2AA;m
 .ev .tag{display:inline-block;margin-top:6px;font:700 12px 'IBM Plex Sans Arabic';padding:3px 11px;border-radius:20px}
 .on{border:1.5px solid rgba(227,210,170,.65);background:linear-gradient(135deg,rgba(207,128,68,.28),rgba(0,0,0,.28));box-shadow:0 10px 30px rgba(0,0,0,.3);animation-delay:.4s}
 .on .ic{background:#E3D2AA;color:#812146}.on b{color:#E3D2AA}.on .tag{background:#2e7d32;color:#fff}
-.on .go{flex:none;font-size:26px;color:#E3D2AA;transition:transform .2s}.on:active{transform:scale(.98)}.on:hover .go{transform:translateX(-5px)}
+.on .go{flex:none;font-size:26px;color:#E3D2AA;transition:transform .2s}.on:active{transform:scale(.98)}.on:hover .go{transform:translateX(-5px)}[dir=ltr] .on:hover .go{transform:translateX(5px)}
 .on::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.14) 50%,transparent 70%);transform:translateX(100%);animation:shine 3.5s 1.2s infinite}
 .soon{border:1.5px dashed rgba(153,218,238,.45);background:rgba(0,0,0,.22);cursor:default;animation-delay:.55s}
 .soon .ic{background:rgba(153,218,238,.15);color:#99DAEE;font-size:28px}.soon b{color:#99DAEE}.soon .tag{background:rgba(153,218,238,.18);color:#99DAEE}
 .soon .lock{flex:none;opacity:.7}
-footer{margin-top:34px;font-size:12px;color:rgba(255,255,255,.45)}
+.lang{position:fixed;top:12px;left:14px;z-index:5;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;background:#2a0817;border:1px solid rgba(227,210,170,.4);padding:0 15px;min-height:44px;border-radius:22px;cursor:pointer}
+[dir=ltr] .lang{left:auto;right:14px}[dir=ltr] .ev{text-align:left}
+footer{margin-top:34px;font-size:12px;color:rgba(255,255,255,.68)}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes shine{0%{transform:translateX(100%)}40%,100%{transform:translateX(-100%)}}
 </style></head>
-<body><main>
+<body><button class="lang" id="lang" type="button"></button><main>
 <img class="logo" src="data:image/png;base64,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" alt="أكاديمية نهضة العالمية">
-<h1>فعاليات أولياء الأمور</h1><p class="sub">أكاديمية نهضة العالمية</p>
-<p class="hint">اختر الفعالية للمشاركة</p>
+<h1 data-t="h1"></h1><p class="sub" data-t="school"></p>
+<p class="hint" data-t="hint"></p>
 <div id="events"></div>
-<footer>مشاركتكم تمنح أبناءكم نقاطاً مكافأة</footer>
+<footer data-t="foot"></footer>
 </main>
 <script>
 /* لإضافة فعالية أو فتحها: عدّل هذه القائمة فقط. status: "open" تفتح، "soon" ترقبوا، "closed" تُخفى */
+var T={h1:["فعاليات أولياء الأمور","Parent Events"],school:["أكاديمية نهضة العالمية","Nahda International Academy"],hint:["اختر الفعالية للمشاركة","Choose an event to take part"],foot:["مشاركتكم تمنح أبناءكم نقاطاً مكافأة","Your participation earns your children bonus points"],lang:["English","عربي"],title:["أكاديمية نهضة · فعاليات أولياء الأمور","Nahda Academy · Parent Events"]};
 var EVENTS=[
- {id:"arabic-day",status:"open",icon:"ض",title:"يوم اللغة العربية",desc:"مسابقة أو استبيان لأولياء الأمور · ديسمبر 2026",tag:"متاح الآن"},
- {id:"sports-day",status:"soon",icon:"🏅",title:"ترقبوا اليوم الرياضي",desc:"تُفتح المشاركة في يوم الفعالية",tag:"قريباً"}
+ {id:"arabic-day",status:"open",icon:"ض",title:["يوم اللغة العربية","Arabic Language Day"],desc:["مسابقة أو استبيان · ديسمبر 2026","A quiz or a survey · December 2026"],tag:["متاح الآن","Open now"]},
+ {id:"sports-day",status:"soon",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>',title:["ترقبوا اليوم الرياضي","Coming soon: Sports Day"],desc:["تُفتح المشاركة في يوم الفعالية","Opens on the day of the event"],tag:["قريباً","Soon"]}
 ];
+var L=0;try{L=localStorage.getItem("nv_lang")==="en"?1:0;}catch(e){}
 var box=document.getElementById("events");
-EVENTS.forEach(function(e,i){
- if(e.status==="closed")return;
- var el=document.createElement(e.status==="open"?"a":"div");
- el.className="ev "+(e.status==="open"?"on":"soon");
- if(e.status==="open")el.href=e.id+"/";
- el.style.animationDelay=(0.4+i*0.15)+"s";
- el.innerHTML='<div class="ic">'+e.icon+'</div><div class="tx"><b>'+e.title+'</b><span>'+e.desc+'</span><br><span class="tag">'+e.tag+'</span></div>'+(e.status==="open"?'<div class="go">←</div>':'<svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
- box.appendChild(el);
-});
+function draw(){
+ document.documentElement.lang=L?"en":"ar";document.documentElement.dir=L?"ltr":"rtl";document.title=T.title[L];
+ document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[e.dataset.t][L];});
+ document.getElementById("lang").textContent=T.lang[L];
+ box.innerHTML="";
+ EVENTS.forEach(function(e,i){
+  if(e.status==="closed")return;
+  var el=document.createElement(e.status==="open"?"a":"div");
+  el.className="ev "+(e.status==="open"?"on":"soon");
+  if(e.status==="open")el.href=e.id+"/";
+  el.style.animationDelay=(0.4+i*0.15)+"s";
+  el.innerHTML='<div class="ic">'+e.icon+'</div><div class="tx"><b>'+e.title[L]+'</b><span>'+e.desc[L]+'</span><br><span class="tag">'+e.tag[L]+'</span></div>'+(e.status==="open"?'<div class="go">'+(L?'→':'←')+'</div>':'<svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
+  if(e.status!=="open")el.setAttribute("aria-disabled","true");
+  box.appendChild(el);
+ });
+}
+document.getElementById("lang").onclick=function(){L=1-L;try{localStorage.setItem("nv_lang",L?"en":"ar");}catch(e){}draw();};
+draw();
 </script>
 </body></html>
