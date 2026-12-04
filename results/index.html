@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>اللوحة الشاملة · فعاليات أولياء الأمور</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{--m:#812146;--o:#CF8044;--s:#4fa9c9;--b:#E3D2AA;--bg:#eef0f3;--ink:#252423;--mut:#605e5c;--line:#e1dfdd}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 'IBM Plex Sans Arabic',system-ui,sans-serif}
+header{background:var(--m);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 20px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+header img{width:55px;height:40px}header h1{font:800 18px 'Noto Kufi Arabic';flex:1}header .upd{font-size:12px;opacity:.85}
+.hb{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:6px;padding:7px 14px;font:600 13px 'IBM Plex Sans Arabic';cursor:pointer;text-decoration:none}
+.hb:hover{background:rgba(255,255,255,.25)}
+.wrap{padding:16px 20px 40px;max-width:1500px;margin:auto}
+.slicers{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:14px}
+.slicers b{font-size:12px;color:var(--mut);margin-inline-end:6px}
+.chip{border:1px solid #c8c6c4;background:#fff;border-radius:4px;padding:4px 11px;margin:2px;font:600 12.5px 'IBM Plex Sans Arabic';cursor:pointer;color:var(--ink)}
+.chip.on{background:var(--m);border-color:var(--m);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;border-top:3px solid var(--m)}
+.kpi .v{font:700 30px 'IBM Plex Sans Arabic';line-height:1.2}.kpi .l{font-size:12.5px;color:var(--mut)}
+.kpi:nth-child(2){border-top-color:var(--o)}.kpi:nth-child(3){border-top-color:var(--s)}.kpi:nth-child(5){border-top-color:#2e7d32}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column}
+.card h3{font:700 14px 'IBM Plex Sans Arabic';margin-bottom:8px}
+.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.fig{position:relative;height:260px}
+.sect{font:800 15px 'Noto Kufi Arabic';color:var(--m);margin:22px 0 10px}
+.evs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ev{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;border-inline-start:5px solid var(--m)}
+.ev.soon{border-inline-start-color:#a19f9d;background:#faf9f8}
+.ev h4{font:800 16px 'Noto Kufi Arabic';display:flex;justify-content:space-between;align-items:center;gap:8px}
+.st{font:600 11.5px 'IBM Plex Sans Arabic';padding:2px 10px;border-radius:10px;background:#dff6dd;color:#107c10}.soon .st{background:#edebe9;color:var(--mut)}
+.ev .mini{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.ev .mini div{background:#f3f2f1;border-radius:4px;padding:6px;text-align:center}.ev .mini b{display:block;font-size:20px}.ev .mini span{font-size:11px;color:var(--mut)}
+.ev a{display:inline-block;background:var(--m);color:#fff;text-decoration:none;border-radius:5px;padding:6px 14px;font-weight:600;font-size:13px}
+.ev .wait{color:var(--mut);font-size:13px;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:#f3f2f1;text-align:right;padding:8px;font-weight:700;position:sticky;top:0}
+td{padding:7px 8px;border-top:1px solid var(--line)}.tbl{max-height:420px;overflow:auto}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+#login{position:fixed;inset:0;background:linear-gradient(160deg,var(--m),#2a0817);display:flex;align-items:center;justify-content:center;z-index:9}
+#login form{background:#fff;border-radius:10px;padding:28px;width:min(360px,90vw);text-align:center}
+#login h2{font:800 18px 'Noto Kufi Arabic';color:var(--m);margin:10px 0 14px}
+#login input{width:100%;padding:12px;border:1px solid #c8c6c4;border-radius:6px;font:600 16px 'IBM Plex Sans Arabic';text-align:center;direction:ltr}
+#login button{width:100%;margin-top:12px;padding:12px;border:0;border-radius:6px;background:var(--m);color:#fff;font:700 15px 'IBM Plex Sans Arabic';cursor:pointer}
+#lerr{color:#a4262c;min-height:20px;margin-top:8px;font-size:13px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-column:span 6}.c8,.c6{grid-column:span 12}}
+@media(max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.c4{grid-column:span 12}header h1{font-size:14px}.upd{display:none}}
+</style></head><body>
+<div id="login"><form id="lf"><img src="data:image/png;base64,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" width="110" height="80" alt=""><h2>اللوحة الشاملة للفعاليات</h2>
+<input id="pin" type="password" placeholder="كلمة المرور" autocomplete="current-password"><button>دخول</button><div id="lerr"></div></form></div>
+
+<header><img src="data:image/png;base64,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" alt=""><h1>اللوحة الشاملة · فعاليات أولياء الأمور</h1><span class="upd" id="upd"></span>
+<button class="hb" id="refresh">تحديث</button><button class="hb" id="xls">تنزيل Excel</button></header>
+
+<div class="wrap">
+ <div class="slicers"><div><b>الفعالية</b><span id="sl-ev"></span></div><div><b>الصف</b><span id="sl-grade"></span></div></div>
+ <div class="kpis" id="kpis"></div>
+
+ <div class="sect">الفعاليات</div>
+ <div class="evs" id="evs"></div>
+
+ <div class="sect">المقارنة بين الفعاليات</div>
+ <div class="grid">
+  <div class="card c6"><h3>المشاركات في كل فعالية</h3><div class="fig"><canvas id="ch-ev"></canvas></div></div>
+  <div class="card c6"><h3>الطلاب المستفيدون حسب الصف</h3><div class="fig"><canvas id="ch-grade"></canvas></div></div>
+  <div class="card c8"><h3>المشاركات عبر الوقت</h3><div class="fig"><canvas id="ch-time"></canvas></div></div>
+  <div class="card c4"><h3>توزيع الأنشطة</h3><div class="fig"><canvas id="ch-act"></canvas></div></div>
+ </div>
+
+ <div class="sect">أولياء الأمور الأكثر تفاعلاً</div>
+ <div class="card c12"><div class="tbl"><table id="tp"><thead><tr><th>ولي الأمر</th><th>الجوال</th><th>عدد الفعاليات</th><th>الفعاليات</th><th>نقاط أبنائه</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const SB='https://ttbzddqkiwzvwxzqkplm.supabase.co',KEY='sb_publishable_TwoP6f7968_xGpTpDRwl7g_olvo-ftO';
+const rpc=(fn,body)=>fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+KEY},body:JSON.stringify(body)}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GR=['Y7','Y8','Y9','Y10','Y11','Y12','Y13'];
+const PAL=['#812146','#CF8044','#4fa9c9','#d9c08a','#6b4c9a','#8a8886'];
+/* سجل الفعاليات: لكل فعالية دالة إدارة في قاعدة البيانات ولوحة خاصة بها.
+   لإضافة فعالية جديدة: أضف عنصراً هنا مع load يعيد {subs:[{activity,phone,parent,kids:[{grade}],created_at}], pts:[{grade,points,recorded,activity}]} */
+const EVENTS=[
+ {id:'arabic-day',name:'يوم اللغة العربية',date:'ديسمبر 2026',status:'open',dash:'../arabic-day/results/',
+  load:pin=>rpc('ald_admin',{p_pin:pin}).then(r=>{if(!r.ok)throw 'pin';return {
+    subs:[...r.quiz.map(q=>({activity:'المسابقة',phone:q.phone,parent:q.parent,kids:q.kids||[],created_at:q.created_at})),...r.survey.map(q=>({activity:'الاستبيان',phone:q.phone,parent:q.parent,kids:q.kids||[],created_at:q.created_at}))],
+    pts:r.points.map(p=>({grade:p.grade,points:p.points,recorded:p.recorded,activity:p.activity,student:p.student,parent:p.parent,phone:p.phone}))};})},
+ {id:'sports-day',name:'اليوم الرياضي',date:'قريباً',status:'soon'}
+];
+let PIN='',DATA={},charts={};const F={ev:'all',grades:new Set()};
+Chart.defaults.font.family="'IBM Plex Sans Arabic',sans-serif";Chart.defaults.color='#605e5c';Chart.defaults.plugins.legend.labels.boxWidth=12;
+function load(p){
+ $('lerr').textContent='...';
+ const live=EVENTS.filter(e=>e.load);
+ return Promise.all(live.map(e=>e.load(p).then(d=>[e.id,d]))).then(arr=>{
+  PIN=p;try{sessionStorage.setItem('nv_pin',p)}catch(e){}
+  DATA=Object.fromEntries(arr);$('login').style.display='none';draw();
+ }).catch(err=>{$('lerr').textContent=err==='pin'?'كلمة المرور غير صحيحة':'تعذّر الاتصال، حاول مرة أخرى';});
+}
+$('lf').onsubmit=e=>{e.preventDefault();load($('pin').value.trim());};
+try{const s=sessionStorage.getItem('nv_pin');if(s)load(s);}catch(e){}
+$('refresh').onclick=()=>load(PIN);
+function chips(el,items,isOn,onClick){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(isOn(v)?' on':'');b.textContent=l;b.onclick=()=>{onClick(v);draw();};el.appendChild(b);});}
+function chart(id,cfg){if(charts[id])charts[id].destroy();cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:500}},cfg.options||{});const sc=cfg.options.scales;if(sc){sc.x=Object.assign({},sc.x,{reverse:true});sc.y=Object.assign({},sc.y,{position:'right'});}charts[id]=new Chart($(id),cfg);}
+const gOK=g=>!F.grades.size||F.grades.has(g);
+function view(){ // filtered per event
+ const out={};
+ EVENTS.forEach(e=>{const d=DATA[e.id];if(!d||(F.ev!=='all'&&F.ev!==e.id))return;
+  out[e.id]={subs:d.subs.filter(s=>s.kids.some(k=>gOK(k.grade))),pts:d.pts.filter(p=>gOK(p.grade))};});
+ return out;
+}
+function draw(){
+ chips($('sl-ev'),[['all','الكل'],...EVENTS.filter(e=>e.load).map(e=>[e.id,e.name])],v=>F.ev===v,v=>F.ev=v);
+ chips($('sl-grade'),[['__all','الكل'],...GR.map(g=>[g,g])],v=>v==='__all'?!F.grades.size:F.grades.has(v),v=>{if(v==='__all')F.grades.clear();else F.grades.has(v)?F.grades.delete(v):F.grades.add(v);});
+ $('upd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+ const V=view(),ids=Object.keys(V);
+ const subs=ids.flatMap(i=>V[i].subs.map(s=>Object.assign({ev:i},s))),pts=ids.flatMap(i=>V[i].pts.map(p=>Object.assign({ev:i},p)));
+ const K=[[EVENTS.filter(e=>e.status==='open').length+' / '+EVENTS.length,'فعاليات مفتوحة'],[subs.length,'مشاركات أولياء الأمور'],[new Set(subs.map(s=>s.phone)).size,'أولياء أمور مختلفون'],[pts.length,'طلاب مستفيدون'],[pts.reduce((a,p)=>a+p.points,0),'نقاط ممنوحة'],[pts.filter(p=>p.points&&!p.recorded).length,'نقاط لم تُرصد بعد']];
+ $('kpis').innerHTML=K.map(([v,l])=>'<div class="kpi"><div class="v">'+esc(v)+'</div><div class="l">'+l+'</div></div>').join('');
+ // event cards (unfiltered by event, filtered by grade)
+ $('evs').innerHTML=EVENTS.map(e=>{
+  if(!DATA[e.id])return '<div class="ev soon"><h4>'+esc(e.name)+'<span class="st">'+(e.status==='soon'?'قريباً':'مغلقة')+'</span></h4><div class="wait">'+esc(e.date)+' · ستظهر بياناتها هنا عند فتحها</div></div>';
+  const s=DATA[e.id].subs.filter(x=>x.kids.some(k=>gOK(k.grade))),p=DATA[e.id].pts.filter(x=>gOK(x.grade));
+  return '<div class="ev"><h4>'+esc(e.name)+'<span class="st">'+(e.status==='open'?'مفتوحة':'منتهية')+'</span></h4><div class="mini"><div><b>'+s.length+'</b><span>مشاركة</span></div><div><b>'+p.length+'</b><span>طالب</span></div><div><b>'+p.reduce((a,x)=>a+x.points,0)+'</b><span>نقطة</span></div><div><b>'+p.filter(x=>x.points&&!x.recorded).length+'</b><span>لم تُرصد</span></div></div><a href="'+e.dash+'">فتح لوحة الفعالية ←</a></div>';
+ }).join('');
+ const evName=i=>EVENTS.find(e=>e.id===i).name;
+ chart('ch-ev',{type:'bar',data:{labels:ids.map(evName),datasets:[{label:'مشاركات',data:ids.map(i=>V[i].subs.length),backgroundColor:PAL[0]},{label:'طلاب مستفيدون',data:ids.map(i=>V[i].pts.length),backgroundColor:PAL[1]}]},options:{plugins:{legend:{position:'top'}},scales:{x:{grid:{display:false}},y:{ticks:{precision:0}}}}});
+ chart('ch-grade',{type:'bar',data:{labels:GR,datasets:ids.map((i,n)=>({label:evName(i),data:GR.map(g=>V[i].pts.filter(p=>p.grade===g).length),backgroundColor:PAL[n%PAL.length]}))},options:{plugins:{legend:{position:'top'}},scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,ticks:{precision:0}}}}});
+ const day=t=>new Date(t).toLocaleDateString('en-GB',{day:'2-digit',month:'2-digit',year:'numeric'});
+ const days=[...new Set(subs.map(s=>s.created_at).sort().map(day))];
+ chart('ch-time',{type:'line',data:{labels:days,datasets:ids.map((i,n)=>({label:evName(i),data:days.map(d=>V[i].subs.filter(s=>day(s.created_at)===d).length),borderColor:PAL[n%PAL.length],backgroundColor:PAL[n%PAL.length],tension:.3,pointRadius:4}))},options:{plugins:{legend:{position:'top'}},scales:{y:{ticks:{precision:0}},x:{grid:{display:false}}}}});
+ const acts={};subs.forEach(s=>{const k=evName(s.ev)+' · '+s.activity;acts[k]=(acts[k]||0)+1;});
+ chart('ch-act',{type:'doughnut',data:{labels:Object.keys(acts),datasets:[{data:Object.values(acts),backgroundColor:PAL,borderWidth:2}]},options:{cutout:'58%',plugins:{legend:{position:'bottom'}}}});
+ // engaged parents
+ const P={};subs.forEach(s=>{const k=s.phone;P[k]=P[k]||{parent:s.parent,phone:s.phone,evs:new Set(),pts:0};P[k].evs.add(evName(s.ev));});
+ pts.forEach(p=>{if(P[p.phone])P[p.phone].pts+=p.points;});
+ const rows=Object.values(P).sort((a,b)=>b.evs.size-a.evs.size||b.pts-a.pts);
+ $('tp').tBodies[0].innerHTML=rows.length?rows.map(r=>'<tr><td>'+esc(r.parent)+'</td><td dir="ltr">'+esc(r.phone)+'</td><td>'+r.evs.size+'</td><td>'+esc([...r.evs].join('، '))+'</td><td>'+r.pts+'</td></tr>').join(''):'<tr><td colspan="5" class="empty">لا توجد مشاركات بعد</td></tr>';
+}
+$('xls').onclick=()=>{
+ const wb=XLSX.utils.book_new();
+ const S=EVENTS.map(e=>{const d=DATA[e.id];return {'الفعالية':e.name,'الموعد':e.date,'الحالة':d?(e.status==='open'?'مفتوحة':'منتهية'):'قريباً','المشاركات':d?d.subs.length:0,'أولياء أمور مختلفون':d?new Set(d.subs.map(s=>s.phone)).size:0,'طلاب مستفيدون':d?d.pts.length:0,'مجموع النقاط':d?d.pts.reduce((a,p)=>a+p.points,0):0,'لم تُرصد':d?d.pts.filter(p=>p.points&&!p.recorded).length:0};});
+ const A=EVENTS.filter(e=>DATA[e.id]).flatMap(e=>DATA[e.id].pts.map(p=>({'الفعالية':e.name,'النشاط':p.activity,'الصف':p.grade,'الطالب':p.student,'النقاط':p.points,'ولي الأمر':p.parent,'الجوال':p.phone,'رُصدت':p.recorded?'نعم':'لا'})));
+ const G=GR.map(g=>Object.assign({'الصف':g},...EVENTS.filter(e=>DATA[e.id]).map(e=>({[e.name]:DATA[e.id].pts.filter(p=>p.grade===g).length}))));
+ [['ملخص الفعاليات',S],['الطلاب حسب الصف',G],['كل النقاط',A]].forEach(([n,d])=>{const ws=XLSX.utils.json_to_sheet(d.length?d:[{'':'لا توجد بيانات'}]);ws['!views']=[{RTL:true}];XLSX.utils.book_append_sheet(wb,ws,n);});
+ wb.Workbook={Views:[{RTL:true}]};
+ XLSX.writeFile(wb,'اللوحة-الشاملة-للفعاليات-'+new Date().toISOString().slice(0,10)+'.xlsx');
+};
+}
+</script></body></html>
