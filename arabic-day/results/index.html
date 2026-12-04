@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://ttbzddqkiwzvwxzqkplm.supabase.co; base-uri 'none'; form-action 'none'">
 <title>نتائج يوم لغة الضاد · لوحة الإدارة</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -90,8 +90,8 @@ header{flex-wrap:wrap}
  </tr></thead><tbody></tbody></table></div></div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="../../lib/chart-4.4.1.umd.js"></script>
+<script src="../../lib/xlsx-0.18.5.full.min.js"></script>
 <script>
 {
 /* ===== i18n (مشترك بين اللوحتين) ===== */
@@ -112,7 +112,7 @@ const EN={
 'أولياء الأمور الأكثر تفاعلاً':'Most engaged parents','عدد الفعاليات':'No. of events','نقاط أبنائه':'Children’s points','بيانات أولياء الأمور غير موثّقة؛ طابِق الاسم مع سجل الطالب قبل الرصد.':'Parent data is self-reported; match the name with the student record before recording.',
 'مشاركة':'submissions','طالب':'students','نقطة':'points','فتح لوحة الفعالية ←':'Open event dashboard →','مفتوحة':'Open','منتهية':'Ended','قريباً':'Soon','مغلقة':'Closed','ستظهر بياناتها هنا عند فتحها':'Its data will appear here once it opens',
 'يوم اللغة العربية':'Arabic Language Day','اليوم الرياضي':'Sports Day','مشاركات':'Submissions',
-'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 15 دقيقة':'Too many attempts, wait 15 minutes','آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5',' من ':' of ',
+'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 10 دقائق':'Too many attempts, wait 15 minutes','آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5',' من ':' of ',
 'تاريخ اليوم العالمي':'Date of the world day','سبب اختيار اليوم':'Why the day was chosen','عدد لغات الأمم المتحدة':'Number of UN languages','عدد الحروف':'Number of letters','لغة الضاد':'Language of Ḍād','سورة يوسف':'Surah Yusuf','أول معجم':'First dictionary',
 'دائماً':'Always','غالباً':'Often','أحياناً':'Sometimes','نادراً':'Rarely','يومياً':'Daily','أسبوعياً':'Weekly','شهرياً':'Monthly',
 'القراءة':'Reading','الكتابة والإملاء':'Writing & spelling','المحادثة':'Speaking','القواعد':'Grammar','الخط':'Handwriting','لا يحتاجون دعماً':'No support needed',
@@ -121,7 +121,7 @@ const EN={
 'تقييم الاحتفال (1-5)':'Celebration rating (1-5)','العربية في البيت':'Arabic at home','الرضا عن تعليم العربية (1-5)':'Satisfaction with Arabic teaching (1-5)','القراءة مع الأبناء':'Reading with children','اقتراح أو ملاحظة':'Suggestion or comment','ديسمبر 2026':'December 2026','اسم مشابه مسجّل أكثر من مرة':'A similar name is registered more than once','يُعلن لاحقاً':'To be announced'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
-const _=s=>LANG==='en'&&EN[s]!=null?EN[s]:s;
+const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
 const ORIG=new Map();
 function staticLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
@@ -151,7 +151,7 @@ Chart.defaults.font.family="'IBM Plex Sans Arabic',sans-serif";Chart.defaults.co
 function showLogin(msg){$('login').style.display='';$('lerr').textContent=msg?_(msg):'';}
 function fetchData(){return rpc('ald_admin',{p_token:TOK}).then(r=>{if(!r.ok){try{sessionStorage.removeItem('nv_tok')}catch(e){}showLogin();return;}$('login').style.display='none';D=r;draw();}).catch(()=>{if(!D)showLogin('تعذّر الاتصال، حاول مرة أخرى');});}
 function login(p){$('lerr').textContent='...';rpc('ald_login',{p_pin:p}).then(r=>{
-  if(r.locked)return showLogin('محاولات كثيرة، انتظر 15 دقيقة');
+  if(r.locked)return showLogin('محاولات كثيرة، انتظر 10 دقائق');
   if(!r.ok)return showLogin('كلمة المرور غير صحيحة');
   TOK=r.token;try{sessionStorage.setItem('nv_tok',TOK)}catch(e){}$('pin').value='';fetchData();
  }).catch(()=>showLogin('تعذّر الاتصال، حاول مرة أخرى'));}
