@@ -113,7 +113,7 @@ function filtered(){
  const sur=F.act==='المسابقة'?[]:D.survey.filter(q=>kidGrades(q).some(gOK));
  return {pts,quiz,sur};
 }
-function chart(id,cfg){ if(charts[id])charts[id].destroy(); cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:500}},cfg.options||{}); charts[id]=new Chart($(id),cfg); }
+function chart(id,cfg){ if(charts[id])charts[id].destroy(); cfg.options=Object.assign({responsive:true,maintainAspectRatio:false,animation:{duration:500}},cfg.options||{}); const sc=cfg.options.scales; if(sc){sc.x=Object.assign({},sc.x,{reverse:true});sc.y=Object.assign({},sc.y,{position:'right'});} charts[id]=new Chart($(id),cfg); }
 const count=(arr,keys)=>keys.map(k=>arr.filter(x=>x===k).length);
 const bars=(labels,data,color,horiz,pct)=>({type:'bar',data:{labels,datasets:[{data,backgroundColor:color,borderRadius:3}]},options:{indexAxis:horiz?'y':'x',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>pct?c.raw+'%':c.raw}}},scales:{x:{grid:{display:!horiz},ticks:{precision:0},max:pct&&horiz?100:undefined},y:{grid:{display:!!horiz?false:true},ticks:{precision:0},max:pct&&!horiz?100:undefined}}}});
 const donut=(labels,data)=>({type:'doughnut',data:{labels,datasets:[{data,backgroundColor:PAL,borderWidth:2}]},options:{cutout:'58%',plugins:{legend:{position:'bottom'}}}});
