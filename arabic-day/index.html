@@ -349,8 +349,13 @@ function validate(quiet){
 }
 if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem('ald_done_v2');}catch(e){}history.replaceState(null,'',location.pathname);}
 const hk=x=>{let h=5381;for(const c of 'ald:'+x)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};const DK='ald_done_v2',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
-const saveDone=()=>{try{const m=loadDone();m[hk(fam.phone.slice(-9))]=done;localStorage.setItem(DK,JSON.stringify(m));}catch(e){}};
-$('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;const sv=loadDone()[hk(f.phone.slice(-9))];done={quiz:!!(sv&&sv.quiz),survey:!!(sv&&sv.survey)};fillHub();show('s-hub');};
+const saveDone=()=>{};try{localStorage.removeItem(DK);localStorage.removeItem('ald_done_v1');}catch(e){}
+$('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;done={quiz:false,survey:false};
+ const go=$('go2');go.disabled=true;
+ const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
+ fetch(SB_URL+'/rest/v1/rpc/ald_status',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:{phone:f.phone,children:f.children.map(c=>c.sid?{sid:c.sid}:{name:c.name,grade:c.grade})}})})
+  .then(r=>r.ok?r.json():null).then(st=>{if(st){done.quiz=!!st.quiz;done.survey=!!st.survey;}}).catch(()=>{})
+  .finally(()=>{go.disabled=false;fillHub();show('s-hub');});};
 function fillHub(){$('hub-kids').textContent=t(fam.children.length>1?'kids':'kid1')+fam.children.map(k=>fname(LANG==='en'&&k.en?k.en:k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
  $('c-quiz').classList.toggle('done',done.quiz);$('c-survey').classList.toggle('done',done.survey);
  $('hub-note').textContent=done.survey?t('thanksDone'):done.quiz?t('surveyLeft'):t('oneOnly');}
