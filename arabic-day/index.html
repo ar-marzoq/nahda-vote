@@ -197,8 +197,10 @@ const T={
  privacy:{ar:'تُستخدم البيانات لرصد المكافأة فقط.',en:'Your details are used only to record the reward.'},
  kidN:{ar:['الابن الأول','الابن الثاني','الابن الثالث'],en:['First child','Second child','Third child']},
  remove:{ar:'حذف',en:'Remove'}, kidName:{ar:'اسم الطالب',en:'Student’s name'}, kidNameType:{ar:'اكتبوا اسم الطالب الثلاثي',en:'Type the student’s full name (three names)'},
+ klass:{ar:'الفصل',en:'Class'}, chooseClass:{ar:'اختاروا الفصل',en:'Choose the class'}, pickClassFirst:{ar:'اختاروا الفصل أولاً',en:'Choose the class first'},
  pickName:{ar:'اختاروا اسم ابنكم من القائمة',en:'Choose your child’s name'}, pickYearFirst:{ar:'اختاروا الصف أولاً',en:'Choose the year first'}, loading:{ar:'جارٍ تحميل الأسماء…',en:'Loading names…'},
  notListed:{ar:'اسم ابني غير موجود في القائمة',en:'My child’s name is not listed'}, typeHint:{ar:'سيُراجَع الاسم قبل رصد النقاط.',en:'The name will be checked before points are entered.'},
+ eClass:{ar:n=>'اختاروا فصل '+n,en:n=>'Please choose the '+n.toLowerCase()+'’s class'},
  ePick:{ar:n=>'اختاروا اسم '+n+' من القائمة',en:n=>'Please choose the '+n.toLowerCase()+'’s name from the list'},
  grade:{ar:'الصف',en:'Year'}, choose:{ar:'اختاروا',en:'Select'},
  eParent:{ar:'اكتبوا اسم ولي الأمر',en:'Please enter the parent’s name'},
@@ -287,27 +289,37 @@ $('go1').onclick=()=>show('s-form');
 const kidsBox=$('kids');
 function addKid(){const n=kidsBox.children.length;if(n>=3)return;
  const d=document.createElement('div');d.className='kid';
- d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select><label class="kl3"></label><select class="ks" disabled><option value=""></option></select><div class="kother" hidden><label class="kl1"></label><input class="kn" maxlength="60" dir="auto"><div class="khint"></div></div>';
+ d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select><div class="kcw" hidden><label class="kl4"></label><select class="kc"></select></div><label class="kl3"></label><select class="ks" disabled><option value=""></option></select><div class="kother" hidden><label class="kl1"></label><input class="kn" maxlength="60" dir="auto"><div class="khint"></div></div>';
  d.querySelector('.rm').onclick=()=>{d.remove();relabel();};
  d.querySelector('.kg').onchange=()=>fillNames(d);
+ d.querySelector('.kc').onchange=()=>{d.querySelector('.ks').value='';d.querySelector('.kother').hidden=true;nameOpts(d);};
  d.querySelector('.ks').onchange=()=>{const o=d.querySelector('.ks').value==='__other';d.querySelector('.kother').hidden=!o;if(o)d.querySelector('.kn').focus();};
  kidsBox.appendChild(d);relabel();}
 const ROSTER={};
+const SEC={'الواحة':'Al Waha','دادان':'Dadan','جازان':'Jazan'};
 function getRoster(g){if(!ROSTER[g])ROSTER[g]=fetch(SB_URL+'/rest/v1/rpc/ald_roster',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p_grade:g})}).then(r=>r.ok?r.json():Promise.reject()).catch(()=>{delete ROSTER[g];return null;});return ROSTER[g];}
-function nameOpts(d,list){const ks=d.querySelector('.ks'),cur=ks.value;const ph=t('pickName');
- ks.innerHTML='<option value=""></option>'+(list||[]).map(r=>'<option value="'+(+r.id)+'"></option>').join('')+'<option value="__other"></option>';
- ks.options[0].textContent=list?ph:t('choose');[...ks.options].forEach(o=>{if(o.value&&o.value!=='__other'){const r=list.find(x=>String(x.id)===o.value);o.textContent=LANG==='en'&&r.en?r.en:r.ar;}});
- ks.options[ks.options.length-1].textContent=t('notListed');ks.value=[...ks.options].some(o=>o.value===cur)?cur:'';d._list=list||[];
- d.querySelector('.kother').hidden=ks.value!=='__other';}
-function fillNames(d){const g=d.querySelector('.kg').value,ks=d.querySelector('.ks');d.querySelector('.kother').hidden=true;ks.value='';
- if(!g){ks.disabled=true;ks.innerHTML='<option value=""></option>';ks.options[0].textContent=t('pickYearFirst');return;}
- ks.disabled=true;ks.innerHTML='<option value=""></option>';ks.options[0].textContent=t('loading');
- getRoster(g).then(list=>{if(d.querySelector('.kg').value!==g)return;ks.disabled=false;
-  if(!list){ks.innerHTML='<option value="__other"></option>';ks.options[0].textContent=t('notListed');ks.value='__other';d.querySelector('.kother').hidden=false;d._list=[];return;}
-  nameOpts(d,list);});}
+function secOpts(d){const kc=d.querySelector('.kc'),cur=kc.value,secs=d._secs||[];
+ kc.innerHTML='<option value=""></option>'+secs.map(x=>'<option></option>').join('');kc.options[0].textContent=t('chooseClass');
+ secs.forEach((x,i)=>{kc.options[i+1].value=x;kc.options[i+1].textContent=LANG==='en'?(SEC[x]||x):x;});
+ kc.value=secs.includes(cur)?cur:'';d.querySelector('.kcw').hidden=secs.length<2;}
+function nameOpts(d){const ks=d.querySelector('.ks'),cur=ks.value,all=d._list;
+ if(!all){ks.disabled=true;ks.innerHTML='<option value=""></option>';ks.options[0].textContent=d.querySelector('.kg').value?t('loading'):t('pickYearFirst');return;}
+ const secs=d._secs||[],sec=secs.length>1?d.querySelector('.kc').value:null;
+ if(secs.length>1&&!sec){ks.disabled=true;ks.innerHTML='<option value=""></option>';ks.options[0].textContent=t('pickClassFirst');d.querySelector('.kother').hidden=true;return;}
+ const list=all.filter(r=>sec==null||r.sec===sec);
+ ks.disabled=false;ks.innerHTML='<option value=""></option>'+list.map(r=>'<option value="'+(+r.id)+'"></option>').join('')+'<option value="__other"></option>';
+ ks.options[0].textContent=list.length?t('pickName'):t('choose');
+ list.forEach((r,i)=>{ks.options[i+1].textContent=LANG==='en'&&r.en?r.en:r.ar;});
+ ks.options[ks.options.length-1].textContent=t('notListed');
+ ks.value=[...ks.options].some(o=>o.value===cur)?cur:'';d.querySelector('.kother').hidden=ks.value!=='__other';}
+function fillNames(d){const g=d.querySelector('.kg').value;d.querySelector('.kother').hidden=true;d.querySelector('.ks').value='';d._list=null;d._secs=[];d.querySelector('.kc').value='';secOpts(d);nameOpts(d);
+ if(!g)return;
+ getRoster(g).then(list=>{if(d.querySelector('.kg').value!==g)return;
+  d._list=list||[];d._secs=[...new Set(d._list.map(r=>r.sec).filter(Boolean))];secOpts(d);nameOpts(d);
+  if(!list||!list.length){const ks=d.querySelector('.ks');ks.value='__other';d.querySelector('.kother').hidden=false;}});}
 function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=t('kidN')[i];const rm=k.querySelector('.rm');rm.textContent=t('remove');rm.style.display=i?'':'none';
-  k.querySelector('.kl1').textContent=t('kidNameType');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kl3').textContent=t('kidName');k.querySelector('.kg option').textContent=t('choose');k.querySelector('.khint').textContent=t('typeHint');
-  const ks=k.querySelector('.ks');if(!k.querySelector('.kg').value){ks.options[0].textContent=t('pickYearFirst');}else if(k._list&&k._list.length)nameOpts(k,k._list);else if(k._list)ks.options[0].textContent=t('notListed');});
+  k.querySelector('.kl1').textContent=t('kidNameType');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kl3').textContent=t('kidName');k.querySelector('.kl4').textContent=t('klass');k.querySelector('.kg option').textContent=t('choose');k.querySelector('.khint').textContent=t('typeHint');
+  secOpts(k);nameOpts(k);});
  $('add').style.display=kidsBox.children.length>=3?'none':'';}
 document.getElementById('s-form').addEventListener('input',()=>{if($('f-err').textContent){$('f-err').textContent='';$('f-err').dataset.k='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}});
 document.getElementById('s-form').addEventListener('change',()=>{if($('f-err').textContent){$('f-err').textContent='';$('f-err').dataset.k='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}});
@@ -317,6 +329,7 @@ function validate(quiet){
  const p=$('f-parent').value.trim(),ph=toEn($('f-phone').value).replace(/\D/g,'');
  const boxes=[...kidsBox.children];
  const kids=boxes.map(k=>{const g=k.querySelector('.kg').value,v=k.querySelector('.ks').value;
+  if(g&&(k._secs||[]).length>1&&!k.querySelector('.kc').value)return {grade:g,name:'',needClass:true};
   if(v&&v!=='__other'){const r=(k._list||[]).find(x=>String(x.id)===v);return {sid:+v,name:r?r.ar:'',en:r?r.en:'',grade:g};}
   return {name:k.querySelector('.kn').value.trim().replace(/\s+/g,' '),grade:g,other:v==='__other'};});
  const nk=x=>x.replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ');
@@ -324,6 +337,7 @@ function validate(quiet){
  if(!p){e=t('eParent');k='p';}else if(!/^(009665|9665|05|5)\d{8}$/.test(ph)){e=t('ePhone');k='ph';}
  else kids.some((c,i)=>{bi=i;
   if(!c.grade){e=t('eGrade',t('kidN')[i]);fld='.kg';return true;}
+  if(c.needClass){e=t('eClass',t('kidN')[i]);fld='.kc';return true;}
   if(!c.sid&&!c.other){e=t('ePick',t('kidN')[i]);fld='.ks';return true;}
   if(!c.sid&&c.name.split(' ').length<2){e=t('eKid',t('kidN')[i]);fld='.kn';return true;}
   if(kids.slice(0,i).some(o=>(c.sid&&o.sid===c.sid)||nk(o.name)===nk(c.name))){e=t('eDupKid');fld=c.sid?'.ks':'.kn';return true;}});
@@ -333,6 +347,7 @@ function validate(quiet){
  if(e){const f=k==='p'?$('f-parent'):k==='ph'?$('f-phone'):(boxes[bi]&&boxes[bi].querySelector(fld));if(f){f.classList.add('bad');if(!quiet){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}}}
  return e?null:{parent:p,phone:ph,children:kids.map(c=>c.sid?{sid:c.sid,name:c.name,en:c.en,grade:c.grade}:{name:c.name,grade:c.grade})};
 }
+if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem('ald_done_v2');}catch(e){}history.replaceState(null,'',location.pathname);}
 const hk=x=>{let h=5381;for(const c of 'ald:'+x)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};const DK='ald_done_v2',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
 const saveDone=()=>{try{const m=loadDone();m[hk(fam.phone.slice(-9))]=done;localStorage.setItem(DK,JSON.stringify(m));}catch(e){}};
 $('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;const sv=loadDone()[hk(f.phone.slice(-9))];done={quiz:!!(sv&&sv.quiz),survey:!!(sv&&sv.survey)};fillHub();show('s-hub');};
