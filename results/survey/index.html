@@ -85,6 +85,9 @@ input[type=checkbox]{width:22px;height:22px;cursor:pointer}
  <div class="card c12"><div class="sub">ضع علامة بعد رصد النقاط في سجل الطالب، فتُحفظ مباشرة.</div><div class="sub">بيانات المشاركين غير موثّقة؛ طابِق الاسم مع سجل الطالب قبل الرصد.</div><div class="sub">حذف المشاركة يحذف الاستبيان كاملاً ونقاطه (لكل الأبناء المذكورين فيه).</div><div class="sub">الأسماء المكتوبة يدوياً (غير الموجودة في القائمة) تظهر بعلامة «يحتاج مراجعة».</div><div class="tbl"><table id="tbl"><thead><tr>
   <th data-k="grade">الصف</th><th data-k="student">الطالب</th><th data-k="form">الاستبيان</th><th data-k="points">النقاط</th><th data-k="parent">ولي الأمر</th><th data-k="phone">الجوال</th><th data-k="created_at">الوقت</th><th data-k="recorded">رُصدت</th><th>حذف</th>
  </tr></thead><tbody></tbody></table></div></div>
+
+ <div class="sect">مشاركات بلا نقاط</div>
+ <div class="card c12"><div class="sub">مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.</div><div class="tbl"><table id="tnp"><thead><tr><th>الوقت</th><th>الاستبيان</th><th>ولي الأمر</th><th>الجوال</th><th>الأبناء</th><th>حذف</th></tr></thead><tbody></tbody></table></div></div>
 </div>
 
 <script src="../../lib/chart-4.4.1.umd.js"></script>
@@ -105,7 +108,7 @@ const EN={
 'مشاركات':'Submissions','أولياء أمور مختلفون':'Distinct parents','طلاب شاركوا بأنفسهم':'Students who took part','طلاب مستفيدون':'Students rewarded','نقاط ممنوحة':'Points awarded','طلاب لم تُرصد نقاطهم':'Students awaiting points entry',
 'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 10 دقائق':'Too many attempts, wait 10 minutes',
 'آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5','مشاركة':'submissions','يحتاج مراجعة':'Needs review','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year',
-'لولي الأمر':'Parents','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
+'لولي الأمر':'Parents','المشاركات: ':'Submissions: ','مشاركات بلا نقاط':'Submissions without points','مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.':'Primary-stage submissions, and submissions by another parent of a child already credited. Deleting them affects nobody’s points.','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
@@ -115,7 +118,7 @@ const EVN=Object.prototype.hasOwnProperty.call(EVENTS,EID)?EVENTS[EID]:null;
 const ORIG=new Map();
 function staticLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#kpis,#qsec,tbody,#sl-form,#sl-grade,#sl-rec,#upd,#ht,#lt')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#kpis,#qsec,tbody,#tnp tbody,#sl-form,#sl-grade,#sl-rec,#upd,#ht,#lt')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  let n;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;if(!ORIG.has(n))ORIG.set(n,n.nodeValue.trim());n.nodeValue=_(ORIG.get(n));}
  $('pin').placeholder=_('كلمة المرور');
  document.querySelectorAll('.langbtn').forEach(b=>b.textContent=LANG==='ar'?'English':'عربي');
@@ -190,7 +193,7 @@ function draw(){
  Object.keys(charts).filter(k=>k.startsWith('q-')).forEach(k=>{charts[k].destroy();delete charts[k];});
  const qs=$('qsec');qs.innerHTML='';
  vis.forEach(f=>{const fi=formIdx(f.id),R=res.filter(r=>r.form===f.id),Q=arr(f.schema&&f.schema.q);
-  const h=document.createElement('div');h.className='formh';h.innerHTML='<span>'+esc(L2(f.title))+'</span><span class="tag t-f'+(fi%4)+'">'+esc(_(f.audience==='student'?'للطالب':'لولي الأمر'))+'</span><span class="cnt">'+R.length+' '+esc(_('مشاركة'))+' · '+esc(_('يُفتح'))+' '+esc(fmtTime(f.open_at,{day:'2-digit',month:'2-digit'}))+' · '+esc(_('يُغلق'))+' '+esc(fmtTime(f.close_at,{day:'2-digit',month:'2-digit'}))+'</span>';qs.appendChild(h);
+  const h=document.createElement('div');h.className='formh';h.innerHTML='<span>'+esc(L2(f.title))+'</span><span class="tag t-f'+(fi%4)+'">'+esc(_(f.audience==='student'?'للطالب':'لولي الأمر'))+'</span><span class="cnt">'+esc(_('المشاركات: '))+R.length+' · '+esc(_('يُفتح'))+' '+esc(fmtTime(f.open_at,{day:'2-digit',month:'2-digit'}))+' · '+esc(_('يُغلق'))+' '+esc(fmtTime(f.close_at,{day:'2-digit',month:'2-digit'}))+'</span>';qs.appendChild(h);
   const g=document.createElement('div');g.className='grid';qs.appendChild(g);
   Q.forEach((q,i)=>{const A=R.map(r=>arr(r.answers)[i]);const id='q-'+fi+'-'+i;const c=document.createElement('div');
    const head='<h3>'+esc(LANG==='en'&&q.we?q.we:q.w)+'</h3><div class="qsub">'+esc(LANG==='en'?q.qe:q.q)+'</div>';
@@ -207,7 +210,12 @@ function draw(){
  const cnt={};D.points.forEach(p=>{const k=nk(p.student,2);(cnt[k]=cnt[k]||new Set()).add(p.grade);});
  const rows=pts.slice().sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='grade'){x=+String(x).slice(1);y=+String(y).slice(1);}return (x>y?1:x<y?-1:0)*sortD||String(a.student).localeCompare(b.student,'ar');});
  $('tbl').tBodies[0].innerHTML=rows.length?rows.map(p=>{const f=formOf(p.form)||{};const fi=formIdx(p.form);return '<tr><td>'+esc(p.grade)+'</td><td dir="auto">'+esc(p.student)+(p.verified?'':' <span class="unv">'+esc(_('يحتاج مراجعة'))+'</span>')+(cnt[nk(p.student,2)].size>1?' <span class="dup" title="'+esc(_('اسم مشابه مسجّل في صف آخر'))+'">⚠</span>':'')+'</td><td><span class="tag t-f'+(fi%4)+'">'+esc(L2(f.title))+'</span></td><td class="'+(p.points?'yes':'no')+'">'+(+p.points||0)+'</td><td dir="auto">'+esc(p.parent||'—')+'</td><td dir="ltr">'+esc(p.phone||'—')+'</td><td dir="ltr">'+esc(fmtTime(p.created_at,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td><input type="checkbox" aria-label="'+esc(_('رُصدت'))+'" data-id="'+(+p.id)+'" '+(p.recorded?'checked':'')+(p.points?'':' disabled')+'></td><td><button type="button" class="del" data-del="'+(+p.response_id)+'">'+esc(_('حذف'))+'</button></td></tr>';}).join(''):'<tr><td colspan="9" class="empty">'+esc(_('لا توجد مشاركات بعد'))+'</td></tr>';
+ drawNp();
 }
+function drawNp(){const sep=LANG==='ar'?'، ':', ';const {res}=filtered();
+ const rows=res.filter(r=>!D.points.some(p=>p.response_id===r.id)).slice().reverse();
+ $('tnp').tBodies[0].innerHTML=rows.length?rows.map(r=>{const fi=formIdx(r.form);return '<tr><td dir="ltr">'+esc(fmtTime(r.created_at,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td><span class="tag t-f'+(fi%4)+'">'+esc(L2((formOf(r.form)||{}).title))+'</span></td><td dir="auto">'+esc(r.parent||'—')+'</td><td dir="ltr">'+esc(r.phone||'—')+'</td><td dir="auto">'+esc(arr(r.kids).map(k=>(k&&k.name?k.name+' ':'')+'('+str(k&&k.grade)+(k&&k.np?' · '+_('ابتدائي'):'')+')').join(sep))+'</td><td><button type="button" class="del" data-del="'+(+r.id)+'">'+esc(_('حذف'))+'</button></td></tr>';}).join(''):'<tr><td colspan="6" class="empty">'+esc(_('لا توجد مشاركات بعد'))+'</td></tr>';}
+$('tnp').tBodies[0].onclick=e=>$('tbl').tBodies[0].onclick(e);
 $('tbl').tHead.onclick=e=>{const k=e.target.dataset.k;if(!k||!D)return;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=1;}draw();};
 $('tbl').tBodies[0].onclick=e=>{const b=e.target.closest('.del');if(!b)return;
  if(!b.classList.contains('arm')){document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent=_('حذف');});b.classList.add('arm');b.textContent=_('تأكيد الحذف؟');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent=_('حذف');},4000);return;}

@@ -16,7 +16,8 @@ body.inq #back{display:none}
 .in>*:nth-child(1){animation-delay:.05s}.in>*:nth-child(2){animation-delay:.15s}.in>*:nth-child(3){animation-delay:.25s}
 .in>*:nth-child(4){animation-delay:.35s}.in>*:nth-child(5){animation-delay:.45s}.in>*:nth-child(6){animation-delay:.55s}.in>*:nth-child(n+7){animation-delay:.65s}
 @keyframes up{to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.in>*{animation:none;opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.in>*{animation:none;opacity:1;transform:none}.stamp,.stamp.go{animation:none!important;opacity:1;transform:rotate(-5deg)}.orb{animation-duration:3s}}
+:focus-visible{outline:3px solid #F0C46A;outline-offset:2px}
 .logo{width:154px;height:112px;margin:8px auto 0;display:block}
 .kick{font:800 14px 'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;color:var(--o);text-align:center;margin-top:22px;line-height:1.7}
 h1{font-family:'Noto Kufi Arabic',sans-serif;font-weight:900;font-size:clamp(34px,10vw,52px);line-height:1.4;text-align:center;margin-top:6px;

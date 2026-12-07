@@ -63,7 +63,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:#fbf8f4}
 
 <div id="login" class="card">
   <p style="margin-top:0" data-t="loginP"></p>
-  <div class="row"><input type="password" id="pin" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"><button class="btn" id="go" data-t="enter"></button></div>
+  <div class="row"><input type="password" id="pin" aria-label="كلمة المرور" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"><button class="btn" id="go" data-t="enter"></button></div>
   <div id="lerr" style="color:#b42318;margin-top:8px"></div>
 </div>
 
@@ -128,7 +128,7 @@ const I={ar:{title:"لوحة نتائج لقاء أولياء الأمور",subt
  classL:"الفصل:",xlsx:"تنزيل كل البيانات (Excel)",allClasses:"كل الفصول",allBoys:"قسم البنين — كل الفصول",allGirls:"قسم البنات — كل الفصول",csv:"تصدير CSV",refresh:"تحديث",print:"طباعة",teacherL:"المعلم/المعلمة:",allTeachers:"كل المعلمين والمعلمات",printFor:"طباعة للمعلم/المعلمة",statusL:"الحالة:",all:"الكل",
  tVotes:"تقييم مكتمل",tThanks:"رسالة شكر",tSugg:"مقترح",tComp:"ملاحظة/شكوى",tOpen:"بانتظار المتابعة",
  hTeacher:"المعلم/المعلمة",hResp:"ردود من فصوله/فصولها",hTotal:"الإجمالي",hLift:"الأثر",hThanks:"شكر",of:"من",
- legend:"المعلمون الذين لديهم أقل من ٥ ردود يظهرون باهتين في آخر الجدول لأن نتائجهم غير كافية للحكم. النسبة = من اختاروا المعلم في المعيار ÷ أولياء أمور فصوله الذين أجابوا عن المعيار (دون «لا أستطيع الحكم»). يستطيع ولي الأمر اختيار حتى ٣ معلمين في كل معيار. <b>الأثر</b> = عدد مرات اختيار المعلم ÷ العدد المتوقع بالصدفة (عدد من اختارهم ولي الأمر ÷ عدد معلمي الفصل)، فـ ١٫٠ تعني متوسطاً و٢٫٠ ضعف المتوقع — وهو المقياس الأعدل للمقارنة بين معلمين يدرّسون فصولاً مختلفة. اضغط على أي معلم لعرض رسائل الشكر له.",
+ legend:"المعلمون الذين لديهم أقل من 5 ردود يظهرون باهتين في آخر الجدول لأن نتائجهم غير كافية للحكم. النسبة = من اختاروا المعلم في المعيار ÷ أولياء أمور فصوله الذين أجابوا عن المعيار (دون «لا أستطيع الحكم»). يستطيع ولي الأمر اختيار حتى 3 معلمين في كل معيار. <b>الأثر</b> = عدد مرات اختيار المعلم ÷ العدد المتوقع بالصدفة (عدد من اختارهم ولي الأمر ÷ عدد معلمي الفصل)، فـ 1.0 تعني متوسطاً و2.0 ضعف المتوقع — وهو المقياس الأعدل للمقارنة بين معلمين يدرّسون فصولاً مختلفة. اضغط على أي معلم لعرض رسائل الشكر له.",
  noThanks:"لا توجد رسائل بعد.",noComp:"لا توجد ملاحظات.",noSugg:"لا توجد مقترحات بعد.",anon:"بدون اسم",note:"ملاحظة الإدارة / الإجراء المتخذ",save:"حفظ",saved:"✓ حُفظ",saveErr:"تعذّر الحفظ",
  hClass:"الفصل",hCount:"عدد التقييمات",hTeachers:"عدد المعلمين",hThanksN:"رسائل شكر",hComp:"شكاوى",hSugg:"مقترحات",na:"لا أستطيع الحكم",lang:"English",logout:"خروج"},
 en:{title:"Parents' Meeting Results",subtitle:"Leadership only · Teacher ratings, suggestions and concerns",loginP:"Enter the dashboards password to view results.",pin:"Password",ovr:"← Overview",locked:"Too many attempts, wait 10 minutes.",enter:"Sign in",
@@ -138,15 +138,15 @@ en:{title:"Parents' Meeting Results",subtitle:"Leadership only · Teacher rating
  hTeacher:"Teacher",hResp:"Responses from their classes",hTotal:"Overall",hLift:"Impact",hThanks:"Thanks",of:"of",
  legend:"Teachers with fewer than 5 responses are faded and listed last, as their results are too few to judge. Rate = parents who chose the teacher for a quality ÷ parents in that teacher's classes who answered it (excluding “Can't judge”). Parents can choose up to 3 teachers per quality. <b>Impact</b> = times chosen ÷ times expected by chance (teachers the parent picked ÷ teachers in the class), so 1.0 is average and 2.0 is double — the fairest way to compare teachers of different classes. Click a teacher to see their thank-you notes.",
  noThanks:"No notes yet.",noComp:"No concerns.",noSugg:"No suggestions yet.",anon:"Anonymous",note:"Leadership note / action taken",save:"Save",saved:"✓ Saved",saveErr:"Couldn't save",
- hClass:"Class",hCount:"Ratings",hTeachers:"Teachers",hThanksN:"Thank-you notes",hComp:"Concerns",hSugg:"Suggestions",na:"Can't judge",lang:"العربية",logout:"Sign out"}};
-let lang="ar";try{const v=localStorage.getItem("nahda_admin_lang");if(v==="en")lang="en";}catch(e){}
+ hClass:"Class",hCount:"Ratings",hTeachers:"Teachers",hThanksN:"Thank-you notes",hComp:"Concerns",hSugg:"Suggestions",na:"Can't judge",lang:"عربي",logout:"Sign out"}};
+let lang="ar";try{const v=localStorage.getItem("nv_lang");if(v==="en")lang="en";}catch(e){}
 const L=k=>I[lang][k];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const tn=n=>lang==="ar"?"أ. "+(T_AR[n]||n):(T_EN[n]||n);
 const cn=c=>CLASS_NAME[lang][c]?SEC_NAME[lang][secOf(c)]+" — "+CLASS_NAME[lang][c]:c;
 const pct=x=>x==null?"—":Math.round(x*100)+"%";
-const dt=s=>new Date(s).toLocaleString(lang==="ar"?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{dateStyle:"medium",timeStyle:"short"});
+const dt=s=>{const d=new Date(s);return isNaN(d)?"—":d.toLocaleString(lang==="ar"?"ar-SA-u-nu-latn-ca-gregory":"en-GB",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Riyadh"});};
 const pickList=v=>Array.isArray(v)?v:(v&&v!=="na"?[v]:[]);
 let TOK="",D=null;
 try{TOK=sessionStorage.getItem("nv_tok")||"";}catch(e){}
@@ -159,9 +159,9 @@ function applyLang(){
   const fs=$("fCStatus"),v=fs.value;fs.innerHTML=`<option value="">${L("all")}</option>`+Object.entries(STATUS[lang]).map(([k,l])=>`<option value="${k}">${l}</option>`).join("");fs.value=v;
   if(D)render();
 }
-$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("nahda_admin_lang",lang)}catch(e){};applyLang();};
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";try{localStorage.setItem("nv_lang",lang)}catch(e){};applyLang();};
 
-async function rpc(fn,body){const r=await fetch(API+fn,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();}
+async function rpc(fn,body){const r=await fetch(API+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();}
 async function load(){
   const d=await rpc("pm_admin",{p_token:TOK});
   if(!d.ok){try{sessionStorage.removeItem("nv_tok")}catch(e){}TOK="";$("login").classList.remove("hidden");$("app").classList.add("hidden");return;}
@@ -230,7 +230,7 @@ $("fThank").onchange=renderThanks;
 function itemHTML(x,kind){
   const who=kind==="complaint"?`<div class="row" style="margin-top:4px"><span>👤 ${esc(x.parent_name)}</span><span>🎓 ${esc(x.student_name)}</span><a href="tel:${esc(x.phone)}" dir="ltr">${esc(x.phone)}</a></div>`
     :(x.parent_name||x.phone?`<div class="row" style="margin-top:4px">${x.parent_name?`<span>👤 ${esc(x.parent_name)}</span>`:""}${x.phone?`<a href="tel:${esc(x.phone)}" dir="ltr">${esc(x.phone)}</a>`:""}</div>`:`<div class="muted" style="font-size:12.5px">${L("anon")}</div>`);
-  return `<div class="item"><div class="meta"><span class="pill ${x.status}">${STATUS[lang][x.status]||esc(x.status)}</span><span>#${x.id}</span><span>${CAT[lang][x.category]||esc(x.category)}</span>${x.grade?`<span>${esc(gn(x.grade))}</span>`:x.class_id?`<span>${esc(cn(x.class_id))}</span>`:""}<span>${dt(x.created_at)}</span></div>
+  return `<div class="item"><div class="meta"><span class="pill ${esc(x.status)}">${STATUS[lang][x.status]||esc(x.status)}</span><span>#${x.id}</span><span>${CAT[lang][x.category]||esc(x.category)}</span>${x.grade?`<span>${esc(gn(x.grade))}</span>`:x.class_id?`<span>${esc(cn(x.class_id))}</span>`:""}<span>${dt(x.created_at)}</span></div>
   ${who}<div class="body" dir="auto">${esc(x.body)}</div>
   <div class="row noprint"><select data-st="${kind}:${x.id}">${Object.entries(STATUS[lang]).map(([k,l])=>`<option value="${k}"${k===x.status?" selected":""}>${l}</option>`).join("")}</select>
   <input data-note="${kind}:${x.id}" style="flex:1;min-width:180px" placeholder="${L("note")}" value="${esc(x.admin_note||"")}"><button class="btn ghost" data-save="${kind}:${x.id}">${L("save")}</button><span class="muted" data-ok="${kind}:${x.id}"></span></div></div>`;
@@ -278,7 +278,7 @@ $("xlsx").onclick=()=>{
   const d=s=>new Date(s).toLocaleString("en-GB",{timeZone:"Asia/Riyadh",hour12:false});
   const m=MEET.ar, M=D.meeting||[];
   const meet=M.slice().reverse().map(r=>{const o={"رقم":r.id,"التاريخ (توقيت السعودية)":d(r.at),"صفوف الأبناء":(r.g||[]).map(gn).join("، ")};m.forEach(([k,l])=>o[l]=r.r[k]);
-    o["المتوسط"]=+(m.reduce((a,[k])=>a+(r.r[k]||0),0)/m.length).toFixed(2);o["ملاحظة ولي الأمر"]=S(r.cm);return o;});
+    {const v=m.map(([k])=>r.r[k]).filter(Boolean);o["المتوسط"]=v.length?+(v.reduce((a,b)=>a+b,0)/v.length).toFixed(2):"";}o["ملاحظة ولي الأمر"]=S(r.cm);return o;});
   const sug=D.suggestions.slice().reverse().map(x=>({"رقم":x.id,"التاريخ":d(x.created_at),"القسم والصف":x.grade?gn(x.grade):"","الموضوع":CAT.ar[x.category]||x.category,"المقترح":S(x.body),"اسم ولي الأمر":S(x.parent_name),"الجوال":S(x.phone),"الحالة":STATUS.ar[x.status]||x.status,"ملاحظة الإدارة":S(x.admin_note)}));
   const com=D.complaints.slice().reverse().map(x=>({"رقم":x.id,"التاريخ":d(x.created_at),"القسم والصف":x.grade?gn(x.grade):"","الموضوع":CAT.ar[x.category]||x.category,"التفاصيل":S(x.body),"اسم ولي الأمر":S(x.parent_name),"اسم الطالب/الطالبة":S(x.student_name),"الجوال":S(x.phone),"الحالة":STATUS.ar[x.status]||x.status,"ملاحظة الإدارة":S(x.admin_note)}));
   const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};

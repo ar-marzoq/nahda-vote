@@ -127,11 +127,14 @@ input.bad,select.bad{border-color:#ffb4a8}
 [dir=ltr] .opt .t{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:19px}
 [dir=ltr] .kick,[dir=ltr] .kt{font-family:'IBM Plex Sans Arabic',sans-serif;font-weight:700}
 [dir=ltr] .slab{direction:ltr}
+@media (prefers-reduced-motion:reduce){.in>*{animation:none!important;opacity:1!important;transform:none!important}.stamp,.stamp.go{animation:none!important;opacity:1;transform:rotate(-5deg)}.orb{animation-duration:3s}}
+:focus-visible{outline:3px solid #F0C46A;outline-offset:2px}
+.in>*:nth-child(n+8){animation-delay:.9s}
 </style></head><body>
 <a id="back" href="../" class="topbtn" style="right:14px"></a>
 <button id="lang" class="topbtn" type="button" style="left:14px"></button>
 
-<canvas id="fx"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
 <div id="app"><div class="wrap">
 
  <section class="scr on in" id="s-intro">
@@ -242,9 +245,9 @@ const T={
  retry:{ar:'حاولوا مرة أخرى',en:'Try again'},
  foot:{ar:'أكاديمية نهضة العالمية · كل عام ولغتنا بخير',en:'Nahda International Academy · Happy Arabic Language Day'},
  title:{ar:'يوم اللغة العربية · أكاديمية نهضة العالمية',en:'Arabic Language Day · Nahda International Academy'},
- primaryNote:{ar:'ويسعدنا مشاركة أولياء أمور المرحلة الابتدائية (Y1 إلى Y6) في المسابقة والاستبيان، دون نقاط.',en:'Primary parents (Y1 to Y6) are welcome to take the quiz and the survey too, without points.'},
+ primaryNote:{ar:'يسعدنا أيضاً مشاركة أولياء أمور المرحلة الابتدائية (Y1 إلى Y6) في المسابقة والاستبيان، دون نقاط.',en:'Primary parents (Y1 to Y6) are welcome to take the quiz and the survey too, without points.'},
  primaryOpt:{ar:g=>g+' · ابتدائي',en:g=>g+' · Primary'},
- primaryHint:{ar:'المرحلة الابتدائية: المشاركة دون نقاط، ولا يلزم اختيار الاسم.',en:'Primary stage: take part without points; no name needed.'},
+ primaryHint:{ar:'المرحلة الابتدائية: شاركوا دون نقاط، ولا يلزم اختيار الاسم.',en:'Primary stage: take part without points; no name needed.'},
  primaryKid:{ar:g=>g+' · ابتدائي',en:g=>g+' · Primary'},
  noPts:{ar:'شكراً لمشاركتكم! مشاركة أولياء أمور المرحلة الابتدائية دون نقاط.',en:'Thank you for taking part! Primary-stage participation does not earn points.'}
 };
@@ -441,6 +444,7 @@ let BURST=[];
 function burst(){for(let i=0;i<26;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*3;BURST.push({x:W/2,y:H*.32,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1});}}
 function sparkAt(el){const r=el.getBoundingClientRect();for(let i=0;i<18;i++){const a=Math.random()*Math.PI*2,sp=1+Math.random()*2.5;BURST.push({x:r.left+r.width*.15,y:r.top+r.height/2,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1});}}
 function confetti(){const C=['#E3D2AA','#CF8044','#99DAEE','#ffffff'];for(let i=0;i<120;i++)BURST.push({x:W/2,y:H*.45,vx:(Math.random()-.5)*9,vy:-Math.random()*9-2,l:1.6,g:.12,c:C[i%4],sq:1});}
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM){burst=function(){};sparkAt=function(){};confetti=function(){};}
 let t0=performance.now();
 function loop(t){const dt=Math.min(50,t-t0)/16.7;t0=t;cx.clearRect(0,0,W,H);
  cx.textAlign='center';cx.textBaseline='middle';
