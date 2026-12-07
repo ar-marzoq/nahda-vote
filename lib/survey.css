@@ -85,6 +85,7 @@ input.bad,select.bad{border-color:#ffb4a8}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .chip{border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:#fff;border-radius:40px;padding:12px 18px;font:600 16px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:48px}
 .chip.on{background:var(--b);color:#26070f;border-color:var(--b)}
+.chips .ns{font-size:14px;padding:9px 16px;min-height:44px;color:rgba(255,255,255,.8)}
 textarea{margin-top:22px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic',sans-serif;resize:vertical;outline:none;scroll-margin-top:100px}
 .btn.next{margin-top:24px}
 .qback{margin-top:16px;background:none;border:0;color:rgba(255,255,255,.65);font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;align-self:center;padding:8px;min-height:44px}

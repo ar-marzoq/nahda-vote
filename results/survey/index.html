@@ -108,7 +108,7 @@ const EN={
 'مشاركات':'Submissions','أولياء أمور مختلفون':'Distinct parents','طلاب شاركوا بأنفسهم':'Students who took part','طلاب مستفيدون':'Students rewarded','نقاط ممنوحة':'Points awarded','طلاب لم تُرصد نقاطهم':'Students awaiting points entry',
 'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 10 دقائق':'Too many attempts, wait 10 minutes',
 'آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5','مشاركة':'submissions','يحتاج مراجعة':'Needs review','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year',
-'لولي الأمر':'Parents','المشاركات: ':'Submissions: ','مشاركات بلا نقاط':'Submissions without points','مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.':'Primary-stage submissions, and submissions by another parent of a child already credited. Deleting them affects nobody’s points.','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
+'لولي الأمر':'Parents','لا نعلم':'Not sure','المشاركات: ':'Submissions: ','مشاركات بلا نقاط':'Submissions without points','مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.':'Primary-stage submissions, and submissions by another parent of a child already credited. Deleting them affects nobody’s points.','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
@@ -200,7 +200,7 @@ function draw(){
    if(q.t==='text'){c.className='card c12';const notes=R.filter(r=>str(arr(r.answers)[i]).trim());
     c.innerHTML=head+'<div class="notes">'+(notes.length?notes.map(r=>'<div class="note" dir="auto">'+esc(str(r.answers[i]))+'<br><small>'+esc(r.parent||(arr(r.kids)[0]||{}).name||'')+(r.audience==='student'?' '+esc(_('(طالب)')):'')+' · '+esc([...new Set(arr(r.kids).map(k=>k&&k.grade))].join(sep))+'</small></div>').join(''):'<div class="empty">'+esc(_('لا توجد ملاحظات بعد'))+'</div>')+'</div>';g.appendChild(c);return;}
    c.className='card c4';let extra='';
-   if(q.t==='rate'){const n=A.map(Number).filter(x=>x>=1&&x<=5);extra='<div class="qsub"><b>'+esc(_('المتوسط: '))+(n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'–')+esc(_(' من 5'))+'</b></div>';}
+   if(q.t==='rate'){const n=A.map(Number).filter(x=>x>=1&&x<=5),ns=A.filter(x=>x==='na').length;extra='<div class="qsub"><b>'+esc(_('المتوسط: '))+(n.length?(n.reduce((a,b)=>a+b,0)/n.length).toFixed(1):'–')+esc(_(' من 5'))+'</b>'+(q.na?' · '+esc(_('لا نعلم'))+': '+ns:'')+'</div>';}
    c.innerHTML=head+extra+'<div class="fig sm"><canvas id="'+id+'"></canvas></div>';g.appendChild(c);
    if(q.t==='rate'){const n=A.map(Number);chart(id,bars(['1','2','3','4','5'],count(n,[1,2,3,4,5]),PAL[fi%PAL.length]));}
    else if(q.t==='one')chart(id,donut(q.o.map(v=>opt(q,v)),count(A,q.o)));
@@ -228,7 +228,7 @@ $('xls').onclick=()=>{if(!D)return;
  const sheets=[[_('النقاط'),P],[_('ملخص حسب الصف'),G]];
  D.forms.forEach(f=>{const Q=arr(f.schema&&f.schema.q);
   const rows=D.responses.filter(r=>r.form===f.id).map(r=>Object.assign({[_('الوقت')]:ts(r.created_at)},f.audience==='parent'?{[_('ولي الأمر')]:r.parent,[_('الجوال')]:r.phone}:{},{[f.audience==='parent'?_('الأبناء'):_('الطالب')]:arr(r.kids).map(k=>(k&&k.name?str(k.name)+' ':'')+'('+str(k&&k.grade)+(k&&k.np?' · '+_('ابتدائي'):'')+')').join(sep)},
-   ...Q.map((q,i)=>{const v=arr(r.answers)[i];return {[(LANG==='ar'?'س':'Q')+(i+1)+' '+(LANG==='en'&&q.we?q.we:q.w)]:q.t==='rate'?(+v||''):Array.isArray(v)?v.map(x=>opt(q,x)).join(sep):q.t==='text'?str(v):opt(q,v)};})));
+   ...Q.map((q,i)=>{const v=arr(r.answers)[i];return {[(LANG==='ar'?'س':'Q')+(i+1)+' '+(LANG==='en'&&q.we?q.we:q.w)]:q.t==='rate'?(v==='na'?_('لا نعلم'):(+v||'')):Array.isArray(v)?v.map(x=>opt(q,x)).join(sep):q.t==='text'?str(v):opt(q,v)};})));
   sheets.push([L2(f.title),rows]);});
  const used=new Set();
  sheets.forEach(([n,d])=>{let nm=String(n).replace(/[\\\/\?\*\[\]:]/g,' ').slice(0,31);while(used.has(nm))nm=nm.slice(0,29)+' '+used.size;used.add(nm);
