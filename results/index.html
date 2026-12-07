@@ -106,7 +106,7 @@ const EN={
 'القراءة':'Reading','الكتابة والإملاء':'Writing & spelling','المحادثة':'Speaking','القواعد':'Grammar','الخط':'Handwriting','لا يحتاجون دعماً':'No support needed',
 'مسابقات قراءة':'Reading competitions','مسرح وإلقاء':'Drama & public speaking','نادي الخط العربي':'Arabic calligraphy club','رحلات ثقافية':'Cultural trips','مسابقات شعر':'Poetry competitions','ورش للأسرة':'Family workshops',
 'نعم':'Yes','لا':'No','مستحق':'Eligible','الأبناء':'Children','لا توجد بيانات':'No data','ملخص حسب الصف':'Summary by year','الموعد':'Date','الحالة':'Status','المشاركات':'Submissions','مجموع النقاط':'Total points','طلاب المسابقة':'Quiz students','طلاب الاستبيان':'Survey students','ملخص الفعاليات':'Events summary','الطلاب حسب الصف':'Students by year','كل النقاط':'All points',
-'تقييم الاحتفال (1-5)':'Celebration rating (1-5)','العربية في البيت':'Arabic at home','الرضا عن تعليم العربية (1-5)':'Satisfaction with Arabic teaching (1-5)','القراءة مع الأبناء':'Reading with children','اقتراح أو ملاحظة':'Suggestion or comment','ديسمبر 2026':'December 2026','18 ديسمبر':'18 December','21 فبراير':'21 February','23 سبتمبر':'23 September','5 أكتوبر':'5 October','اعتمدت الأمم المتحدة العربية لغةً رسمية':'The UN adopted Arabic as an official language','تأسست جامعة الدول العربية في القاهرة':'The Arab League was founded in Cairo','طُبع أول معجم عربي حديث كامل':'The first complete modern Arabic dictionary was printed','افتُتحت أول جامعة عربية حديثة':'The first modern Arab university opened','الضاد':'Ḍād (ض)','الظاء':'Ẓā’ (ظ)','العين':'‘Ayn (ع)','الحاء':'Ḥā’ (ح)','يوسف':'Yusuf','البقرة':'Al-Baqarah','الكهف':'Al-Kahf','مريم':'Maryam','الخليل بن أحمد الفراهيدي':'Al-Khalil ibn Ahmad al-Farahidi','سيبويه':'Sibawayh','ابن منظور':'Ibn Manzur','الجاحظ':'Al-Jahiz','اسم مشابه مسجّل أكثر من مرة':'A similar name is registered more than once','يُعلن لاحقاً':'To be announced','الاختبارات النهائية':'Final Exams','رحلة الصيد البحرية':'Sea Fishing Trip','استبيان أولياء الأمور':'Parents’ survey','استبيان الطلاب':'Students’ survey','رحلة Y8 وY9':'Y8 & Y9 trip','رحلة Y10 إلى Y13':'Y10 to Y13 trip','لم تُفتح بعد':'Not open yet','24 ديسمبر 2026':'24 December 2026','20 - 27 ديسمبر':'20 - 27 December','30 ديسمبر - 4 يناير':'30 December - 4 January','6 يناير 2027':'6 January 2027'
+'تقييم الاحتفال (1-5)':'Celebration rating (1-5)','العربية في البيت':'Arabic at home','الرضا عن تعليم العربية (1-5)':'Satisfaction with Arabic teaching (1-5)','القراءة مع الأبناء':'Reading with children','اقتراح أو ملاحظة':'Suggestion or comment','ديسمبر 2026':'December 2026','18 ديسمبر':'18 December','21 فبراير':'21 February','23 سبتمبر':'23 September','5 أكتوبر':'5 October','اعتمدت الأمم المتحدة العربية لغةً رسمية':'The UN adopted Arabic as an official language','تأسست جامعة الدول العربية في القاهرة':'The Arab League was founded in Cairo','طُبع أول معجم عربي حديث كامل':'The first complete modern Arabic dictionary was printed','افتُتحت أول جامعة عربية حديثة':'The first modern Arab university opened','الضاد':'Ḍād (ض)','الظاء':'Ẓā’ (ظ)','العين':'‘Ayn (ع)','الحاء':'Ḥā’ (ح)','يوسف':'Yusuf','البقرة':'Al-Baqarah','الكهف':'Al-Kahf','مريم':'Maryam','الخليل بن أحمد الفراهيدي':'Al-Khalil ibn Ahmad al-Farahidi','سيبويه':'Sibawayh','ابن منظور':'Ibn Manzur','الجاحظ':'Al-Jahiz','اسم مشابه مسجّل أكثر من مرة':'A similar name is registered more than once','يُعلن لاحقاً':'To be announced','لقاء أولياء الأمور':'Parents’ Meeting','أكتوبر 2026':'October 2026','تقييم اللقاء':'Meeting rating','مقترحات':'Suggestions','ملاحظات وشكاوى':'Concerns','الاختبارات النهائية':'Final Exams','رحلة الصيد البحرية':'Sea Fishing Trip','استبيان أولياء الأمور':'Parents’ survey','استبيان الطلاب':'Students’ survey','رحلة Y8 وY9':'Y8 & Y9 trip','رحلة Y10 إلى Y13':'Y10 to Y13 trip','لم تُفتح بعد':'Not open yet','24 ديسمبر 2026':'24 December 2026','20 - 27 ديسمبر':'20 - 27 December','30 ديسمبر - 4 يناير':'30 December - 4 January','6 يناير 2027':'6 January 2027'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
@@ -134,14 +134,21 @@ const PAL=['#812146','#CF8044','#4fa9c9','#d9c08a','#6b4c9a','#8a8886'];
 const evLoad=id=>tok=>rpc('ev_admin',{p_token:tok,p_event:id}).then(r=>{if(!r.ok)throw 'auth';const tl=f=>{const x=arr(r.forms).find(y=>y.id===f);return x?x.title.ar:f;};return {
     subs:arr(r.responses).map(q=>({activity:tl(q.form),phone:q.phone,parent:q.parent||(arr(q.kids)[0]||{}).name,kids:arr(q.kids),created_at:q.created_at})),
     pts:arr(r.points).map(p=>({grade:p.grade,points:+p.points||0,recorded:p.recorded,activity:tl(p.form),student:p.student,parent:p.parent,phone:p.phone}))};});
+const pmKids=g=>arr(g).map(x=>{const m=/^B-(\d+)$/.exec(x||'');return {grade:m?'Y'+m[1]:x};});
+const pmLoad=tok=>rpc('pm_admin',{p_token:tok}).then(r=>{if(!r.ok)throw 'auth';return {
+    subs:[...arr(r.meeting).map(m=>({activity:'تقييم اللقاء',phone:null,parent:null,kids:pmKids(m.g),created_at:m.at})),
+          ...arr(r.suggestions).map(x=>({activity:'مقترحات',phone:x.phone||null,parent:x.parent_name,kids:pmKids(x.grade?[x.grade]:[]),created_at:x.created_at})),
+          ...arr(r.complaints).map(x=>({activity:'ملاحظات وشكاوى',phone:x.phone||null,parent:x.parent_name,kids:pmKids(x.grade?[x.grade]:[]),created_at:x.created_at}))],
+    pts:[]};});
 const EVENTS=[
+ {id:'parents-meeting',name:'لقاء أولياء الأمور',date:'أكتوبر 2026',close:'2026-11-01T23:59:59+03:00',dash:'parents-meeting/',load:pmLoad},
  {id:'arabic-day',name:'يوم اللغة العربية',date:'24 ديسمبر 2026',close:'2026-12-26T23:59:59+03:00',dash:'../arabic-day/results/',
   load:tok=>rpc('ald_admin',{p_token:tok}).then(r=>{if(!r.ok)throw 'auth';return {
     subs:[...r.quiz.map(q=>({activity:'المسابقة',phone:q.phone,parent:q.parent,kids:arr(q.kids),created_at:q.created_at})),...r.survey.map(q=>({activity:'الاستبيان',phone:q.phone,parent:q.parent,kids:arr(q.kids),created_at:q.created_at}))],
     pts:r.points.map(p=>({grade:p.grade,points:+p.points||0,recorded:p.recorded,activity:p.activity,student:p.student,parent:p.parent,phone:p.phone}))};})},
  {id:'final-exams',name:'الاختبارات النهائية',date:'20 - 27 ديسمبر',open:'2026-12-20T00:00:00+03:00',close:'2026-12-27T23:59:59+03:00',dash:'survey/?e=final-exams',load:evLoad('final-exams')},
  {id:'fishing-trip',name:'رحلة الصيد البحرية',date:'30 ديسمبر - 4 يناير',open:'2026-12-30T00:00:00+03:00',close:'2027-01-04T23:59:59+03:00',dash:'survey/?e=fishing-trip',load:evLoad('fishing-trip')},
- {id:'sports-day',name:'اليوم الرياضي',date:'6 يناير 2027',status:'soon'}
+ {id:'sports-day',name:'اليوم الرياضي',date:'6 يناير 2027',open:'2027-01-06T00:00:00+03:00',close:'2027-01-12T23:59:59+03:00',dash:'survey/?e=sports-day',load:evLoad('sports-day')}
 ];
 const stat=e=>e.status||(e.close&&Date.now()>Date.parse(e.close)?'ended':e.open&&Date.now()<Date.parse(e.open)?'pre':'open');
 let TOK='',DATA=null,charts={};const F={ev:'all',grades:new Set()};
@@ -169,7 +176,7 @@ function chart(id,cfg){if(charts[id])charts[id].destroy();cfg.options=Object.ass
  cfg.options.plugins=Object.assign({},cfg.options.plugins);cfg.options.plugins.legend=Object.assign({rtl:RTL()},cfg.options.plugins.legend);charts[id]=new Chart($(id),cfg);}
 const gOK=g=>!F.grades.size||F.grades.has(g);
 function view(){const out={};EVENTS.forEach(e=>{const d=DATA[e.id];if(!d||(F.ev!=='all'&&F.ev!==e.id))return;
-  out[e.id]={subs:d.subs.filter(s=>s.kids.some(k=>k&&gOK(k.grade))),pts:d.pts.filter(p=>gOK(p.grade))};});return out;}
+  out[e.id]={subs:d.subs.filter(s=>!F.grades.size||s.kids.some(k=>k&&gOK(k.grade))),pts:d.pts.filter(p=>gOK(p.grade))};});return out;}
 const nk=n=>String(n??'').replace(/[\u064B-\u0652\u0670\u0640\u200C-\u200F]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').replace(/\s+/g,' ').trim();
 const uniq=a=>new Set(a.map(p=>(p.ev||'')+'|'+nk(p.student)+'|'+p.grade)).size;
 const evName=i=>_(EVENTS.find(e=>e.id===i).name);
@@ -184,7 +191,7 @@ function draw(){
  $('kpis').innerHTML=K.map(([v,l])=>'<div class="kpi"><div class="v">'+esc(v)+'</div><div class="l">'+esc(_(l))+'</div></div>').join('');
  $('evs').innerHTML=EVENTS.map(e=>{
   if(!DATA[e.id])return '<div class="ev soon"><h4>'+esc(_(e.name))+'<span class="st">'+esc(_(stat(e)==='soon'?'قريباً':'مغلقة'))+'</span></h4><div class="wait">'+esc(_(e.date))+' · '+esc(_('ستظهر بياناتها هنا عند فتحها'))+'</div></div>';
-  const s=DATA[e.id].subs.filter(x=>x.kids.some(k=>k&&gOK(k.grade))),p=DATA[e.id].pts.filter(x=>gOK(x.grade)&&x.points>0);
+  const s=DATA[e.id].subs.filter(x=>!F.grades.size||x.kids.some(k=>k&&gOK(k.grade))),p=DATA[e.id].pts.filter(x=>gOK(x.grade)&&x.points>0);
   return '<div class="ev"><h4>'+esc(_(e.name))+'<span class="st">'+esc(_({open:'مفتوحة',pre:'لم تُفتح بعد',ended:'منتهية'}[stat(e)]||'منتهية'))+'</span></h4><div class="mini"><div><b>'+s.length+'</b><span>'+esc(_('مشاركات'))+'</span></div><div><b>'+uniq(p)+'</b><span>'+esc(_('طلاب'))+'</span></div><div><b>'+p.reduce((a,x)=>a+x.points,0)+'</b><span>'+esc(_('نقاط'))+'</span></div><div><b>'+uniq(p.filter(x=>!x.recorded))+'</b><span>'+esc(_('لم تُرصد'))+'</span></div></div><a href="'+e.dash+'">'+esc(_('فتح لوحة الفعالية ←'))+'</a></div>';
  }).join('');
  chart('ch-ev',{type:'bar',data:{labels:ids.map(evName),datasets:[{label:_('مشاركات'),data:ids.map(i=>V[i].subs.length),backgroundColor:PAL[0]},{label:_('طلاب مستفيدون'),data:ids.map(i=>uniq(V[i].pts.filter(p=>p.points>0))),backgroundColor:PAL[1]}]},options:{plugins:{legend:{position:'top'}},scales:{x:{grid:{display:false}},y:{ticks:{precision:0}}}}});

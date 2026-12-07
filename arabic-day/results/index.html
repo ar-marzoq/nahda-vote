@@ -93,6 +93,9 @@ input[type=checkbox]{width:22px;height:22px;cursor:pointer}
  <div class="card c12"><div class="sub">ضع علامة بعد رصد النقاط في سجل الطالب، فتُحفظ مباشرة.</div><div class="sub">بيانات أولياء الأمور غير موثّقة؛ طابِق الاسم مع سجل الطالب قبل الرصد.</div><div class="sub">حذف المشاركة يحذف التصويت كاملاً ونقاطه (لكل أبنائه في هذا النشاط).</div><div class="sub">الأسماء المكتوبة يدوياً (غير الموجودة في القائمة) تظهر بعلامة «يحتاج مراجعة».</div><div class="tbl"><table id="tbl"><thead><tr>
   <th data-k="grade">الصف</th><th data-k="student">الطالب</th><th data-k="activity">النشاط</th><th data-k="score">الدرجة</th><th data-k="points">النقاط</th><th data-k="parent">ولي الأمر</th><th data-k="phone">الجوال</th><th data-k="created_at">الوقت</th><th data-k="recorded">رُصدت</th><th>حذف</th>
  </tr></thead><tbody></tbody></table></div></div>
+
+ <div class="sect">مشاركات المرحلة الابتدائية (بلا نقاط)</div>
+ <div class="card c12"><div class="tbl"><table id="tnp"><thead><tr><th>الوقت</th><th>النشاط</th><th>ولي الأمر</th><th>الجوال</th><th>الصفوف</th><th>الدرجة</th><th>حذف</th></tr></thead><tbody></tbody></table></div></div>
 </div>
 
 <script src="../../lib/chart-4.4.1.umd.js"></script>
@@ -123,14 +126,14 @@ const EN={
 'القراءة':'Reading','الكتابة والإملاء':'Writing & spelling','المحادثة':'Speaking','القواعد':'Grammar','الخط':'Handwriting','لا يحتاجون دعماً':'No support needed',
 'مسابقات قراءة':'Reading competitions','مسرح وإلقاء':'Drama & public speaking','نادي الخط العربي':'Arabic calligraphy club','رحلات ثقافية':'Cultural trips','مسابقات شعر':'Poetry competitions','ورش للأسرة':'Family workshops',
 'نعم':'Yes','لا':'No','مستحق':'Eligible','الأبناء':'Children','لا توجد بيانات':'No data','ملخص حسب الصف':'Summary by year','الموعد':'Date','الحالة':'Status','المشاركات':'Submissions','مجموع النقاط':'Total points','طلاب المسابقة':'Quiz students','طلاب الاستبيان':'Survey students','ملخص الفعاليات':'Events summary','الطلاب حسب الصف':'Students by year','كل النقاط':'All points',
-'تقييم الاحتفال (1-5)':'Celebration rating (1-5)','العربية في البيت':'Arabic at home','الرضا عن تعليم العربية (1-5)':'Satisfaction with Arabic teaching (1-5)','القراءة مع الأبناء':'Reading with children','اقتراح أو ملاحظة':'Suggestion or comment','ديسمبر 2026':'December 2026','18 ديسمبر':'18 December','21 فبراير':'21 February','23 سبتمبر':'23 September','5 أكتوبر':'5 October','اعتمدت الأمم المتحدة العربية لغةً رسمية':'The UN adopted Arabic as an official language','تأسست جامعة الدول العربية في القاهرة':'The Arab League was founded in Cairo','طُبع أول معجم عربي حديث كامل':'The first complete modern Arabic dictionary was printed','افتُتحت أول جامعة عربية حديثة':'The first modern Arab university opened','الضاد':'Ḍād (ض)','الظاء':'Ẓā’ (ظ)','العين':'‘Ayn (ع)','الحاء':'Ḥā’ (ح)','يوسف':'Yusuf','البقرة':'Al-Baqarah','الكهف':'Al-Kahf','مريم':'Maryam','الخليل بن أحمد الفراهيدي':'Al-Khalil ibn Ahmad al-Farahidi','سيبويه':'Sibawayh','ابن منظور':'Ibn Manzur','الجاحظ':'Al-Jahiz','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year','يحتاج مراجعة':'Needs review','حذف':'Delete','تأكيد الحذف؟':'Confirm delete?','حذف المشاركة يحذف التصويت كاملاً ونقاطه (لكل أبنائه في هذا النشاط).':'Deleting removes the whole submission and its points (for all children in that activity).','من قائمة الطلاب':'From student list','الأسماء المكتوبة يدوياً (غير الموجودة في القائمة) تظهر بعلامة «يحتاج مراجعة».':'Names typed manually (not in the list) are marked “Needs review”.','يُعلن لاحقاً':'To be announced'
+'تقييم الاحتفال (1-5)':'Celebration rating (1-5)','العربية في البيت':'Arabic at home','الرضا عن تعليم العربية (1-5)':'Satisfaction with Arabic teaching (1-5)','القراءة مع الأبناء':'Reading with children','اقتراح أو ملاحظة':'Suggestion or comment','ديسمبر 2026':'December 2026','18 ديسمبر':'18 December','21 فبراير':'21 February','23 سبتمبر':'23 September','5 أكتوبر':'5 October','اعتمدت الأمم المتحدة العربية لغةً رسمية':'The UN adopted Arabic as an official language','تأسست جامعة الدول العربية في القاهرة':'The Arab League was founded in Cairo','طُبع أول معجم عربي حديث كامل':'The first complete modern Arabic dictionary was printed','افتُتحت أول جامعة عربية حديثة':'The first modern Arab university opened','الضاد':'Ḍād (ض)','الظاء':'Ẓā’ (ظ)','العين':'‘Ayn (ع)','الحاء':'Ḥā’ (ح)','يوسف':'Yusuf','البقرة':'Al-Baqarah','الكهف':'Al-Kahf','مريم':'Maryam','الخليل بن أحمد الفراهيدي':'Al-Khalil ibn Ahmad al-Farahidi','سيبويه':'Sibawayh','ابن منظور':'Ibn Manzur','الجاحظ':'Al-Jahiz','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year','يحتاج مراجعة':'Needs review','حذف':'Delete','تأكيد الحذف؟':'Confirm delete?','حذف المشاركة يحذف التصويت كاملاً ونقاطه (لكل أبنائه في هذا النشاط).':'Deleting removes the whole submission and its points (for all children in that activity).','من قائمة الطلاب':'From student list','الأسماء المكتوبة يدوياً (غير الموجودة في القائمة) تظهر بعلامة «يحتاج مراجعة».':'Names typed manually (not in the list) are marked “Needs review”.','يُعلن لاحقاً':'To be announced','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary','مشاركات المرحلة الابتدائية (بلا نقاط)':'Primary-stage submissions (no points)','الصفوف':'Years','لا توجد مشاركات من المرحلة الابتدائية بعد':'No primary-stage submissions yet'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
 const ORIG=new Map();
 function staticLang(){
  document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#kpis,#evs,#notes,tbody,#sl-ev,#sl-grade,#sl-act,#sl-rec,#upd')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('script,style,#kpis,#evs,#notes,tbody,#tnp tbody,#sl-ev,#sl-grade,#sl-act,#sl-rec,#upd')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
  let n;while((n=w.nextNode())){if(!n.nodeValue.trim())continue;if(!ORIG.has(n))ORIG.set(n,n.nodeValue.trim());n.nodeValue=_(ORIG.get(n));}
  const pin=document.getElementById('pin');if(pin)pin.placeholder=_('كلمة المرور');
  document.querySelectorAll('.langbtn').forEach(b=>b.textContent=LANG==='ar'?'English':'عربي');
@@ -168,7 +171,8 @@ $('logout').onclick=()=>{rpc('ald_logout',{p_token:TOK}).catch(()=>{});TOK='';D=
 document.querySelectorAll('.langbtn').forEach(b=>b.onclick=()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('nv_lang',LANG)}catch(e){}staticLang();if(D)draw();});
 staticLang();
 function chips(el,items,isOn,onClick){el.innerHTML='';items.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(isOn(v)?' on':'');b.textContent=l;b.onclick=()=>{onClick(v);draw();};el.appendChild(b);});}
-const gOK=g=>!F.grades.size||F.grades.has(g);
+const gk=g=>/^Y[1-6]$/.test(g||'')?'P':g;
+const gOK=g=>!F.grades.size||F.grades.has(gk(g));
 function filtered(){
  const pts=D.points.filter(p=>gOK(p.grade)&&(F.act==='all'||p.activity===F.act)&&(F.rec==='all'||(F.rec==='y')===!!p.recorded));
  const kg=r=>arr(r.kids).map(k=>k&&k.grade);
@@ -184,7 +188,7 @@ const donut=(labels,data)=>({type:'doughnut',data:{labels:labels.map(_),datasets
 const nk=(n,w)=>str(n).replace(/[\u064B-\u0652\u0670\u0640\u200C-\u200F]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').trim().split(/\s+/).slice(0,w).join(' ');
 function draw(){
  const sep=LANG==='ar'?'، ':', ';
- chips($('sl-grade'),[['__all',_('الكل')],...GR.map(g=>[g,g])],v=>v==='__all'?!F.grades.size:F.grades.has(v),v=>{if(v==='__all')F.grades.clear();else F.grades.has(v)?F.grades.delete(v):F.grades.add(v);});
+ chips($('sl-grade'),[['__all',_('الكل')],...GR.map(g=>[g,g]),['P',_('الابتدائي (بلا نقاط)')]],v=>v==='__all'?!F.grades.size:F.grades.has(v),v=>{if(v==='__all')F.grades.clear();else F.grades.has(v)?F.grades.delete(v):F.grades.add(v);});
  chips($('sl-act'),[['all',_('الكل')],[QZ,_(QZ)],[SV,_(SV)]],v=>F.act===v,v=>F.act=v);
  chips($('sl-rec'),[['all',_('الكل')],['n',_('لم تُرصد')],['y',_('رُصدت')]],v=>F.rec===v,v=>F.rec=v);
  $('upd').textContent=_('آخر تحديث: ')+fmtTime(new Date(),{hour:'2-digit',minute:'2-digit'});
@@ -221,7 +225,12 @@ function draw(){
  const cnt={};D.points.forEach(p=>{const k=nk(p.student,2);(cnt[k]=cnt[k]||new Set()).add(p.grade);});
  const rows=pts.slice().sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='grade'){x=+String(x).slice(1);y=+String(y).slice(1);}return (x>y?1:x<y?-1:0)*sortD||String(a.student).localeCompare(b.student,'ar');});
  $('tbl').tBodies[0].innerHTML=rows.length?rows.map(p=>'<tr><td>'+esc(p.grade)+'</td><td dir="auto">'+esc(p.student)+(p.verified?'':' <span class="unv">'+esc(_('يحتاج مراجعة'))+'</span>')+(cnt[nk(p.student,2)].size>1?' <span class="dup" title="'+esc(_('اسم مشابه مسجّل في صف آخر'))+'">⚠</span>':'')+'</td><td><span class="tag '+(p.activity===QZ?'t-q':'t-s')+'">'+esc(_(p.activity))+'</span></td><td>'+(p.score??'–')+'</td><td class="'+(p.points?'yes':'no')+'">'+(+p.points||0)+'</td><td dir="auto">'+esc(p.parent)+'</td><td dir="ltr">'+esc(p.phone)+'</td><td dir="ltr">'+esc(fmtTime(p.created_at,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td><input type="checkbox" aria-label="'+esc(_('رُصدت'))+'" data-id="'+(+p.id)+'" '+(p.recorded?'checked':'')+(p.points?'':' disabled')+'></td><td><button type="button" class="del" data-del="'+(+p.id)+'">'+esc(_('حذف'))+'</button></td></tr>').join(''):'<tr><td colspan="10" class="empty">'+esc(_('لا توجد مشاركات بعد'))+'</td></tr>';
+ const npRows=[...quiz.map(q=>[QZ,'quiz',q]),...sur.map(q=>[SV,'survey',q])].filter(([, ,r])=>arr(r.kids).length&&arr(r.kids).every(k=>k&&k.np)).sort((a,b)=>String(b[2].created_at).localeCompare(String(a[2].created_at)));
+ $('tnp').tBodies[0].innerHTML=npRows.length?npRows.map(([act,kind,r])=>'<tr><td dir="ltr">'+esc(fmtTime(r.created_at,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td><span class="tag '+(act===QZ?'t-q':'t-s')+'">'+esc(_(act))+'</span></td><td dir="auto">'+esc(r.parent)+'</td><td dir="ltr">'+esc(r.phone)+'</td><td>'+esc(arr(r.kids).map(k=>k.grade).join(sep))+'</td><td>'+(kind==='quiz'?esc(r.score)+' / 7':'–')+'</td><td><button type="button" class="del" data-kind="'+kind+'" data-sid="'+(+r.id)+'">'+esc(_('حذف'))+'</button></td></tr>').join(''):'<tr><td colspan="7" class="empty">'+esc(_('لا توجد مشاركات من المرحلة الابتدائية بعد'))+'</td></tr>';
 }
+$('tnp').tBodies[0].onclick=e=>{const b=e.target.closest('.del');if(!b)return;
+ if(!b.classList.contains('arm')){document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent=_('حذف');});b.classList.add('arm');b.textContent=_('تأكيد الحذف؟');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent=_('حذف');},4000);return;}
+ b.disabled=true;b.textContent='...';rpc('ald_admin_delete_sub',{p_token:TOK,p_kind:b.dataset.kind,p_id:+b.dataset.sid}).then(()=>fetchData()).catch(()=>{b.disabled=false;b.textContent=_('حذف');});};
 $('tbl').tHead.onclick=e=>{const k=e.target.dataset.k;if(!k||!D)return;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=1;}draw();};
 $('tbl').tBodies[0].onclick=e=>{const b=e.target.closest('.del');if(!b)return;
  if(!b.classList.contains('arm')){document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent=_('حذف');});b.classList.add('arm');b.textContent=_('تأكيد الحذف؟');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent=_('حذف');},4000);return;}
@@ -229,7 +238,7 @@ $('tbl').tBodies[0].onclick=e=>{const b=e.target.closest('.del');if(!b)return;
 $('tbl').onchange=e=>{const c=e.target;if(!c.dataset.id)return;c.disabled=true;rpc('ald_admin_mark',{p_token:TOK,p_id:+c.dataset.id,p_val:c.checked}).then(ok=>{const p=D.points.find(x=>x.id==c.dataset.id);if(ok&&p){p.recorded=c.checked;draw();}else{c.checked=!c.checked;fetchData();}}).catch(()=>{c.checked=!c.checked;c.disabled=false;});};
 $('xls').onclick=()=>{if(!D)return;
  const wb=XLSX.utils.book_new(),yes=b=>_(b?'نعم':'لا'),ts=d=>fmtTime(d,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
- const kidsTxt=r=>arr(r.kids).map(k=>str(k&&k.name)+' ('+str(k&&k.grade)+')').join(LANG==='ar'?'، ':', ');
+ const kidsTxt=r=>arr(r.kids).map(k=>(k&&k.name?str(k.name)+' ':'')+'('+str(k&&k.grade)+(k&&k.np?' · '+_('ابتدائي'):'')+')').join(LANG==='ar'?'، ':', ');
  const P=D.points.slice().sort((a,b)=>+a.grade.slice(1)-+b.grade.slice(1)||String(a.student).localeCompare(b.student,'ar')).map(p=>({[_('الصف')]:p.grade,[_('الطالب')]:p.student,[_('النشاط')]:_(p.activity),[_('الدرجة')]:p.score??'',[_('مستحق')]:yes(p.eligible),[_('من قائمة الطلاب')]:yes(p.verified),[_('النقاط')]:+p.points||0,[_('ولي الأمر')]:p.parent,[_('الجوال')]:p.phone,[_('الوقت')]:ts(p.created_at),[_('رُصدت')]:yes(p.recorded)}));
  const Q=D.quiz.map(q=>Object.assign({[_('الوقت')]:ts(q.created_at),[_('ولي الأمر')]:q.parent,[_('الجوال')]:q.phone,[_('الأبناء')]:kidsTxt(q),[_('الدرجة')]:+q.score},...QT.map((t,i)=>({[(LANG==='ar'?'س':'Q')+(i+1)+' '+_(t)]:_(str(arr(q.answers)[i]))+(arr(q.correct)[i]?' ✓':' ✗')}))));
  const SH=['تقييم الاحتفال (1-5)','العربية في البيت','الرضا عن تعليم العربية (1-5)','المهارات التي تحتاج دعماً','القراءة مع الأبناء','الأنشطة المقترحة','اقتراح أو ملاحظة'];

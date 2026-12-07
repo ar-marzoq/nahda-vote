@@ -92,7 +92,7 @@ input[type=checkbox]{width:22px;height:22px;cursor:pointer}
 <script>
 {
 /* لوحة عامة لكل فعالية مبنية على محرك الاستبيانات (ev_*). الرابط: results/survey/?e=<event-id> */
-const EVENTS={'final-exams':{ar:'الاختبارات النهائية',en:'Final Exams'},'fishing-trip':{ar:'رحلة الصيد البحرية',en:'Sea Fishing Trip'}};
+const EVENTS={'final-exams':{ar:'الاختبارات النهائية',en:'Final Exams'},'fishing-trip':{ar:'رحلة الصيد البحرية',en:'Sea Fishing Trip'},'sports-day':{ar:'اليوم الرياضي',en:'Sports Day'}};
 const EN={
 'كلمة المرور':'Password','دخول':'Sign in','→ اللوحة الشاملة':'← Overview','تحديث':'Refresh','تنزيل Excel':'Download Excel','خروج':'Sign out','لم يُعثر على الفعالية':'Event not found',
 'الاستبيان':'Survey','الصف':'Year','الرصد':'Points entry','الكل':'All','لم تُرصد':'Not entered','رُصدت':'Entered',
@@ -105,7 +105,7 @@ const EN={
 'مشاركات':'Submissions','أولياء أمور مختلفون':'Distinct parents','طلاب شاركوا بأنفسهم':'Students who took part','طلاب مستفيدون':'Students rewarded','نقاط ممنوحة':'Points awarded','طلاب لم تُرصد نقاطهم':'Students awaiting points entry',
 'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 10 دقائق':'Too many attempts, wait 10 minutes',
 'آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5','مشاركة':'submissions','يحتاج مراجعة':'Needs review','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year',
-'لولي الأمر':'Parents','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)'
+'لولي الأمر':'Parents','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
@@ -157,7 +157,8 @@ const count=(a,keys)=>keys.map(k=>a.filter(x=>x===k).length);
 const bars=(labels,data,color,horiz)=>({type:'bar',data:{labels,datasets:[{data,backgroundColor:color,borderRadius:3}]},options:{indexAxis:horiz?'y':'x',plugins:{legend:{display:false}},scales:{x:{grid:{display:!horiz},ticks:{precision:0}},y:{grid:{display:!horiz},ticks:{precision:0}}}}});
 const donut=(labels,data)=>({type:'doughnut',data:{labels,datasets:[{data,backgroundColor:PAL,borderWidth:2}]},options:{cutout:'58%',plugins:{legend:{position:'bottom'}}}});
 const nk=(n,w)=>str(n).replace(/[ً-ْٰـ‌-‏]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/عبد ال/g,'عبدال').trim().split(/\s+/).slice(0,w).join(' ');
-const gOK=g=>!F.grades.size||F.grades.has(g);
+const gk=g=>/^Y[1-6]$/.test(g||'')?'P':g;
+const gOK=g=>!F.grades.size||F.grades.has(gk(g));
 const formOf=id=>D.forms.find(f=>f.id===id);
 const formIdx=id=>D.forms.findIndex(f=>f.id===id);
 const opt=(q,v)=>{if(LANG!=='en'||!q.oe)return str(v);const i=arr(q.o).indexOf(v);return i<0?str(v):q.oe[i];};
@@ -170,7 +171,8 @@ function filtered(){
 function draw(){
  const sep=LANG==='ar'?'، ':', ';
  chips($('sl-form'),[['all',_('الكل')],...D.forms.map(f=>[f.id,L2(f.title)])],v=>F.form===v,v=>F.form=v);
- chips($('sl-grade'),[['__all',_('الكل')],...GR.map(g=>[g,g])],v=>v==='__all'?!F.grades.size:F.grades.has(v),v=>{if(v==='__all')F.grades.clear();else F.grades.has(v)?F.grades.delete(v):F.grades.add(v);});
+ const hasP=D.responses.some(r=>arr(r.kids).some(k=>k&&gk(k.grade)==='P'));
+ chips($('sl-grade'),[['__all',_('الكل')],...GR.map(g=>[g,g]),...(hasP?[['P',_('الابتدائي (بلا نقاط)')]]:[])],v=>v==='__all'?!F.grades.size:F.grades.has(v),v=>{if(v==='__all')F.grades.clear();else F.grades.has(v)?F.grades.delete(v):F.grades.add(v);});
  chips($('sl-rec'),[['all',_('الكل')],['n',_('لم تُرصد')],['y',_('رُصدت')]],v=>F.rec===v,v=>F.rec=v);
  $('upd').textContent=_('آخر تحديث: ')+fmtTime(new Date(),{hour:'2-digit',minute:'2-digit'});
  const {pts,res}=filtered();
@@ -217,7 +219,7 @@ $('xls').onclick=()=>{if(!D)return;
  const G=GR.map(g=>{const x=D.points.filter(p=>p.grade===g&&p.points>0);return Object.assign({[_('الصف')]:g},...D.forms.map(f=>({[L2(f.title)]:x.filter(p=>p.form===f.id).length})),{[_('مجموع النقاط')]:x.reduce((a,p)=>a+p.points,0),[_('لم تُرصد')]:x.filter(p=>!p.recorded).length});});
  const sheets=[[_('النقاط'),P],[_('ملخص حسب الصف'),G]];
  D.forms.forEach(f=>{const Q=arr(f.schema&&f.schema.q);
-  const rows=D.responses.filter(r=>r.form===f.id).map(r=>Object.assign({[_('الوقت')]:ts(r.created_at)},f.audience==='parent'?{[_('ولي الأمر')]:r.parent,[_('الجوال')]:r.phone}:{},{[f.audience==='parent'?_('الأبناء'):_('الطالب')]:arr(r.kids).map(k=>str(k&&k.name)+' ('+str(k&&k.grade)+')').join(sep)},
+  const rows=D.responses.filter(r=>r.form===f.id).map(r=>Object.assign({[_('الوقت')]:ts(r.created_at)},f.audience==='parent'?{[_('ولي الأمر')]:r.parent,[_('الجوال')]:r.phone}:{},{[f.audience==='parent'?_('الأبناء'):_('الطالب')]:arr(r.kids).map(k=>(k&&k.name?str(k.name)+' ':'')+'('+str(k&&k.grade)+(k&&k.np?' · '+_('ابتدائي'):'')+')').join(sep)},
    ...Q.map((q,i)=>{const v=arr(r.answers)[i];return {[(LANG==='ar'?'س':'Q')+(i+1)+' '+(LANG==='en'&&q.we?q.we:q.w)]:q.t==='rate'?(+v||''):Array.isArray(v)?v.map(x=>opt(q,x)).join(sep):q.t==='text'?str(v):opt(q,v)};})));
   sheets.push([L2(f.title),rows]);});
  const used=new Set();

@@ -143,6 +143,7 @@ input.bad,select.bad{border-color:#ffb4a8}
    <div class="prize"><b data-t="quiz"></b><span data-h="quizPrize"></span></div>
    <div class="prize"><b data-t="survey"></b><span data-h="surveyPrize"></span></div>
   </div>
+  <p class="fine" data-t="primaryNote"></p>
   <div class="spacer"></div>
   <button class="btn" id="go1" data-t="start"></button>
  </section>
@@ -239,7 +240,12 @@ const T={
  failT:{ar:'تعذّر الإرسال',en:'Could not send'}, failM:{ar:'تأكدوا من الاتصال بالإنترنت ثم حاولوا مرة أخرى.',en:'Please check your internet connection and try again.'},
  retry:{ar:'حاولوا مرة أخرى',en:'Try again'},
  foot:{ar:'أكاديمية نهضة العالمية · كل عام ولغتنا بخير',en:'Nahda International Academy · Happy Arabic Language Day'},
- title:{ar:'يوم اللغة العربية · أكاديمية نهضة العالمية',en:'Arabic Language Day · Nahda International Academy'}
+ title:{ar:'يوم اللغة العربية · أكاديمية نهضة العالمية',en:'Arabic Language Day · Nahda International Academy'},
+ primaryNote:{ar:'ويسعدنا مشاركة أولياء أمور المرحلة الابتدائية (Y1 إلى Y6) في المسابقة والاستبيان، دون نقاط.',en:'Primary parents (Y1 to Y6) are welcome to take the quiz and the survey too, without points.'},
+ primaryOpt:{ar:g=>g+' · ابتدائي',en:g=>g+' · Primary'},
+ primaryHint:{ar:'المرحلة الابتدائية: المشاركة دون نقاط، ولا يلزم اختيار الاسم.',en:'Primary stage: take part without points; no name needed.'},
+ primaryKid:{ar:g=>'ابن في '+g,en:g=>'a child in '+g},
+ noPts:{ar:'شكراً لمشاركتكم! مشاركة أولياء أمور المرحلة الابتدائية دون نقاط.',en:'Thank you for taking part! Primary-stage participation does not earn points.'}
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const t=(k,...a)=>{const v=T[k][LANG];return typeof v==='function'?v(...a):v;};
@@ -264,7 +270,8 @@ const SURVEY=[
 ];
 const lbl=(q,v)=>{if(LANG!=='en'||!q.oe)return v;const i=q.o.indexOf(v);return i<0?v:q.oe[i];};
 const $=id=>document.getElementById(id);
-const GR=Array.from({length:7},(_,i)=>'Y'+(i+7));
+const GR=Array.from({length:7},(_,i)=>'Y'+(i+7)).concat(Array.from({length:6},(_,i)=>'Y'+(i+1)));
+const isNp=g=>/^Y[1-6]$/.test(g||'');
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 const quizOrd=QUIZ.map(q=>shuffle(q.o));
 let fam=null,mode='quiz',set=QUIZ,cur=0,ans=[],done={quiz:false,survey:false},screen='s-intro',lastRes=null;
@@ -289,7 +296,7 @@ $('go1').onclick=()=>show('s-form');
 const kidsBox=$('kids');
 function addKid(){const n=kidsBox.children.length;if(n>=3)return;
  const d=document.createElement('div');d.className='kid';
- d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option>'+g+'</option>').join('')+'</select><div class="kcw" hidden><label class="kl4"></label><select class="kc"></select></div><label class="kl3"></label><select class="ks" disabled><option value=""></option></select><div class="kother" hidden><label class="kl1"></label><input class="kn" maxlength="60" dir="auto"><div class="khint"></div></div>';
+ d.innerHTML='<div class="kh"><span class="kt"></span><button class="rm" type="button"></button></div><label class="kl2"></label><select class="kg"><option value=""></option>'+GR.map(g=>'<option value="'+g+'"></option>').join('')+'</select><div class="khint knp" hidden></div><div class="kcw" hidden><label class="kl4"></label><select class="kc"></select></div><label class="kl3"></label><select class="ks" disabled><option value=""></option></select><div class="kother" hidden><label class="kl1"></label><input class="kn" maxlength="60" dir="auto"><div class="khint"></div></div>';
  d.querySelector('.rm').onclick=()=>{d.remove();relabel();};
  d.querySelector('.kg').onchange=()=>fillNames(d);
  d.querySelector('.kc').onchange=()=>{d.querySelector('.ks').value='';d.querySelector('.kother').hidden=true;nameOpts(d);};
@@ -312,13 +319,14 @@ function nameOpts(d){const ks=d.querySelector('.ks'),cur=ks.value,all=d._list;
  list.forEach((r,i)=>{ks.options[i+1].textContent=LANG==='en'&&r.en?r.en:r.ar;});
  ks.options[ks.options.length-1].textContent=t('notListed');
  ks.value=[...ks.options].some(o=>o.value===cur)?cur:'';d.querySelector('.kother').hidden=ks.value!=='__other';}
-function fillNames(d){const g=d.querySelector('.kg').value;d.querySelector('.kother').hidden=true;d.querySelector('.ks').value='';d._list=null;d._secs=[];d.querySelector('.kc').value='';secOpts(d);nameOpts(d);
- if(!g)return;
+function fillNames(d){const g=d.querySelector('.kg').value,np=isNp(g);d.querySelector('.kother').hidden=true;d.querySelector('.ks').value='';d._list=null;d._secs=[];d.querySelector('.kc').value='';
+ d.querySelector('.knp').hidden=!np;d.querySelector('.ks').hidden=np;d.querySelector('.kl3').hidden=np;secOpts(d);nameOpts(d);
+ if(!g||np)return;
  getRoster(g).then(list=>{if(d.querySelector('.kg').value!==g)return;
   d._list=list||[];d._secs=[...new Set(d._list.map(r=>r.sec).filter(Boolean))];secOpts(d);nameOpts(d);
   if(!list||!list.length){const ks=d.querySelector('.ks');ks.value='__other';d.querySelector('.kother').hidden=false;}});}
 function relabel(){[...kidsBox.children].forEach((k,i)=>{k.querySelector('.kt').textContent=t('kidN')[i];const rm=k.querySelector('.rm');rm.textContent=t('remove');rm.style.display=i?'':'none';
-  k.querySelector('.kl1').textContent=t('kidNameType');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kl3').textContent=t('kidName');k.querySelector('.kl4').textContent=t('klass');k.querySelector('.kg option').textContent=t('choose');k.querySelector('.khint').textContent=t('typeHint');
+  k.querySelector('.kl1').textContent=t('kidNameType');k.querySelector('.kl2').textContent=t('grade');k.querySelector('.kl3').textContent=t('kidName');k.querySelector('.kl4').textContent=t('klass');[...k.querySelector('.kg').options].forEach((o,j)=>{o.textContent=j?(isNp(o.value)?t('primaryOpt',o.value):o.value):t('choose');});k.querySelector('.kother .khint').textContent=t('typeHint');k.querySelector('.knp').textContent=t('primaryHint');
   secOpts(k);nameOpts(k);});
  $('add').style.display=kidsBox.children.length>=3?'none':'';}
 document.getElementById('s-form').addEventListener('input',()=>{if($('f-err').textContent){$('f-err').textContent='';$('f-err').dataset.k='';document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));}});
@@ -329,6 +337,7 @@ function validate(quiet){
  const p=$('f-parent').value.trim(),ph=toEn($('f-phone').value).replace(/\D/g,'');
  const boxes=[...kidsBox.children];
  const kids=boxes.map(k=>{const g=k.querySelector('.kg').value,v=k.querySelector('.ks').value;
+  if(g&&isNp(g))return {grade:g,name:'',np:true};
   if(g&&(k._secs||[]).length>1&&!k.querySelector('.kc').value)return {grade:g,name:'',needClass:true};
   if(v&&v!=='__other'){const r=(k._list||[]).find(x=>String(x.id)===v);return {sid:+v,name:r?r.ar:'',en:r?r.en:'',grade:g};}
   return {name:k.querySelector('.kn').value.trim().replace(/\s+/g,' '),grade:g,other:v==='__other'};});
@@ -337,15 +346,16 @@ function validate(quiet){
  if(!p){e=t('eParent');k='p';}else if(!/^(009665|9665|05|5)\d{8}$/.test(ph)){e=t('ePhone');k='ph';}
  else kids.some((c,i)=>{bi=i;
   if(!c.grade){e=t('eGrade',t('kidN')[i]);fld='.kg';return true;}
+  if(c.np)return false;
   if(c.needClass){e=t('eClass',t('kidN')[i]);fld='.kc';return true;}
   if(!c.sid&&!c.other){e=t('ePick',t('kidN')[i]);fld='.ks';return true;}
   if(!c.sid&&c.name.split(' ').length<2){e=t('eKid',t('kidN')[i]);fld='.kn';return true;}
-  if(kids.slice(0,i).some(o=>(c.sid&&o.sid===c.sid)||nk(o.name)===nk(c.name))){e=t('eDupKid');fld=c.sid?'.ks':'.kn';return true;}});
+  if(kids.slice(0,i).some(o=>!o.np&&((c.sid&&o.sid===c.sid)||nk(o.name)===nk(c.name)))){e=t('eDupKid');fld=c.sid?'.ks':'.kn';return true;}});
  if(fld)k='k';
  $('f-err').textContent=e;$('f-err').dataset.k=e?k:'';
  document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));
  if(e){const f=k==='p'?$('f-parent'):k==='ph'?$('f-phone'):(boxes[bi]&&boxes[bi].querySelector(fld));if(f){f.classList.add('bad');if(!quiet){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'});}}}
- return e?null:{parent:p,phone:ph,children:kids.map(c=>c.sid?{sid:c.sid,name:c.name,en:c.en,grade:c.grade}:{name:c.name,grade:c.grade})};
+ return e?null:{parent:p,phone:ph,children:kids.map(c=>c.np?{grade:c.grade,np:true}:c.sid?{sid:c.sid,name:c.name,en:c.en,grade:c.grade}:{name:c.name,grade:c.grade})};
 }
 if(/[?&]reset\b/.test(location.search)){try{localStorage.removeItem('ald_done_v2');}catch(e){}history.replaceState(null,'',location.pathname);}
 const hk=x=>{let h=5381;for(const c of 'ald:'+x)h=((h<<5)+h+c.charCodeAt(0))>>>0;return h.toString(36);};const DK='ald_done_v2',loadDone=()=>{try{return JSON.parse(localStorage.getItem(DK)||'{}')||{};}catch(e){return {};}};
@@ -353,10 +363,10 @@ const saveDone=()=>{};try{localStorage.removeItem(DK);localStorage.removeItem('a
 $('go2').onclick=()=>{const f=validate();if(!f)return;fam=f;done={quiz:false,survey:false};
  const go=$('go2');go.disabled=true;
  const ac=new AbortController();setTimeout(()=>ac.abort(),8000);
- fetch(SB_URL+'/rest/v1/rpc/ald_status',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:{phone:f.phone,children:f.children.map(c=>c.sid?{sid:c.sid}:{name:c.name,grade:c.grade})}})})
+ fetch(SB_URL+'/rest/v1/rpc/ald_status',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:{phone:f.phone,children:f.children.map(c=>c.np?{grade:c.grade}:c.sid?{sid:c.sid}:{name:c.name,grade:c.grade})}})})
   .then(r=>r.ok?r.json():null).then(st=>{if(st){done.quiz=!!st.quiz;done.survey=!!st.survey;}}).catch(()=>{})
   .finally(()=>{go.disabled=false;fillHub();show('s-hub');});};
-function fillHub(){$('hub-kids').textContent=t(fam.children.length>1?'kids':'kid1')+fam.children.map(k=>fname(LANG==='en'&&k.en?k.en:k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
+function fillHub(){$('hub-kids').textContent=t(fam.children.length>1?'kids':'kid1')+fam.children.map(k=>k.np?t('primaryKid',k.grade):fname(LANG==='en'&&k.en?k.en:k.name)+' ('+k.grade+')').join(LANG==='ar'?'، ':', ');
  $('c-quiz').classList.toggle('done',done.quiz);$('c-survey').classList.toggle('done',done.survey);
  $('hub-note').textContent=done.survey?t('thanksDone'):done.quiz?t('surveyLeft'):t('oneOnly');}
 $('c-quiz').onclick=()=>{if(done.quiz)return;start('quiz');};
@@ -393,7 +403,7 @@ let busy=false;
 function pick(o,val,os,keep){if(busy)return;busy=true;ans[cur]=val;if(!keep){os.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}os.classList.add('lock');sparkAt(o);
  setTimeout(()=>{busy=false;advance();},650);}
 function advance(){if(cur<set.length-1){cur++;render();burst();}else submit();}
-function submit(){show('s-send');const payload=Object.assign({answers:ans},fam,{children:fam.children.map(c=>c.sid?{sid:c.sid}:{name:c.name,grade:c.grade})});
+function submit(){show('s-send');const payload=Object.assign({answers:ans},fam,{children:fam.children.map(c=>c.np?{grade:c.grade}:c.sid?{sid:c.sid}:{name:c.name,grade:c.grade})});
  if(window.SB_URL){const ac=new AbortController();setTimeout(()=>ac.abort(),20000);fetch(SB_URL+'/rest/v1/rpc/ald_submit',{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',apikey:SB_KEY,Authorization:'Bearer '+SB_KEY},body:JSON.stringify({p:Object.assign({kind:mode},payload)})}).then(r=>r.ok?r.json():Promise.reject()).then(r=>result(r)).catch(()=>result({ok:false,net:true}));}
 }
 function result(r,relang){lastRes=r;const s=$('s-res');s.innerHTML='';const add=(tag,cls,txt)=>{const e=el(tag,cls,txt);s.appendChild(e);return e;};
@@ -401,10 +411,10 @@ function result(r,relang){lastRes=r;const s=$('s-res');s.innerHTML='';const add=
  const first=fname;
  if(r&&r.ok){
   if(mode==='quiz'){const sc=add('div','score');sc.innerHTML='<span id="cnt">'+(relang?r.score:0)+'</span><small> / '+r.total+'</small>';
-   add('div','msg',r.eligible?t('great'):t('thanksPart'));}
+   add('div','msg',r.eligible||(r.nopoints&&r.score>=4)?t('great'):t('thanksPart'));}
   else{add('div','big',t('thanks'));add('div','msg',t('helps'));}
   if(r.eligible){const st=add('div','stamp'+(relang?' go':''));st.innerHTML='<b></b><span></span>';st.querySelector('b').textContent=t('bonus',r.points);st.querySelector('span').textContent=t('forKids',r.awarded.map(n=>'\u2068'+first(n)+'\u2069'),r.awarded.length);}
-  else add('div','msg',mode==='quiz'?t('need4'):t('gotPts'));
+  else add('div','msg',r.nopoints?t('noPts'):mode==='quiz'?t('need4'):t('gotPts'));
   if(r.already&&r.already.length)add('div','fine',t('already',r.already.map(n=>'\u2068'+n+'\u2069')));
  }else if(r&&r.duplicate){add('div','big',t('dupT'));add('div','msg',t('dupM'));if(!done.quiz||!done.survey){const b=add('button','btn',t('backHub'));b.style.marginTop='30px';b.onclick=()=>{fillHub();show('s-hub');};}}
  else if(r&&r.invalid){add('div','big',t('invT'));add('div','msg',t('invM'));const b=add('button','btn',t('back2form'));b.style.marginTop='30px';b.onclick=()=>show('s-form');}
