@@ -65,7 +65,7 @@ input[type=checkbox]{width:22px;height:22px;cursor:pointer}
 <input id="pin" type="password" aria-label="كلمة المرور" placeholder="كلمة المرور" autocomplete="current-password"><button>دخول</button><div id="lerr" role="alert"></div><p style="margin-top:12px"><button type="button" class="langbtn" style="background:none;border:0;color:#812146;font:600 13px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;width:auto;padding:4px"></button></p></form></div>
 
 <header><img src="../../lib/logo-light.png" alt="" width="55" height="40"><h1 id="ht"></h1><span class="upd" id="upd"></span>
-<a class="hb" href="../" style="text-decoration:none">→ اللوحة الشاملة</a><button class="hb" id="refresh">تحديث</button><button class="hb" id="xls">تنزيل Excel</button><button class="hb langbtn" type="button"></button><button class="hb" id="logout">خروج</button></header>
+<a class="hb" href="../" style="text-decoration:none">→ اللوحة الشاملة</a><button class="hb" id="refresh">تحديث</button><button class="hb" id="ptsx">تنزيل نقاط الطلاب</button><button class="hb" id="xls">تنزيل Excel</button><button class="hb langbtn" type="button"></button><button class="hb" id="logout">خروج</button></header>
 
 <div id="nf">لم يُعثر على الفعالية</div>
 <div class="wrap" id="main">
@@ -92,12 +92,13 @@ input[type=checkbox]{width:22px;height:22px;cursor:pointer}
 
 <script src="../../lib/chart-4.4.1.umd.js"></script>
 <script src="../../lib/xlsx-0.18.5.full.min.js"></script>
+<script src="../../lib/points.js"></script>
 <script>
 {
 /* لوحة عامة لكل فعالية مبنية على محرك الاستبيانات (ev_*). الرابط: results/survey/?e=<event-id> */
 const EVENTS={'final-exams':{ar:'الاختبارات النهائية',en:'Final Exams'},'fishing-trip':{ar:'رحلة الصيد البحرية',en:'Sea Fishing Trip'},'sports-day':{ar:'اليوم الرياضي',en:'Sports Day'}};
 const EN={
-'كلمة المرور':'Password','دخول':'Sign in','→ اللوحة الشاملة':'← Overview','تحديث':'Refresh','تنزيل Excel':'Download Excel','خروج':'Sign out','لم يُعثر على الفعالية':'Event not found',
+'كلمة المرور':'Password','دخول':'Sign in','→ اللوحة الشاملة':'← Overview','تحديث':'Refresh','تنزيل Excel':'Download Excel','تنزيل نقاط الطلاب':'Download student points','خروج':'Sign out','لم يُعثر على الفعالية':'Event not found',
 'الاستبيان':'Survey','الصف':'Year','الرصد':'Points entry','الكل':'All','لم تُرصد':'Not entered','رُصدت':'Entered',
 'المشاركة':'Participation','الطلاب المستفيدون حسب الصف':'Students rewarded by year','المشاركات حسب الاستبيان':'Submissions by survey','المشاركات عبر الوقت':'Submissions over time',
 'رصد النقاط':'Points entry','ضع علامة بعد رصد النقاط في سجل الطالب، فتُحفظ مباشرة.':'Tick once the points are entered in the student’s record; changes save automatically.',
@@ -108,7 +109,7 @@ const EN={
 'مشاركات':'Submissions','أولياء أمور مختلفون':'Distinct parents','طلاب شاركوا بأنفسهم':'Students who took part','طلاب مستفيدون':'Students rewarded','نقاط ممنوحة':'Points awarded','طلاب لم تُرصد نقاطهم':'Students awaiting points entry',
 'لا توجد مشاركات بعد':'No submissions yet','لا توجد ملاحظات بعد':'No comments yet','كلمة المرور غير صحيحة':'Incorrect password','تعذّر الاتصال، حاول مرة أخرى':'Connection failed, please try again','محاولات كثيرة، انتظر 10 دقائق':'Too many attempts, wait 10 minutes',
 'آخر تحديث: ':'Last update: ','المتوسط: ':'Average: ',' من 5':' of 5','مشاركة':'submissions','يحتاج مراجعة':'Needs review','اسم مشابه مسجّل في صف آخر':'A similar name is registered in another year',
-'لولي الأمر':'Parents','لا نعلم':'Not sure','المشاركات: ':'Submissions: ','مشاركات بلا نقاط':'Submissions without points','مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.':'Primary-stage submissions, and submissions by another parent of a child already credited. Deleting them affects nobody’s points.','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
+'لولي الأمر':'Parents','ملخص التقييمات':'Ratings summary','أجابوا':'answered','أو':'or','أخضر: 4 فأكثر · برتقالي: 3.5 إلى 3.9 · أحمر: أقل من 3.5 أو 15% فأكثر قيّموا بنجمة أو نجمتين':'Green: 4 or more · Amber: 3.5 to 3.9 · Red: below 3.5, or 15% or more gave 1–2 stars','البند':'Item','المتوسط':'Average','نجمة أو نجمتان':'1–2 stars','عدد التقييمات':'Ratings','لا نعلم':'Not sure','المشاركات: ':'Submissions: ','مشاركات بلا نقاط':'Submissions without points','مشاركات الابتدائي، ومشاركات وليّ أمر آخر لابن سبق رصد نقاطه. حذفها لا يمسّ نقاط أحد.':'Primary-stage submissions, and submissions by another parent of a child already credited. Deleting them affects nobody’s points.','للطالب':'Students','نعم':'Yes','لا':'No','لا توجد بيانات':'No data','من قائمة الطلاب':'From student list','الأبناء':'Children','ملخص حسب الصف':'Summary by year','مجموع النقاط':'Total points','يُفتح':'Opens','يُغلق':'Closes','(طالب)':'(student)','الابتدائي (بلا نقاط)':'Primary (no points)','ابتدائي':'Primary'
 };
 let LANG='ar';try{LANG=localStorage.getItem('nv_lang')==='en'?'en':'ar';}catch(e){}
 const _=s=>LANG==='en'&&Object.prototype.hasOwnProperty.call(EN,s)?EN[s]:s;
@@ -195,6 +196,17 @@ function draw(){
  vis.forEach(f=>{const fi=formIdx(f.id),R=res.filter(r=>r.form===f.id),Q=arr(f.schema&&f.schema.q);
   const h=document.createElement('div');h.className='formh';h.innerHTML='<span>'+esc(L2(f.title))+'</span><span class="tag t-f'+(fi%4)+'">'+esc(_(f.audience==='student'?'للطالب':'لولي الأمر'))+'</span><span class="cnt">'+esc(_('المشاركات: '))+R.length+' · '+esc(_('يُفتح'))+' '+esc(fmtTime(f.open_at,{day:'2-digit',month:'2-digit'}))+' · '+esc(_('يُغلق'))+' '+esc(fmtTime(f.close_at,{day:'2-digit',month:'2-digit'}))+'</span>';qs.appendChild(h);
   const g=document.createElement('div');g.className='grid';qs.appendChild(g);
+  const RI=Q.map((q,i)=>[q,i]).filter(([q])=>q.t==='rate');
+  if(RI.length>1){const stats=RI.map(([q,i])=>{const A=R.map(r=>arr(r.answers)[i]),n=A.map(Number).filter(x=>x>=1&&x<=5),avg0=n.length?n.reduce((a,b)=>a+b,0)/n.length:null,avg=avg0==null?null:Math.round(avg0*10)/10,low=n.length?Math.round(100*n.filter(x=>x<=2).length/n.length):0,ns=A.filter(x=>x==='na').length;
+     return {q,avg,low,n:n.length,ns,col:avg==null?'#c8c6c4':(avg<3.5||low>=15)?'#a4262c':avg<4?'#c77c02':'#2e7d32'};});
+   const sc=document.createElement('div');sc.className='card c12';const sid='q-'+fi+'-sum';
+   sc.innerHTML='<h3>'+esc(_('ملخص التقييمات'))+'</h3><div class="qsub">'+esc(_('أخضر: 4 فأكثر · برتقالي: 3.5 إلى 3.9 · أحمر: أقل من 3.5 أو 15% فأكثر قيّموا بنجمة أو نجمتين'))+'</div><div class="fig" style="height:'+(60+RI.length*38)+'px"><canvas id="'+sid+'"></canvas></div>'+
+    '<div class="tbl" style="max-height:none;margin-top:8px"><table><thead><tr><th>'+esc(_('البند'))+'</th><th>'+esc(_('المتوسط'))+'</th><th>'+esc(_('نجمة أو نجمتان'))+'</th><th>'+esc(_('عدد التقييمات'))+'</th>'+(stats.some(s=>s.q.na)?'<th>'+esc(_('لا نعلم'))+'</th>':'')+'</tr></thead><tbody>'+
+    stats.map(s=>'<tr><td>'+esc(LANG==='en'&&s.q.we?s.q.we:s.q.w)+'</td><td><b style="color:'+s.col+'">'+(s.avg==null?'–':s.avg.toFixed(1))+'</b></td><td>'+(s.n?s.low+'%':'–')+'</td><td>'+s.n+'</td>'+(stats.some(x=>x.q.na)?'<td>'+(s.q.na?s.ns:'—')+'</td>':'')+'</tr>').join('')+'</tbody></table></div>'+
+    Q.map((q,i)=>[q,i]).filter(([q])=>q.t==='one'&&arr(q.o).length>=3&&/^نعم/.test(q.o[0])).map(([q,i])=>{const A=R.map(r=>arr(r.answers)[i]).filter(Boolean);if(!A.length)return '';const pos=Math.round(100*A.filter(x=>x===q.o[0]||x===q.o[1]).length/A.length);
+     return '<div class="qsub" style="margin-top:10px;font-size:14px"><b>'+esc(LANG==='en'&&q.we?q.we:q.w)+':</b> <b style="color:'+(pos>=75?'#2e7d32':pos>=60?'#c77c02':'#a4262c')+'">'+pos+'%</b> '+esc(_('أجابوا'))+' «'+esc(LANG==='en'&&q.oe?q.oe[0]:q.o[0])+'» '+esc(_('أو'))+' «'+esc(LANG==='en'&&q.oe?q.oe[1]:q.o[1])+'»</div>';}).join('');
+   g.appendChild(sc);
+   chart(sid,{type:'bar',data:{labels:stats.map(s=>LANG==='en'&&s.q.we?s.q.we:s.q.w),datasets:[{data:stats.map(s=>s.avg==null?0:+s.avg.toFixed(2)),backgroundColor:stats.map(s=>s.col),borderRadius:3}]},options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.raw+' / 5'}}},scales:{x:{min:0,max:5,ticks:{stepSize:1}},y:{grid:{display:false}}}}});}
   Q.forEach((q,i)=>{const A=R.map(r=>arr(r.answers)[i]);const id='q-'+fi+'-'+i;const c=document.createElement('div');
    const head='<h3>'+esc(LANG==='en'&&q.we?q.we:q.w)+'</h3><div class="qsub">'+esc(LANG==='en'?q.qe:q.q)+'</div>';
    if(q.t==='text'){c.className='card c12';const notes=R.filter(r=>str(arr(r.answers)[i]).trim());
@@ -221,6 +233,8 @@ $('tbl').tBodies[0].onclick=e=>{const b=e.target.closest('.del');if(!b)return;
  if(!b.classList.contains('arm')){document.querySelectorAll('.del.arm').forEach(x=>{x.classList.remove('arm');x.textContent=_('حذف');});b.classList.add('arm');b.textContent=_('تأكيد الحذف؟');clearTimeout(b._t);b._t=setTimeout(()=>{b.classList.remove('arm');b.textContent=_('حذف');},4000);return;}
  b.disabled=true;b.textContent='...';rpc('ev_admin_delete',{p_token:TOK,p_response_id:+b.dataset.del}).then(()=>fetchData()).catch(()=>{b.disabled=false;b.textContent=_('حذف');});};
 $('tbl').onchange=e=>{const c=e.target;if(!c.dataset.id)return;c.disabled=true;rpc('ev_admin_mark',{p_token:TOK,p_id:+c.dataset.id,p_val:c.checked}).then(ok=>{const p=D.points.find(x=>x.id==c.dataset.id);if(ok&&p){p.recorded=c.checked;draw();}else{c.checked=!c.checked;fetchData();}}).catch(()=>{c.checked=!c.checked;c.disabled=false;});};
+$('ptsx').onclick=()=>{if(!D)return;const b=$('ptsx');b.disabled=true;
+ NVPoints.download({lang:LANG,file:(LANG==='ar'?'نقاط-'+EVN.ar:EVN.en+'-points').replace(/\s+/g,'-'),cols:D.forms.map(f=>L2(f.title)),rows:D.points.map(p=>({student:p.student,grade:p.grade,sid:p.sid,col:L2((formOf(p.form)||{}).title),points:p.points,recorded:p.recorded,verified:p.verified}))}).finally(()=>{b.disabled=false;});};
 $('xls').onclick=()=>{if(!D)return;
  const wb=XLSX.utils.book_new(),yes=b=>_(b?'نعم':'لا'),ts=d=>fmtTime(d,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}),sep=LANG==='ar'?'، ':', ';
  const P=D.points.slice().sort((a,b)=>+a.grade.slice(1)-+b.grade.slice(1)||String(a.student).localeCompare(b.student,'ar')).map(p=>({[_('الصف')]:p.grade,[_('الطالب')]:p.student,[_('الاستبيان')]:L2((formOf(p.form)||{}).title),[_('من قائمة الطلاب')]:yes(p.verified),[_('النقاط')]:+p.points||0,[_('ولي الأمر')]:p.parent||'',[_('الجوال')]:p.phone||'',[_('الوقت')]:ts(p.created_at),[_('رُصدت')]:yes(p.recorded)}));

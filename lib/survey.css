@@ -57,10 +57,10 @@ input.bad,select.bad{border-color:#ffb4a8}
 .card .cd{font-size:14.5px;color:rgba(255,255,255,.85)}
 .card .cp{font-size:13.5px;color:var(--o);font-weight:600}
 .card .badge{align-self:flex-start;display:inline-block;margin-top:4px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;padding:3px 11px;border-radius:20px;background:#2e7d32;color:#fff}
-.card.soon{border-style:dashed;border-color:rgba(153,218,238,.5);background:rgba(0,0,0,.25)}
+.card.soon{cursor:default;border-style:dashed;border-color:rgba(153,218,238,.5);background:rgba(0,0,0,.25)}
 .card.soon .ci{background:rgba(153,218,238,.15);color:var(--s)}.card.soon .ct{color:var(--s)}.card.soon .badge{background:rgba(153,218,238,.18);color:var(--s)}
 .card.done,.card.closed{opacity:.62;cursor:default}.card.done .badge{background:var(--b);color:#26070f}.card.closed .badge{background:rgba(255,255,255,.15);color:#fff}
-.card:not(.done):not(.closed):active{transform:scale(.985)}
+.card:not(.done):not(.closed):not(.soon):active{transform:scale(.985)}
 .prev{margin:14px auto 0;font-size:13px;color:var(--s);background:rgba(153,218,238,.1);border:1px solid rgba(153,218,238,.35);border-radius:12px;padding:8px 12px;text-align:center;line-height:1.7}
 /* questions */
 .top{display:flex;align-items:center;gap:12px;margin-top:4px}
