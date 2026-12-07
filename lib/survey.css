@@ -1,6 +1,7 @@
 /* nahda-vote · shared survey page styles (same look as arabic-day) */
 :root{--m:#812146;--b:#E3D2AA;--o:#CF8044;--s:#99DAEE;--bg:#1a0510;--ac:var(--s)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{height:100%;background:var(--bg);color:#fff;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;overflow:hidden}
 button,input,select,textarea{font-family:inherit}
 #fx{position:fixed;inset:0;width:100%;height:100%;background:radial-gradient(ellipse 120% 80% at 50% 20%,#6d1a3b 0%,#3b0c21 45%,#14030a 100%)}
