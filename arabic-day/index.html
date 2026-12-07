@@ -28,7 +28,7 @@ h1{font-family:'Noto Kufi Arabic';font-weight:900;font-size:clamp(40px,12vw,60px
 .prize{margin:24px auto 0;border:2px dashed rgba(227,210,170,.7);border-radius:22px;padding:16px 18px;text-align:center;background:rgba(0,0,0,.25);max-width:420px}
 .prize b{display:block;font-family:'Noto Kufi Arabic';font-weight:900;font-size:24px;color:#fff}
 .prize span{font-size:14px;color:rgba(227,210,170,.85)}
-.btn{margin-top:auto;display:block;width:100%;border:0;border-radius:18px;padding:17px 20px;font:800 20px 'Noto Kufi Arabic';color:#26070f;
+.btn{margin-top:auto;display:block;width:100%;border:0;border-radius:18px;padding:17px 20px;font:800 20px 'Noto Kufi Arabic',sans-serif;color:#26070f;
  background:linear-gradient(180deg,#f3e3bd,var(--b));box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.12);cursor:pointer}
 .btn:active{transform:scale(.98)}
 .btn[disabled]{opacity:.45}
@@ -38,7 +38,7 @@ h1{font-family:'Noto Kufi Arabic';font-weight:900;font-size:clamp(40px,12vw,60px
 .h2{font-family:'Noto Kufi Arabic';font-weight:900;font-size:28px;color:var(--b);line-height:1.5;margin-top:16px}
 .sub{color:rgba(255,255,255,.75);font-size:15px;margin-top:4px}
 label{display:block;font-size:14px;color:rgba(227,210,170,.9);margin:18px 0 7px}
-input,select{width:100%;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:14px;padding:14px 15px;font:600 17px 'IBM Plex Sans Arabic';outline:none}
+input,select{width:100%;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:14px;padding:14px 15px;font:600 17px 'IBM Plex Sans Arabic',sans-serif;outline:none}
 input:focus,select:focus{border-color:var(--b);background:rgba(0,0,0,.45)}
 select option{color:#000}
 .row{display:flex;gap:12px}.row>div{flex:1}
@@ -54,14 +54,14 @@ input[type=tel]{direction:ltr;text-align:right}
 .word.ar{font-family:'Scheherazade New';font-style:normal;color:#fff;font-size:clamp(40px,12vw,58px);direction:rtl}
 .q{font-size:20px;font-weight:600;line-height:1.8;text-align:center;margin-top:16px;color:#fff}
 .opts{display:grid;gap:12px;margin-top:26px}
-.opt{display:flex;align-items:center;gap:14px;border:1.5px solid rgba(227,210,170,.3);background:rgba(10,2,6,.45);border-radius:18px;padding:15px 16px;font:600 19px 'IBM Plex Sans Arabic';color:#fff;text-align:right;cursor:pointer;transition:all .25s}
-.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 15px 'Noto Kufi Arabic';color:var(--b);border:1.5px solid rgba(227,210,170,.5)}
+.opt{display:flex;align-items:center;gap:14px;border:1.5px solid rgba(227,210,170,.3);background:rgba(10,2,6,.45);border-radius:18px;padding:15px 16px;font:600 19px 'IBM Plex Sans Arabic',sans-serif;color:#fff;text-align:right;cursor:pointer;transition:all .25s}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:900 15px 'Noto Kufi Arabic',sans-serif;color:var(--b);border:1.5px solid rgba(227,210,170,.5)}
 .opt .t{font-family:'Scheherazade New','IBM Plex Sans Arabic';font-size:23px;line-height:1.4}
 .opt.long .t{font-family:'IBM Plex Sans Arabic';font-size:18px}
 .opt.sel{border-color:var(--b);background:rgba(227,210,170,.16);transform:scale(1.02);box-shadow:0 0 0 4px rgba(227,210,170,.12)}
 .opt.sel .k{background:var(--b);color:#26070f}
 .opts.lock .opt:not(.sel){opacity:.35}
-.qback{margin-top:18px;background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic';cursor:pointer;align-self:center;padding:8px}
+.qback{margin-top:18px;background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;align-self:center;padding:8px}
 /* sending & result */
 .orb{width:120px;height:120px;margin:22vh auto 0;border-radius:50%;border:3px solid rgba(227,210,170,.2);border-top-color:var(--b);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -82,17 +82,17 @@ input[type=tel]{direction:ltr;text-align:right}
 .kid{margin-top:18px;border:1px solid rgba(227,210,170,.22);border-radius:18px;padding:4px 14px 16px;background:rgba(0,0,0,.18)}
 .kh{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .kt{font-family:'Noto Kufi Arabic';font-weight:800;font-size:15px;color:var(--o)}
-.rm{background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic';padding:8px;cursor:pointer}
+.rm{background:none;border:0;color:rgba(255,255,255,.6);font:600 14px 'IBM Plex Sans Arabic',sans-serif;padding:8px;cursor:pointer}
 .kid label{margin-top:10px}
 .khint{font-size:13px;color:rgba(227,210,170,.8);margin-top:6px}
 select:disabled{opacity:.6}
-.add{margin-top:14px;width:100%;border:1.5px dashed rgba(227,210,170,.55);background:none;color:var(--b);border-radius:16px;padding:14px;font:800 16px 'Noto Kufi Arabic';cursor:pointer}
+.add{margin-top:14px;width:100%;border:1.5px dashed rgba(227,210,170,.55);background:none;color:var(--b);border-radius:16px;padding:14px;font:800 16px 'Noto Kufi Arabic',sans-serif;cursor:pointer}
 .card{position:relative;display:flex;flex-direction:column;gap:6px;text-align:right;width:100%;margin-top:18px;border:1.5px solid rgba(227,210,170,.4);border-radius:24px;padding:22px 20px;color:#fff;cursor:pointer;
  background:linear-gradient(160deg,rgba(129,33,70,.55),rgba(20,4,10,.6));box-shadow:0 16px 40px rgba(0,0,0,.35)}
 .card .ct{font-family:'Noto Kufi Arabic';font-weight:900;font-size:30px;color:var(--b);line-height:1.4}
 .card .cd{font-size:16px;color:rgba(255,255,255,.85)}
 .card .cp{font-size:14px;color:var(--o);font-weight:600}
-.card .badge{display:none;position:absolute;left:18px;top:20px;background:var(--b);color:#26070f;font:800 14px 'Noto Kufi Arabic';border-radius:30px;padding:5px 14px}
+.card .badge{display:none;position:absolute;left:18px;top:20px;background:var(--b);color:#26070f;font:800 14px 'Noto Kufi Arabic',sans-serif;border-radius:30px;padding:5px 14px}
 .card.done{opacity:.6;cursor:default}.card.done .badge{display:block}
 .stars{display:flex;justify-content:center;gap:8px;margin-top:30px;direction:ltr}
 .star{width:56px;height:56px;border-radius:16px;border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:rgba(227,210,170,.35);font-size:30px;cursor:pointer;transition:all .2s}
@@ -100,9 +100,9 @@ select:disabled{opacity:.6}
 .slab{display:flex;justify-content:space-between;max-width:320px;width:100%;margin:10px auto 0;font-size:13px;color:rgba(255,255,255,.55);direction:ltr}
 .slab span:first-child{order:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
-.chip{border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:#fff;border-radius:40px;padding:12px 18px;font:600 16px 'IBM Plex Sans Arabic';cursor:pointer}
+.chip{border:1.5px solid rgba(227,210,170,.35);background:rgba(10,2,6,.45);color:#fff;border-radius:40px;padding:12px 18px;font:600 16px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer}
 .chip.on{background:var(--b);color:#26070f;border-color:var(--b)}
-textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic';resize:vertical;outline:none}
+textarea{margin-top:24px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic',sans-serif;resize:vertical;outline:none}
 .btn.next{margin-top:26px}
 
 .topbtn{position:fixed;top:max(10px,env(safe-area-inset-top));z-index:50;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;text-decoration:none;background:#2a0817;border:1px solid rgba(227,210,170,.4);padding:0 15px;border-radius:22px;cursor:pointer;min-height:44px;display:inline-flex;align-items:center}
@@ -229,7 +229,7 @@ const T={
  thanksPart:{ar:'شكراً لمشاركتكم! كل عام ولغتنا بخير.',en:'Thank you for taking part! Happy Arabic Language Day.'},
  thanks:{ar:'شكراً لكم',en:'Thank you'}, helps:{ar:'رأيكم يساعدنا على خدمة أبنائكم بشكل أفضل.',en:'Your feedback helps us serve your children better.'},
  bonus:{ar:p=>p+' نقاط مكافأة',en:p=>p+' bonus points'},
- forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'للابن: ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>(m>1?'each for ':'for ')+(m>2?n.slice(0,-1).join(', ')+' and '+n[m-1]:n.join(' and '))},
+ forKids:{ar:(n,m)=>(m>1?'للأبناء: ':'للابن: ')+n.join(' و')+(m===2?' (لكلٍّ منهما)':m>2?' (لكلٍّ منهم)':''),en:(n,m)=>(m>1?'Each for ':'For ')+(m>2?n.slice(0,-1).join(', ')+' and '+n[m-1]:n.join(' and '))},
  need4:{ar:'مكافأة المسابقة تحتاج 4 إجابات صحيحة. ولا تنسوا الاستبيان في نهاية الحفل، وله 5 نقاط لكل ابن.',en:'The quiz reward needs 4 correct answers. Don’t miss the survey at the end of the event — it is worth 5 points per child.'},
  gotPts:{ar:'سُجّل رأيكم، وقد سبق تسجيل نقاط الاستبيان لأبنائكم.',en:'Your feedback has been recorded; your children’s survey points were already registered.'},
  backHub:{ar:'العودة إلى الأنشطة',en:'Back to activities'},
@@ -245,7 +245,7 @@ const T={
  retry:{ar:'حاولوا مرة أخرى',en:'Try again'},
  foot:{ar:'أكاديمية نهضة العالمية · كل عام ولغتنا بخير',en:'Nahda International Academy · Happy Arabic Language Day'},
  title:{ar:'يوم اللغة العربية · أكاديمية نهضة العالمية',en:'Arabic Language Day · Nahda International Academy'},
- primaryNote:{ar:'يسعدنا أيضاً مشاركة أولياء أمور المرحلة الابتدائية (Y1 إلى Y6) في المسابقة والاستبيان، دون نقاط.',en:'Primary parents (Y1 to Y6) are welcome to take the quiz and the survey too, without points.'},
+ primaryNote:{ar:'يسعدنا أيضاً مشاركة أولياء أمور المرحلة الابتدائية (Y1 إلى Y6) في المسابقة والاستبيان، دون نقاط.',en:'Primary parents (Years 1–6) are welcome to take the quiz and the survey too, without points.'},
  primaryOpt:{ar:g=>g+' · ابتدائي',en:g=>g+' · Primary'},
  primaryHint:{ar:'المرحلة الابتدائية: شاركوا دون نقاط، ولا يلزم اختيار الاسم.',en:'Primary stage: take part without points; no name needed.'},
  primaryKid:{ar:g=>g+' · ابتدائي',en:g=>g+' · Primary'},

@@ -43,7 +43,7 @@ input.bad,select.bad{border-color:#ffb4a8}
 .kid{margin-top:18px;border:1px solid rgba(227,210,170,.22);border-radius:18px;padding:4px 14px 16px;background:rgba(0,0,0,.18)}
 .kh{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .kt{font:800 15px 'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;color:var(--o)}
-.rm{background:none;border:0;color:rgba(255,255,255,.65);font:600 14px 'IBM Plex Sans Arabic';padding:8px;cursor:pointer;min-height:44px}
+.rm{background:none;border:0;color:rgba(255,255,255,.65);font:600 14px 'IBM Plex Sans Arabic',sans-serif;padding:8px;cursor:pointer;min-height:44px}
 .kid label{margin-top:10px}
 .khint{font-size:13px;color:rgba(227,210,170,.8);margin-top:6px}
 .add{margin-top:14px;width:100%;border:1.5px dashed rgba(227,210,170,.55);background:none;color:var(--b);border-radius:16px;padding:14px;font:800 16px 'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;cursor:pointer;min-height:52px}
@@ -56,7 +56,7 @@ input.bad,select.bad{border-color:#ffb4a8}
 .card .ct{font:900 21px/1.45 'Noto Kufi Arabic','IBM Plex Sans Arabic',sans-serif;color:var(--b)}
 .card .cd{font-size:14.5px;color:rgba(255,255,255,.85)}
 .card .cp{font-size:13.5px;color:var(--o);font-weight:600}
-.card .badge{align-self:flex-start;display:inline-block;margin-top:4px;font:700 12px 'IBM Plex Sans Arabic';padding:3px 11px;border-radius:20px;background:#2e7d32;color:#fff}
+.card .badge{align-self:flex-start;display:inline-block;margin-top:4px;font:700 12px 'IBM Plex Sans Arabic',sans-serif;padding:3px 11px;border-radius:20px;background:#2e7d32;color:#fff}
 .card.soon{border-style:dashed;border-color:rgba(153,218,238,.5);background:rgba(0,0,0,.25)}
 .card.soon .ci{background:rgba(153,218,238,.15);color:var(--s)}.card.soon .ct{color:var(--s)}.card.soon .badge{background:rgba(153,218,238,.18);color:var(--s)}
 .card.done,.card.closed{opacity:.62;cursor:default}.card.done .badge{background:var(--b);color:#26070f}.card.closed .badge{background:rgba(255,255,255,.15);color:#fff}
@@ -87,7 +87,7 @@ input.bad,select.bad{border-color:#ffb4a8}
 .chip.on{background:var(--b);color:#26070f;border-color:var(--b)}
 textarea{margin-top:22px;width:100%;min-height:130px;border:1.5px solid rgba(227,210,170,.35);background:rgba(0,0,0,.3);color:#fff;border-radius:16px;padding:14px;font:600 16px 'IBM Plex Sans Arabic',sans-serif;resize:vertical;outline:none;scroll-margin-top:100px}
 .btn.next{margin-top:24px}
-.qback{margin-top:16px;background:none;border:0;color:rgba(255,255,255,.65);font:600 14px 'IBM Plex Sans Arabic';cursor:pointer;align-self:center;padding:8px;min-height:44px}
+.qback{margin-top:16px;background:none;border:0;color:rgba(255,255,255,.65);font:600 14px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;align-self:center;padding:8px;min-height:44px}
 /* sending & result */
 .orb{width:110px;height:110px;margin:20vh auto 0;border-radius:50%;border:3px solid rgba(227,210,170,.2);border-top-color:var(--b);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
