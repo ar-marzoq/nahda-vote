@@ -22,6 +22,8 @@ h1{font-family:'Noto Kufi Arabic';font-weight:900;font-size:28px;color:#E3D2AA;m
 .soon{border:1.5px dashed rgba(153,218,238,.45);background:rgba(0,0,0,.22);cursor:default;animation-delay:.55s}
 .soon .ic{background:rgba(153,218,238,.15);color:#99DAEE;font-size:28px}.soon b{color:#99DAEE}.soon .tag{background:rgba(153,218,238,.18);color:#99DAEE}
 .soon .lock{flex:none;opacity:.7}
+a.soon{cursor:pointer}.soon .go{flex:none;font-size:24px;color:#99DAEE}
+.on .ic svg{color:#812146}.soon .ic svg{color:#99DAEE}
 .lang{position:fixed;top:12px;left:14px;z-index:5;font:600 14px 'IBM Plex Sans Arabic',sans-serif;color:#E3D2AA;background:#2a0817;border:1px solid rgba(227,210,170,.4);padding:0 15px;min-height:44px;border-radius:22px;cursor:pointer}
 [dir=ltr] .lang{left:auto;right:14px}[dir=ltr] .ev{text-align:left}
 footer{margin-top:34px;font-size:12px;color:rgba(255,255,255,.68)}
@@ -36,12 +38,23 @@ footer{margin-top:34px;font-size:12px;color:rgba(255,255,255,.68)}
 <footer data-t="foot"></footer>
 </main>
 <script>
-/* لإضافة فعالية أو فتحها: عدّل هذه القائمة فقط. status: "open" تفتح، "soon" ترقبوا، "closed" تُخفى */
-var T={h1:["فعاليات أولياء الأمور","Parent Events"],school:["أكاديمية نهضة العالمية","Nahda International Academy"],hint:["اختاروا الفعالية للمشاركة","Choose an event to take part in"],foot:["مشاركتكم تمنح أبناءكم نقاطاً مكافأة","Your participation earns your children bonus points"],lang:["English","عربي"],title:["أكاديمية نهضة · فعاليات أولياء الأمور","Nahda Academy · Parent Events"]};
+/* لإضافة فعالية: أضف عنصراً هنا. تُفتح البطاقة وتُغلق تلقائياً حسب open/close (بتوقيت الرياض).
+   قبل الفتح تظهر «يُفتح ...» ويمكن معاينة الأسئلة، وبعد الإغلاق تختفي. status:"soon" لبطاقة بلا صفحة بعد، و"closed" لإخفائها يدوياً */
+var T={h1:["فعاليات أولياء الأمور","Parent Events"],school:["أكاديمية نهضة العالمية","Nahda International Academy"],hint:["اختاروا الفعالية للمشاركة","Choose an event to take part in"],foot:["مشاركتكم تمنح أبناءكم نقاطاً مكافأة","Your participation earns your children bonus points"],lang:["English","عربي"],title:["أكاديمية نهضة · فعاليات أولياء الأمور","Nahda Academy · Parent Events"],open:["متاح الآن","Open now"],opens:["يُفتح ","Opens "],soon:["قريباً","Coming soon"]};
+var IC={
+ exams:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3.5h6v2.5H9z"/><path d="M8.5 11l1.5 1.5 3-3"/><path d="M8.5 16.5h7"/></svg>',
+ fish:'<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2.5-4 6-6 10-6 3.5 0 6 2.5 7 6-1 3.5-3.5 6-7 6-4 0-7.5-2-10-6z"/><path d="M3 12l-1.5-3M3 12l-1.5 3"/><circle cx="16" cy="11" r=".9" fill="currentColor"/></svg>',
+ sport:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>'};
 var EVENTS=[
- {id:"arabic-day",status:"open",icon:"ض",title:["يوم اللغة العربية","Arabic Language Day"],desc:["مسابقة واستبيان · ديسمبر 2026","A quiz and a survey · December\u00a02026"],tag:["متاح الآن","Open now"]},
- {id:"sports-day",status:"soon",icon:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8l-2 6h-4z"/><circle cx="12" cy="15" r="6"/><path d="M12 12.5l.8 1.6 1.7.2-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.2z"/></svg>',title:["ترقبوا اليوم الرياضي","Coming soon: Sports Day"],desc:["تُفتح المشاركة في يوم الفعالية","Opens on the day of the event"],tag:["قريباً","Coming soon"]}
+ {id:"arabic-day",close:"2026-12-26T23:59:59+03:00",icon:"ض",title:["يوم اللغة العربية","Arabic Language Day"],desc:["مسابقة واستبيان · الخميس 24 ديسمبر","A quiz and a survey · Thursday 24 December"]},
+ {id:"exams",open:"2026-12-20T00:00:00+03:00",close:"2026-12-27T23:59:59+03:00",icon:IC.exams,title:["الاختبارات النهائية","Final Exams"],desc:["استبيان لولي الأمر وآخر للطالب","A parents’ survey and a students’ survey"]},
+ {id:"fishing",open:"2026-12-30T00:00:00+03:00",close:"2027-01-04T23:59:59+03:00",icon:IC.fish,title:["رحلة الصيد البحرية","Sea Fishing Trip"],desc:["استبيان أولياء الأمور · Y8 إلى Y13","Parents’ survey · Y8 to Y13"]},
+ {id:"sports-day",status:"soon",icon:IC.sport,title:["ترقبوا اليوم الرياضي","Coming soon: Sports Day"],desc:["الأربعاء 6 يناير 2027","Wednesday 6 January 2027"]}
 ];
+var MO=[["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"],["January","February","March","April","May","June","July","August","September","October","November","December"]];
+var WD=[["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]];
+function riyDay(s){var d=new Date(Date.parse(s)+3*3600e3);return WD[L][d.getUTCDay()]+" "+d.getUTCDate()+" "+MO[L][d.getUTCMonth()];}
+function stOf(e){if(e.status)return e.status;var n=Date.now();if(e.close&&n>Date.parse(e.close))return "closed";if(e.open&&n<Date.parse(e.open))return "pre";return "open";}
 var L=0;try{L=localStorage.getItem("nv_lang")==="en"?1:0;}catch(e){}
 var box=document.getElementById("events");
 function draw(){
@@ -49,14 +62,17 @@ function draw(){
  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T[e.dataset.t][L];});
  document.getElementById("lang").textContent=T.lang[L];
  box.innerHTML="";
- EVENTS.forEach(function(e,i){
-  if(e.status==="closed")return;
-  var el=document.createElement(e.status==="open"?"a":"div");
-  el.className="ev "+(e.status==="open"?"on":"soon");
-  if(e.status==="open")el.href=e.id+"/";
+ var list=EVENTS.map(function(e,i){return {e:e,s:stOf(e),i:i};}).filter(function(x){return x.s!=="closed";});
+ var rank={open:0,pre:1,soon:2};list.sort(function(a,b){return rank[a.s]-rank[b.s]||a.i-b.i;});
+ list.forEach(function(x,i){var e=x.e,st=x.s,link=st==="open"||st==="pre";
+  var el=document.createElement(link?"a":"div");
+  el.className="ev "+(st==="open"?"on":"soon");
+  if(link)el.href=e.id+"/";
   el.style.animationDelay=(0.4+i*0.15)+"s";
-  el.innerHTML='<div class="ic">'+e.icon+'</div><div class="tx"><b>'+e.title[L]+'</b><span>'+e.desc[L]+'</span><br><span class="tag">'+e.tag[L]+'</span></div>'+(e.status==="open"?'<div class="go">'+(L?'→':'←')+'</div>':'<svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
-  if(e.status!=="open")el.setAttribute("aria-disabled","true");
+  var tag=st==="open"?T.open[L]:st==="pre"?T.opens[L]+riyDay(e.open):T.soon[L];
+  el.innerHTML='<div class="ic">'+e.icon+'</div><div class="tx"><b></b><span class="d"></span><br><span class="tag"></span></div>'+(link?'<div class="go">'+(L?'→':'←')+'</div>':'<svg class="lock" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#99DAEE" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>');
+  el.querySelector("b").textContent=e.title[L];el.querySelector(".d").textContent=e.desc[L];el.querySelector(".tag").textContent=tag;
+  if(!link)el.setAttribute("aria-disabled","true");
   box.appendChild(el);
  });
 }

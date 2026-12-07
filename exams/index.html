@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0510">
+<title>استبيان الاختبارات النهائية · أكاديمية نهضة العالمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Noto+Kufi+Arabic:wght@800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/survey.css">
+</head><body>
+<a id="back" href="../" class="topbtn" style="right:14px"></a>
+<button id="lang" class="topbtn" type="button" style="left:14px"></button>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="app"><div class="wrap">
+ <section class="scr on" id="s-load"></section>
+ <section class="scr" id="s-intro"></section>
+ <section class="scr" id="s-form"></section>
+ <section class="scr" id="s-q"><div class="top"><div class="qn" id="qn"></div><div class="route" id="route"></div></div><div id="qbody"></div></section>
+ <section class="scr" id="s-send"><div class="orb"></div><p class="msg"></p></section>
+ <section class="scr" id="s-res"></section>
+</div></div>
+<script>
+window.EV={
+ id:'final-exams',
+ docTitle:{ar:'استبيان الاختبارات النهائية · أكاديمية نهضة العالمية',en:'Final Exams Survey · Nahda International Academy'},
+ kick:{ar:'الفصل الدراسي الأول · لأولياء الأمور والطلاب',en:'Term 1 · For parents and students'},
+ title:{ar:'الاختبارات النهائية',en:'Final Exams'},
+ lead:{ar:'شاركونا رأيكم في الاختبارات النهائية لنطوّرها معاً.<br><b>استبيان لولي الأمر</b> و<b>استبيان للطالب</b>، ولكلٍّ منهما 5 نقاط مكافأة.',en:'Tell us what you thought of the final exams so we can improve them together. <b>A parents’ survey</b> and <b>a students’ survey</b>, each worth 5&nbsp;bonus&nbsp;points.'},
+ foot:{ar:'أكاديمية نهضة العالمية · رأيكم يصنع الفرق',en:'Nahda International Academy · Your voice makes a difference'}
+};
+</script>
+<script src="../lib/survey.js"></script>
+</body></html>
