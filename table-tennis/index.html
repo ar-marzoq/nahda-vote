@@ -92,15 +92,16 @@ footer{padding:28px 16px 44px;text-align:center;color:var(--mut);font-size:14.5p
 
 <script src="engine.js?v=1"></script><script src="common.js?v=1"></script>
 <script>
-var S = null, DIV = null, ME = [], REG = { g: null, sid: null, busy: false, err: '', ok: null, q: '' }, ROST = {}, SIG = '';
+var S = null, DIV = null, ME = [], REG = { g: null, sid: null, busy: false, err: '', q: '' }, ROST = {}, SIG = '';
 try { ME = JSON.parse(localStorage.getItem('tt_me') || '[]'); DIV = localStorage.getItem('tt_div'); } catch (e) {}
+var DEV = ''; try { DEV = localStorage.getItem('tt_dev') || ''; } catch (e) {} if (DEV.length < 20) { DEV = Array.from(crypto.getRandomValues(new Uint8Array(16)), function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); try { localStorage.setItem('tt_dev', DEV); } catch (e) {} }
 function keep() { try { localStorage.setItem('tt_me', JSON.stringify(ME)); if (DIV) localStorage.setItem('tt_div', DIV); } catch (e) {} }
 function mine(id) { return id != null && ME.some(function (m) { return m.id === id; }); }
 
 function statics() {
   document.documentElement.lang = EN ? 'en' : 'ar'; document.documentElement.dir = EN ? 'ltr' : 'rtl';
   document.title = $('h1').textContent = L('دوري نهضة لتنس الطاولة', 'Nahda Table Tennis League'); $('lang').textContent = EN ? 'العربية' : 'English';
-  $('rh').textContent = L('سجّل اسمك', 'Sign up'); $('rl').textContent = L('اختر صفك ثم اسمك من القائمة، وتدخل القرعة مباشرة. لا تحتاج إلى حساب ولا كلمة مرور.', 'Choose your year, then your name from the list, and you go straight into the draw. No account or password needed.');
+  $('rh').textContent = L('سجّل اسمك', 'Sign up'); $('rl').textContent = L('اختر صفك ثم اسمك من القائمة، وتدخل القرعة بعد اعتماد اسمك. التسجيل لاسم واحد من كل جهاز.', 'Choose your year, then your name from the list. You join the draw once your name is approved. One sign-up per device.');
   $('ft').textContent = L('أكاديمية نهضة العالمية', 'Nahda International Academy'); $('ad').textContent = L('إدارة الدوري', 'League admin'); $('seg').setAttribute('aria-label', L('الفئة', 'Division'));
   $('uh').textContent = L('كيف نلعب؟', 'How we play');
   $('ul').innerHTML = [L('الشوط من 11 نقطة، بفارق نقطتين. عند 10-10 يستمر اللعب حتى يتقدم لاعب بنقطتين.', 'A game is played to 11 points and won by 2. At 10-10, play goes on until a player leads by 2.'), L('الفائز من يسبق إلى شوطين من 3، وفي النهائي إلى 3 أشواط من 5.', 'First to 2 games out of 3 wins. In the final, first to 3 out of 5.'), L('يتبدل الإرسال كل نقطتين، وعند 10-10 يتبدل كل نقطة.', 'Serve changes every 2 points, and every point from 10-10.'), L('ارمِ الكرة من كف مفتوحة 16 سم على الأقل، لترتد في جهتك ثم في جهة خصمك.', 'Toss the ball at least 16 cm from an open palm. It bounces on your side, then on your opponent’s.'), L('إذا لمس الإرسال الشبكة ودخل صحيحاً يُعاد.', 'A serve that touches the net and lands correctly is replayed.')].map(function (t) { return '<li>' + t + '</li>'; }).join('');
@@ -113,33 +114,34 @@ function statics() {
 function divOf(g) { return S.settings.merge ? 'ALL' : g === 'Y7' || g === 'Y8' ? 'A' : 'B'; }
 function flow() {
   if (!S) return; var f = $('flow'), h = '', nm;
-  if (REG.ok) { var p = S.players.find(function (x) { return x.id === REG.ok; }); if (!p) { REG.ok = null; return flow(); }
-    f.innerHTML = '<div class="okk"><i></i>' + L('أنت في الدوري يا', 'You’re in,') + '<b>' + esc(TT.short(p, EN)) + '</b><p>' + L('سُجّلت في فئة ', 'Registered in ') + '<bdi>' + TT.DIVS[divOf(p.g)].en + '</bdi>. ' + L('تابع هذه الصفحة لمعرفة خصمك بعد القرعة.', 'Check this page after the draw to see your opponent.') + '</p><p><button class="txt" id="again" type="button">' + L('تسجيل لاعب آخر', 'Sign up another player') + '</button> &nbsp; <button class="txt" id="undo" type="button">' + L('إلغاء تسجيلي', 'Withdraw') + '</button></p><p id="ue"></p></div>';
-    $('again').onclick = function () { REG = { g: null, sid: null, q: '', err: '' }; flow(); };
-    $('undo').onclick = function () { var m = ME.find(function (x) { return x.id === p.id; }); this.disabled = true; rpc('tt_cancel', { p_id: p.id, p_code: m ? m.code : '' }).then(function (r) { if (r.ok) { ME = ME.filter(function (x) { return x.id !== p.id; }); keep(); REG = { g: null, sid: null, q: '', err: '' }; load(); flow(); } else { $('ue').textContent = L('لا يمكن الإلغاء بعد القرعة. راجع وكيل المدرسة.', 'You can’t withdraw after the draw. Please see the vice principal.'); } }).catch(function () { $('undo').disabled = false; $('ue').textContent = L('تعذّر الاتصال. حاول مرة أخرى.', 'No connection. Try again.'); }); };
+  var me = ME[0], p = me && S.players.find(function (x) { return x.id === me.id; });
+  if (me && !p && S.pending.indexOf(me.sid) < 0) { ME = []; keep(); REG.gone = true; me = null; }
+  if (me) { var nm2 = esc(TT.short(p || me, EN));
+    f.innerHTML = '<div class="okk"><i></i>' + (p ? L('أنت في الدوري يا', 'You’re in,') : L('وصل طلبك يا', 'We’ve got your request,')) + '<b>' + nm2 + '</b><p>' + (p ? L('سُجّلت في فئة ', 'Registered in ') + '<bdi>' + TT.DIVS[divOf(p.g)].en + '</bdi>. ' + L('تابع هذه الصفحة لمعرفة خصمك بعد القرعة.', 'Check this page after the draw to see your opponent.') : L('يظهر اسمك في الدوري بعد أن تعتمده إدارة الدوري.', 'Your name appears in the league once the organisers approve it.')) + '</p><p><button class="txt" id="undo" type="button">' + L('إلغاء تسجيلي', 'Withdraw') + '</button></p><p id="ue"></p></div>';
+    $('undo').onclick = function () { this.disabled = true; rpc('tt_cancel', { p_id: me.id, p_code: me.code }).then(function (r) { if (r.ok) { ME = []; keep(); REG = { g: null, sid: null, q: '', err: '' }; load().then(flow); } else { $('ue').textContent = L('لا يمكن الإلغاء بعد القرعة. راجع وكيل المدرسة.', 'You can’t withdraw after the draw. Please see the vice principal.'); } }).catch(function () { $('undo').disabled = false; $('ue').textContent = L('تعذّر الاتصال. حاول مرة أخرى.', 'No connection. Try again.'); }); };
     return; }
   if (REG.sid != null) { nm = ROST[REG.g].find(function (r) { return r.id === REG.sid; });
     f.innerHTML = '<div class="sure">' + L('هل أنت', 'Are you') + '<b>' + esc(EN ? nm.en : nm.ar) + (EN ? '?' : '؟') + '</b><bdi>' + REG.g + '</bdi><div class="r"><button class="btn" id="yes" type="button"' + (REG.busy ? ' disabled' : '') + '>' + (REG.busy ? L('جارٍ التسجيل…', 'Signing up…') : L('نعم، سجّلني', 'Yes, sign me up')) + '</button><button class="btn line" id="back" type="button">' + L('رجوع', 'Back') + '</button></div>' + (REG.err ? '<p class="err" role="alert">' + REG.err + '</p>' : '') + '</div>';
     $('back').onclick = function () { REG.sid = null; REG.err = ''; flow(); }; $('yes').onclick = signup; return; }
-  h = '<p class="q">' + L('في أي صف أنت؟', 'Which year are you in?') + '</p><div class="gr">' + TT.DIVS.ALL.g.map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (REG.g === g) + '"' + '>' + g + '</button>'; }).join('') + '</div>';
+  h = (REG.gone ? '<p class="err" style="margin:0 0 16px">' + L('لم يعد طلبك السابق مسجّلاً. إن كنت تريد المشاركة فسجّل اسمك أنت.', 'Your earlier request is no longer listed. To take part, sign up with your own name.') + '</p>' : '') + '<p class="q">' + L('في أي صف أنت؟', 'Which year are you in?') + '</p><div class="gr">' + TT.DIVS.ALL.g.map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (REG.g === g) + '"' + '>' + g + '</button>'; }).join('') + '</div>';
   if (REG.g) { h += '<p class="q" style="margin-top:24px">' + L('اختر اسمك', 'Find your name') + '</p>';
     if (S.divs[divOf(REG.g)]) h += '<p>' + L('أُجريت قرعة هذه الفئة وأُغلق التسجيل فيها.', 'The draw for this division is done and sign-up is closed.') + '</p>';
     else if (ROST[REG.g] === 'x') h += '<p class="err">' + L('تعذّر تحميل الأسماء. اضغط صفك مرة أخرى.', 'Couldn’t load the names. Tap your year again.') + '</p>';
     else if (!ROST[REG.g]) h += '<p>' + L('جارٍ تحميل الأسماء…', 'Loading names…') + '</p>';
     else h += (ROST[REG.g].length > 8 ? '<input class="find" id="find" type="search" autocomplete="off" placeholder="' + L('ابحث عن اسمك', 'Search for your name') + '" aria-label="' + L('ابحث عن اسمك', 'Search for your name') + '">' : '') + '<div class="nl" id="nl"></div><p style="margin-top:12px">' + L('لم تجد اسمك؟ راجع وكيل المدرسة ليضيفك.', 'Not on the list? See the vice principal and he’ll add you.') + '</p>'; }
   f.innerHTML = h;
-  f.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { REG.g = b.dataset.g; REG.q = ''; var g = REG.g; if (!ROST[g] || ROST[g] === 'x') { ROST[g] = null; rpc('ald_roster', { p_grade: g }).then(function (r) { ROST[g] = r; }).catch(function () { ROST[g] = 'x'; }).then(function () { if (REG.g === g && REG.sid == null && !REG.ok) flow(); }); } flow(); var n = f.querySelector('[data-g="' + g + '"]'); if (n) n.focus({ preventScroll: true }); }; });
+  f.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { REG.g = b.dataset.g; REG.q = ''; var g = REG.g; if (!ROST[g] || ROST[g] === 'x') { ROST[g] = null; rpc('ald_roster', { p_grade: g }).then(function (r) { ROST[g] = r; }).catch(function () { ROST[g] = 'x'; }).then(function () { if (REG.g === g && REG.sid == null) flow(); }); } flow(); var n = f.querySelector('[data-g="' + g + '"]'); if (n) n.focus({ preventScroll: true }); }; });
   if ($('find')) { $('find').value = REG.q; $('find').oninput = function () { REG.q = this.value; list(); }; } list();
 }
 function norm(s) { return String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
-function list() { var n = $('nl'); if (!n) return; var taken = {}; S.players.forEach(function (p) { taken[p.sid] = 1; });
+function list() { var n = $('nl'); if (!n) return; var taken = {}; S.players.forEach(function (p) { taken[p.sid] = 1; }); S.pending.forEach(function (s) { taken[s] = 1; });
   var r = ROST[REG.g].filter(function (x) { return norm(x.ar + ' ' + x.en).indexOf(norm(REG.q)) >= 0; }); if (EN) r = r.slice().sort(function (a, b) { return a.en.localeCompare(b.en); });
   n.innerHTML = r.map(function (x) { return '<button type="button" data-s="' + x.id + '"' + (taken[x.id] ? ' disabled' : '') + '><span>' + esc(EN ? x.en : x.ar) + '</span>' + (taken[x.id] ? '<small>' + L('مسجّل', 'Signed up') + '</small>' : '') + '</button>'; }).join('') || '<p style="padding:14px 4px">' + L('لا يوجد اسم مطابق في هذا الصف.', 'No matching name in this year.') + '</p>';
   n.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { REG.sid = +b.dataset.s; REG.err = ''; flow(); $('yes').focus(); }; }); }
 function signup() { REG.busy = true; REG.err = ''; flow(); var sid = REG.sid;
-  rpc('tt_register', { p_sid: sid }).then(function (r) { REG.busy = false;
-    if (r.ok) { ME.push({ id: r.id, code: r.code }); DIV = divOf(REG.g); keep(); if (window.TTScene) TTScene.smash(); return load().then(function () { REG.ok = r.id; REG.sid = null; flow(); }); }
-    REG.err = { dup: L('هذا الاسم مسجّل من قبل.', 'This name is already signed up.'), closed: L('أُغلق التسجيل في هذه الفئة.', 'Sign-up for this division is closed.'), busy: L('التسجيل مزدحم الآن. حاول بعد دقيقة.', 'Sign-up is busy. Try again in a minute.') }[r.why] || L('لم يُقبل التسجيل. راجع وكيل المدرسة.', 'Sign-up wasn’t accepted. See the vice principal.'); flow(); load(); })
+  rpc('tt_register', { p_sid: sid, p_dev: DEV }).then(function (r) { REG.busy = false;
+    if (r.ok) { var x = ROST[REG.g].find(function (q) { return q.id === sid; }); ME = [{ id: r.id, code: r.code, sid: sid, ar: x.ar, en: x.en }]; REG.gone = false; DIV = divOf(REG.g); keep(); if (window.TTScene) TTScene.smash(); return load().then(function () { REG.sid = null; flow(); }); }
+    REG.err = { dup: L('هذا الاسم مسجّل من قبل.', 'This name is already signed up.'), device: L('سُجّل لاعب من هذا الجهاز. كل طالب يسجّل من جهازه، ومن ليس معه جهاز يضيفه وكيل المدرسة.', 'A player has already signed up from this device. Each student uses their own, or asks the vice principal to add them.'), closed: L('أُغلق التسجيل في هذه الفئة.', 'Sign-up for this division is closed.'), busy: L('التسجيل مزدحم الآن. حاول بعد دقيقة.', 'Sign-up is busy. Try again in a minute.') }[r.why] || L('لم يُقبل التسجيل. راجع وكيل المدرسة.', 'Sign-up wasn’t accepted. See the vice principal.'); flow(); load(); })
     .catch(function () { REG.busy = false; REG.err = L('تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.', 'No connection. Check your internet and try again.'); flow(); }); }
 
 /* عرض الدوري */
@@ -157,8 +159,8 @@ function mini(m, N, b) { function row(k) { var id = m[k]; if (m.bye && id == nul
 function render() {
   var ks = TT.divKeys(S); if (ks.indexOf(DIV) < 0) DIV = ks[0];
   var open = regOpen(S), any = ks.some(function (k) { return S.divs[k]; }), can = open && ks.some(function (k) { return !S.divs[k]; }), N = TT.names(S.players, EN), st = S.settings;
-  $('register').hidden = !can && !REG.ok; $('cta').textContent = can ? L('سجّل اسمك', 'Sign up') : any ? L('شاهد المباريات', 'See the matches') : L('شاهد اللاعبين', 'See the players'); $('cta').href = can ? '#register' : '#league';
-  $('say').innerHTML = can ? L('المسجّلون حتى الآن ', 'Signed up so far: ') + '<b class="num">' + S.players.length + '</b><br>' + L('يغلق التسجيل ', 'Sign-up closes ') + dayTime(st.close_at) : any ? '' : L('أُغلق التسجيل. ينطلق الدوري ', 'Sign-up is closed. The league starts ') + day(st.start);
+  $('register').hidden = !can && !ME.length; $('cta').textContent = can ? L('سجّل اسمك', 'Sign up') : any ? L('شاهد المباريات', 'See the matches') : L('شاهد اللاعبين', 'See the players'); $('cta').href = can ? '#register' : '#league';
+  $('say').innerHTML = can ? L('المسجّلون حتى الآن ', 'Signed up so far: ') + '<b class="num">' + (S.players.length + S.pending.length) + '</b><br>' + L('يغلق التسجيل ', 'Sign-up closes ') + dayTime(st.close_at) : any ? '' : L('أُغلق التسجيل. ينطلق الدوري ', 'Sign-up is closed. The league starts ') + day(st.start);
   $('lh').textContent = L('الدوري', 'The league');
   $('seg').hidden = ks.length < 2; $('seg').innerHTML = ks.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === DIV) + '"><bdi>' + TT.DIVS[k].en + '</bdi></button>'; }).join('');
   $('seg').querySelectorAll('button').forEach(function (b) { b.onclick = function () { DIV = b.dataset.k; keep(); render(); }; });
@@ -178,7 +180,7 @@ function render() {
     if (dn.length) h += '<section><h3>' + L('النتائج', 'Results') + '</h3>' + rows(dn, N, b, 1) + '</section>';
     if (so.length) h += '<section><h3>' + L('بقية المباريات', 'Later matches') + '</h3>' + rows(so, N, b, 0) + '</section>';
     h += '<p style="margin-top:34px"><button class="btn line" id="rep" type="button">' + L('أعد مشاهدة القرعة', 'Watch the draw again') + '</button></p>';
-  } else h += '<section style="margin-top:22px"><p class="no">' + (P.length ? L('هؤلاء هم اللاعبون حتى الآن. تُسحب القرعة عشوائياً بعد إغلاق التسجيل، وتظهر المباريات هنا.', 'These are the players so far. The random draw takes place after sign-up closes, and the matches appear here.') : can ? L('لم يسجّل أحد في هذه الفئة بعد. كن أول لاعب.', 'No one has signed up in this division yet. Be the first.') : L('لا يوجد لاعبون في هذه الفئة.', 'There are no players in this division.')) + '</p></section>';
+  } else h += '<section style="margin-top:22px"><p class="no">' + (P.length ? L('هؤلاء هم اللاعبون المعتمدون حتى الآن. تُسحب القرعة عشوائياً بعد إغلاق التسجيل، وتظهر المباريات هنا.', 'These are the approved players so far. The random draw takes place after sign-up closes, and the matches appear here.') : can ? L('لم يُعتمد لاعبون في هذه الفئة بعد.', 'No players have been approved in this division yet.') : L('لا يوجد لاعبون في هذه الفئة.', 'There are no players in this division.')) + '</p></section>';
   if (P.length) h += '<section><h3>' + L('اللاعبون', 'Players') + ' <bdi>(' + P.length + ')</bdi></h3><ul class="pl">' + P.map(function (p) { return '<li class="' + (mine(p.id) ? 'me' : '') + '"><span>' + esc(N[p.id]) + '</span><small>' + esc(p.g) + '</small></li>'; }).join('') + '</ul></section>';
   var br = document.querySelector('.br'), sx = br ? br.scrollLeft : 0; $('out').innerHTML = h; if (sx && document.querySelector('.br')) document.querySelector('.br').scrollLeft = sx;
   if ($('rep')) $('rep').onclick = function () { show(DIV); };
@@ -202,7 +204,7 @@ $('dwx').onclick = shut; addEventListener('keydown', function (e) { if ($('dw').
 function hash() { var m = /^#draw-(a|b|all)$/.exec(location.hash); if (m && S) { DIV = m[1].toUpperCase(); render(); show(DIV); } }
 addEventListener('hashchange', hash);
 
-function load() { return rpc('tt_public').then(function (r) { SKEW = Date.parse(r.now) - Date.now(); var old = S, sg = JSON.stringify([r.rev, r.players, regOpen(r), today()]); S = r; if (sg !== SIG) { SIG = sg; render(); if (!old) { flow(); } else if (REG.sid == null && !REG.ok) { if ($('nl') && !r.divs[divOf(REG.g)]) list(); else if (document.activeElement !== $('find')) flow(); } } return r; })
+function load() { return rpc('tt_public').then(function (r) { SKEW = Date.parse(r.now) - Date.now(); var old = S, sg = JSON.stringify([r.rev, r.players, r.pending, regOpen(r), today()]); S = r; if (sg !== SIG) { SIG = sg; render(); if (!old) { flow(); } else if (REG.sid == null) { if ($('nl') && !r.divs[divOf(REG.g)]) list(); else if (document.activeElement !== $('find')) flow(); } } return r; })
   .catch(function (e) { if (!S) { $('out').innerHTML = '<p class="no" role="alert">' + L('تعذّر تحميل الدوري. ', 'Couldn’t load the league. ') + '</p><p><button class="btn sm" type="button" id="re">' + L('إعادة المحاولة', 'Try again') + '</button></p>'; $('re').onclick = load; } }); }
 $('lang').onclick = function () { EN = 1 - EN; try { localStorage.setItem('nv_lang', EN ? 'en' : 'ar'); } catch (e) {} statics(); if (S) { render(); flow(); } };
 statics(); load().then(function () { hash(); if (/^#(register|league)$/.test(location.hash)) { var e = document.querySelector(location.hash); if (e) e.scrollIntoView(); } });
