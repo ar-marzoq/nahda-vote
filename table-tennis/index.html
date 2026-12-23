@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوري نهضة لتنس الطاولة</title>
+<meta name="theme-color" content="#1f0611"><meta name="description" content="سجّل اسمك في دوري نهضة لتنس الطاولة، وتابع القرعة والمباريات والنتائج.">
+<meta property="og:title" content="دوري نهضة لتنس الطاولة"><meta property="og:description" content="سجّل اسمك وتابع القرعة والنتائج"><meta property="og:image" content="https://ar-marzoq.github.io/nahda-vote/table-tennis/share.jpg">
+<link rel="icon" href="../lib/logo-light.png">
+<link rel="stylesheet" href="tt.css?v=1">
+<style>
+.hero{position:relative;height:max(600px,100svh);max-height:980px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#5c1431,#1f0611 70%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s}.hero canvas.on{opacity:1}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#1f0611e6,#1f061100 38%,#1f061100 62%,#1f0611)}
+.hero .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding-block:18px 34px}
+.top{display:flex;justify-content:space-between;align-items:flex-start}.top img{width:132px;height:96px}
+.lang{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid rgba(255,255,255,.4);background:rgba(31,6,17,.6);font-weight:600}
+.hero h1{font-size:clamp(38px,7.2vw,84px);line-height:1.3;margin-top:18px;max-width:9em}
+.hero .low{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px}
+.hero .low .btn{min-height:58px;font-size:20px;padding-inline:38px}
+.hero .say{font-size:17px;text-shadow:0 1px 8px #1f0611}.hero .say b{font:800 22px var(--d);color:var(--sand)}
+@media(min-width:800px){.hero h1{margin-top:7vh}}
+
+.reg{background:var(--sand);color:var(--ink);padding-block:52px 60px}
+.reg .in{display:grid;gap:26px}.reg :focus-visible{outline-color:var(--maroon)}
+@media(min-width:860px){.reg .in{grid-template-columns:.8fr 1.2fr;gap:60px}}
+.reg .lead{margin-top:12px;max-width:34em}
+.gr{display:flex;flex-wrap:wrap;gap:8px}.gr button{min-width:62px;min-height:50px;border:2px solid var(--maroon);background:none;color:var(--maroon);border-radius:10px;font:700 17px var(--d)}
+.gr button[aria-pressed=true]{background:var(--maroon);color:#fff}
+.q{font:700 18px var(--d);margin:0 0 10px}.nm+.q,.gr+.q{margin-top:24px}
+.find{width:100%;min-height:50px;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);padding:6px 14px;margin-bottom:10px}
+.nl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 18px;max-height:396px;overflow:auto;border-block:2px solid var(--ink)}
+.nl button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:50px;text-align:start;border:0;border-bottom:1px solid rgba(42,8,23,.22);background:none;padding:6px 4px;font-weight:600}
+.nl button:hover:not([disabled]){background:#fff}.nl button[disabled]{color:#6d4f45;cursor:default}.nl small{font-weight:400;flex:none}
+.sure,.okk{background:var(--table);border:4px solid #fff;color:#fff;padding:26px 20px;text-align:center}
+.sure b,.okk b{display:block;font:800 clamp(24px,5vw,34px)/1.35 var(--d);margin:4px 0 6px}.sure .r{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:18px}
+.okk{position:relative;overflow:hidden}.okk i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd0a8,#ff8a3a 55%,#d65d14);top:14px;left:-30px;animation:over 1.5s cubic-bezier(.4,0,.7,1) 2 both}
+@keyframes over{0%{left:-30px;top:20px}35%{top:calc(100% - 28px)}55%{top:26px}80%{top:calc(100% - 28px)}100%{left:calc(100% + 30px);top:20px}}
+.err{color:#8c1212;font-weight:700;margin-top:10px}.sure .err{color:#ffd9b0}
+
+.lg{padding-block:44px 64px}.bar{position:sticky;top:0;z-index:6;background:var(--night);padding-block:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.lg section{margin-top:38px}.lg h3{margin-bottom:14px}
+.mine{background:var(--sky);color:var(--ink);padding:16px 18px;border-radius:10px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:18px}.mine b{font:700 18px var(--d)}
+.pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:2px 24px;padding:0;list-style:none}
+.pl li{display:flex;align-items:center;gap:10px;min-height:46px;border-bottom:1px solid var(--line)}.pl li small{margin-inline-start:auto;color:var(--mut)}
+.pl li::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:var(--ball)}.pl li.me{color:var(--sky);font-weight:700}
+.ms{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px 26px}
+.br{display:flex;gap:34px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x proximity}
+.co{flex:0 0 228px;display:flex;flex-direction:column;scroll-snap-align:start}.co h4{font:700 15px var(--d);margin:0 0 10px;color:var(--sand)}
+.co .st{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:18px}
+.mi{position:relative;border:2px solid rgba(255,255,255,.75);background:var(--maroon);font-size:14.5px}
+.mi>div{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;min-height:35px}.mi>div+div{border-top:1px solid rgba(255,255,255,.35)}
+@media(max-width:600px){.bar{flex-wrap:nowrap}.bar h2{font-size:22px}.seg button{padding:4px 13px}}
+.rw{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:0 40px}
+.rw li{display:grid;grid-template-columns:1fr 64px 1fr;gap:0 8px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}.rw b{font-weight:600}.rw b:nth-of-type(2){text-align:end}.rw span{text-align:center;font:700 17px var(--d);color:var(--mut)}.rw small{grid-column:1/-1;color:var(--mut);font-size:14px}.rw .l{color:var(--mut)}.rw .w::after{content:" ✓";color:var(--ball)}.rw .me{color:var(--sky)}
+.rw .dt{display:block;grid-column:1/-1;border:0;padding:20px 0 2px;font:700 16px var(--d);color:var(--sand)}.rw .dt:first-child{padding-top:0}
+.mi .w{font-weight:700;background:var(--table)}.mi .w span:last-child{color:var(--ball)}.mi .l,.mi .t{color:#dfb3c4}.mi .me{box-shadow:inset 0 0 0 2px var(--sky)}
+.mi:not(.by)>div:nth-of-type(1){padding-top:11px}.mi small{position:absolute;top:-10px;inset-inline-start:8px;background:var(--night);padding:0 6px;font-size:13px;line-height:18px;color:var(--mut)}
+.co:not(:last-child) .mi::after{content:"";position:absolute;inset-inline-end:-36px;top:50%;width:34px;border-top:2px solid rgba(255,255,255,.3)}
+.mi.by{border-style:dashed;border-color:rgba(255,255,255,.4);background:none}
+.gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:30px}
+table{border-collapse:collapse;width:100%}th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--line)}th{font-weight:400;font-size:14px;color:var(--mut)}th:first-child,td:first-child{text-align:start}td:last-child{font:800 18px var(--d);color:var(--ball)}
+tr.up td:first-child{box-shadow:inset 4px 0 var(--sky)}[dir=rtl] tr.up td:first-child{box-shadow:inset -4px 0 var(--sky)}td:first-child{padding-inline-start:12px;font-weight:600}tr.me{color:var(--sky)}
+.ch{text-align:center;padding:34px 16px;background:var(--ball);color:var(--ink);margin-top:20px}.ch b{display:block;font:800 clamp(34px,8vw,68px)/1.7 var(--d)}.ch p{font-weight:600}
+.no{color:var(--mut);max-width:40em}
+.ru{background:var(--maroon);padding-block:56px}.ru .in{display:grid;gap:40px}@media(min-width:860px){.ru .in{grid-template-columns:1fr 1.1fr;gap:70px}}
+.ru ul{list-style:none;padding:0;margin-top:18px}.ru li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.va li{display:grid;grid-template-columns:52px 1fr;align-items:center}.va i{font:800 34px/1 var(--d);color:var(--sand)}.va b{font-family:var(--d)}
+footer{padding:28px 16px 44px;text-align:center;color:var(--mut);font-size:14.5px}footer a{color:inherit;display:inline-block;padding:12px}
+
+.dw{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at 50% 20%,#5c1431,#1f0611 65%);display:flex;flex-direction:column;padding:16px;overflow:hidden}
+.dw .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.dw h2{font-size:clamp(20px,3.4vw,34px)}
+.sg{position:relative;height:clamp(190px,32vh,330px);flex:none}
+.sg::after{content:"";position:absolute;bottom:26px;left:50%;width:min(560px,90%);height:4px;margin-left:calc(min(560px,90%)/-2);background:#fff}
+.sg .o{position:absolute;left:50%;bottom:30px;width:74px;height:74px;margin-left:-37px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffe0c4,#ff8a3a 52%,#c9530e)}
+.sg .o.go{animation:drop var(--t) both}@keyframes drop{0%{transform:translateY(-340px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}34%{transform:translateY(0) scale(1.12,.86);animation-timing-function:cubic-bezier(.1,.5,.5,1)}52%{transform:translateY(-90px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}68%{transform:translateY(0) scale(1.05,.94);opacity:1}76%,100%{transform:translateY(-60px) scale(3.2);opacity:0}}
+.sg .n{position:absolute;inset-inline:0;bottom:56px;text-align:center;font:800 clamp(30px,7vw,76px)/1.2 var(--d)}.sg .n small{display:block;font:600 clamp(15px,2vw,20px) var(--b);color:var(--sand)}
+.sg .n.go{animation:nm var(--t) both}@keyframes nm{0%,66%{opacity:0;transform:scale(.4)}80%,100%{opacity:1;transform:none}}
+.bd{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;align-content:start;align-items:start;padding-top:8px}
+.bd>div{border:2px solid rgba(255,255,255,.55);background:rgba(129,33,70,.55)}.bd>div>p{padding:3px 10px;font-size:14px;color:var(--sand);background:rgba(0,0,0,.25)}
+.bd span{display:block;min-height:34px;padding:4px 10px;border-top:1px solid rgba(255,255,255,.18)}.bd span.in2{background:var(--table);font-weight:700;animation:inn .5s both}@keyframes inn{from{background:var(--ball)}}
+@media(min-width:1200px){.bd{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;font-size:22px}.bd>div>p{font-size:18px}.bd span{min-height:46px}}
+</style></head>
+<body>
+<header class="hero"><canvas id="cv" aria-hidden="true"></canvas><div class="in">
+ <div class="top"><img src="../lib/logo-light.png" alt="أكاديمية نهضة العالمية" width="132" height="96"><button class="lang" id="lang" type="button"></button></div>
+ <h1 id="h1">دوري نهضة لتنس الطاولة</h1>
+ <div class="low"><a class="btn" id="cta" href="#league"></a><p class="say" id="say" aria-live="polite"></p></div>
+</div></header>
+<section class="reg" id="register" hidden><div class="in"><div><h2 id="rh"></h2><p class="lead" id="rl"></p></div><div id="flow"></div></div></section>
+<main class="lg" id="league"><div class="in"><div class="bar"><h2 id="lh"></h2><div class="seg" id="seg" role="group"></div></div><div id="out"><p class="no" id="load">جارٍ تحميل الدوري…</p></div></div></main>
+<section class="ru"><div class="in"><div><h2 id="uh"></h2><ul id="ul"></ul></div><div class="va"><h2 id="vh"></h2><ul id="vl"></ul></div></div></section>
+<footer><span id="ft"></span><br><a href="admin/" id="ad"></a></footer>
+<div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwh" hidden><div class="hd"><h2 id="dwh"></h2><button class="btn line sm" id="dwx" type="button"></button></div><div class="sg"><div class="o" id="o"></div><div class="n" id="n"></div></div><div class="bd" id="bd"></div></div>
+
+<script src="engine.js?v=1"></script><script src="common.js?v=1"></script>
+<script>
+var S = null, DIV = null, ME = [], REG = { g: null, sid: null, busy: false, err: '', ok: null, q: '' }, ROST = {}, SIG = '';
+try { ME = JSON.parse(localStorage.getItem('tt_me') || '[]'); DIV = localStorage.getItem('tt_div'); } catch (e) {}
+function keep() { try { localStorage.setItem('tt_me', JSON.stringify(ME)); if (DIV) localStorage.setItem('tt_div', DIV); } catch (e) {} }
+function mine(id) { return id != null && ME.some(function (m) { return m.id === id; }); }
+
+function statics() {
+  document.documentElement.lang = EN ? 'en' : 'ar'; document.documentElement.dir = EN ? 'ltr' : 'rtl';
+  document.title = $('h1').textContent = L('دوري نهضة لتنس الطاولة', 'Nahda Table Tennis League'); $('lang').textContent = EN ? 'العربية' : 'English';
+  $('rh').textContent = L('سجّل اسمك', 'Sign up'); $('rl').textContent = L('اختر صفك ثم اسمك من القائمة، وتدخل القرعة مباشرة. لا تحتاج إلى حساب ولا كلمة مرور.', 'Choose your year, then your name from the list, and you go straight into the draw. No account or password needed.');
+  $('ft').textContent = L('أكاديمية نهضة العالمية', 'Nahda International Academy'); $('ad').textContent = L('إدارة الدوري', 'League admin'); $('seg').setAttribute('aria-label', L('الفئة', 'Division'));
+  $('uh').textContent = L('كيف نلعب؟', 'How we play');
+  $('ul').innerHTML = [L('الشوط من 11 نقطة، بفارق نقطتين. عند 10-10 يستمر اللعب حتى يتقدم لاعب بنقطتين.', 'A game is played to 11 points and won by 2. At 10-10, play goes on until a player leads by 2.'), L('الفائز من يسبق إلى شوطين من 3، وفي النهائي إلى 3 أشواط من 5.', 'First to 2 games out of 3 wins. In the final, first to 3 out of 5.'), L('يتبدل الإرسال كل نقطتين، وعند 10-10 يتبدل كل نقطة.', 'Serve changes every 2 points, and every point from 10-10.'), L('ارمِ الكرة من كف مفتوحة 16 سم على الأقل، لترتد في جهتك ثم في جهة خصمك.', 'Toss the ball at least 16 cm from an open palm. It bounces on your side, then on your opponent’s.'), L('إذا لمس الإرسال الشبكة ودخل صحيحاً يُعاد.', 'A serve that touches the net and lands correctly is replayed.')].map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  $('vh').textContent = L('قيمنا على الطاولة', 'Our values at the table');
+  $('vl').innerHTML = [['P', L('الشغف', 'Passion'), L('العب كل نقطة كأنها نقطة الفوز.', 'Play every point like match point.')], ['R', L('المسؤولية', 'Responsibility'), L('احضر في موعدك واعتنِ بالمضارب والكرات.', 'Be on time and look after the bats and balls.')], ['I', L('النزاهة', 'Integrity'), L('إن لمست الكرة طرف الطاولة فقلها، ولو كانت ضدك.', 'If the ball clipped the edge, say so, even against yourself.')], ['M', L('الاحترام المتبادل', 'Mutual Respect'), L('صافح خصمك قبل المباراة وبعدها.', 'Shake hands before and after the match.')], ['E', L('التميّز', 'Excellence'), L('كن أفضل من نفسك بالأمس.', 'Be better than you were yesterday.')]].map(function (v) { return '<li><i lang="en">' + v[0] + '</i><span><b>' + v[1] + '</b><br>' + v[2] + '</span></li>'; }).join('');
+  $('dwx').textContent = L('إغلاق', 'Close');
+}
+
+/* التسجيل */
+function divOf(g) { return S.settings.merge ? 'ALL' : g === 'Y7' || g === 'Y8' ? 'A' : 'B'; }
+function flow() {
+  if (!S) return; var f = $('flow'), h = '', nm;
+  if (REG.ok) { var p = S.players.find(function (x) { return x.id === REG.ok; }); if (!p) { REG.ok = null; return flow(); }
+    f.innerHTML = '<div class="okk"><i></i>' + L('أنت في الدوري يا', 'You’re in,') + '<b>' + esc(TT.short(p, EN)) + '</b><p>' + L('سُجّلت في فئة ', 'Registered in ') + '<bdi>' + TT.DIVS[divOf(p.g)].en + '</bdi>. ' + L('تابع هذه الصفحة لمعرفة خصمك بعد القرعة.', 'Check this page after the draw to see your opponent.') + '</p><p><button class="txt" id="again" type="button">' + L('تسجيل لاعب آخر', 'Sign up another player') + '</button> &nbsp; <button class="txt" id="undo" type="button">' + L('إلغاء تسجيلي', 'Withdraw') + '</button></p><p id="ue"></p></div>';
+    $('again').onclick = function () { REG = { g: null, sid: null, q: '', err: '' }; flow(); };
+    $('undo').onclick = function () { var m = ME.find(function (x) { return x.id === p.id; }); this.disabled = true; rpc('tt_cancel', { p_id: p.id, p_code: m ? m.code : '' }).then(function (r) { if (r.ok) { ME = ME.filter(function (x) { return x.id !== p.id; }); keep(); REG = { g: null, sid: null, q: '', err: '' }; load(); flow(); } else { $('ue').textContent = L('لا يمكن الإلغاء بعد القرعة. راجع وكيل المدرسة.', 'You can’t withdraw after the draw. Please see the vice principal.'); } }).catch(function () { $('undo').disabled = false; $('ue').textContent = L('تعذّر الاتصال. حاول مرة أخرى.', 'No connection. Try again.'); }); };
+    return; }
+  if (REG.sid != null) { nm = ROST[REG.g].find(function (r) { return r.id === REG.sid; });
+    f.innerHTML = '<div class="sure">' + L('هل أنت', 'Are you') + '<b>' + esc(EN ? nm.en : nm.ar) + (EN ? '?' : '؟') + '</b><bdi>' + REG.g + '</bdi><div class="r"><button class="btn" id="yes" type="button"' + (REG.busy ? ' disabled' : '') + '>' + (REG.busy ? L('جارٍ التسجيل…', 'Signing up…') : L('نعم، سجّلني', 'Yes, sign me up')) + '</button><button class="btn line" id="back" type="button">' + L('رجوع', 'Back') + '</button></div>' + (REG.err ? '<p class="err" role="alert">' + REG.err + '</p>' : '') + '</div>';
+    $('back').onclick = function () { REG.sid = null; REG.err = ''; flow(); }; $('yes').onclick = signup; return; }
+  h = '<p class="q">' + L('في أي صف أنت؟', 'Which year are you in?') + '</p><div class="gr">' + TT.DIVS.ALL.g.map(function (g) { return '<button type="button" data-g="' + g + '" aria-pressed="' + (REG.g === g) + '"' + '>' + g + '</button>'; }).join('') + '</div>';
+  if (REG.g) { h += '<p class="q" style="margin-top:24px">' + L('اختر اسمك', 'Find your name') + '</p>';
+    if (S.divs[divOf(REG.g)]) h += '<p>' + L('أُجريت قرعة هذه الفئة وأُغلق التسجيل فيها.', 'The draw for this division is done and sign-up is closed.') + '</p>';
+    else if (ROST[REG.g] === 'x') h += '<p class="err">' + L('تعذّر تحميل الأسماء. اضغط صفك مرة أخرى.', 'Couldn’t load the names. Tap your year again.') + '</p>';
+    else if (!ROST[REG.g]) h += '<p>' + L('جارٍ تحميل الأسماء…', 'Loading names…') + '</p>';
+    else h += (ROST[REG.g].length > 8 ? '<input class="find" id="find" type="search" autocomplete="off" placeholder="' + L('ابحث عن اسمك', 'Search for your name') + '" aria-label="' + L('ابحث عن اسمك', 'Search for your name') + '">' : '') + '<div class="nl" id="nl"></div><p style="margin-top:12px">' + L('لم تجد اسمك؟ راجع وكيل المدرسة ليضيفك.', 'Not on the list? See the vice principal and he’ll add you.') + '</p>'; }
+  f.innerHTML = h;
+  f.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { REG.g = b.dataset.g; REG.q = ''; var g = REG.g; if (!ROST[g] || ROST[g] === 'x') { ROST[g] = null; rpc('ald_roster', { p_grade: g }).then(function (r) { ROST[g] = r; }).catch(function () { ROST[g] = 'x'; }).then(function () { if (REG.g === g && REG.sid == null && !REG.ok) flow(); }); } flow(); var n = f.querySelector('[data-g="' + g + '"]'); if (n) n.focus({ preventScroll: true }); }; });
+  if ($('find')) { $('find').value = REG.q; $('find').oninput = function () { REG.q = this.value; list(); }; } list();
+}
+function norm(s) { return String(s).toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
+function list() { var n = $('nl'); if (!n) return; var taken = {}; S.players.forEach(function (p) { taken[p.sid] = 1; });
+  var r = ROST[REG.g].filter(function (x) { return norm(x.ar + ' ' + x.en).indexOf(norm(REG.q)) >= 0; }); if (EN) r = r.slice().sort(function (a, b) { return a.en.localeCompare(b.en); });
+  n.innerHTML = r.map(function (x) { return '<button type="button" data-s="' + x.id + '"' + (taken[x.id] ? ' disabled' : '') + '><span>' + esc(EN ? x.en : x.ar) + '</span>' + (taken[x.id] ? '<small>' + L('مسجّل', 'Signed up') + '</small>' : '') + '</button>'; }).join('') || '<p style="padding:14px 4px">' + L('لا يوجد اسم مطابق في هذا الصف.', 'No matching name in this year.') + '</p>';
+  n.querySelectorAll('[data-s]').forEach(function (b) { b.onclick = function () { REG.sid = +b.dataset.s; REG.err = ''; flow(); $('yes').focus(); }; }); }
+function signup() { REG.busy = true; REG.err = ''; flow(); var sid = REG.sid;
+  rpc('tt_register', { p_sid: sid }).then(function (r) { REG.busy = false;
+    if (r.ok) { ME.push({ id: r.id, code: r.code }); DIV = divOf(REG.g); keep(); if (window.TTScene) TTScene.smash(); return load().then(function () { REG.ok = r.id; REG.sid = null; flow(); }); }
+    REG.err = { dup: L('هذا الاسم مسجّل من قبل.', 'This name is already signed up.'), closed: L('أُغلق التسجيل في هذه الفئة.', 'Sign-up for this division is closed.'), busy: L('التسجيل مزدحم الآن. حاول بعد دقيقة.', 'Sign-up is busy. Try again in a minute.') }[r.why] || L('لم يُقبل التسجيل. راجع وكيل المدرسة.', 'Sign-up wasn’t accepted. See the vice principal.'); flow(); load(); })
+    .catch(function () { REG.busy = false; REG.err = L('تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى.', 'No connection. Check your internet and try again.'); flow(); }); }
+
+/* عرض الدوري */
+function half(m, k, N, b) { var id = m[k], f = k === 'a' ? m.fa : m.fb, c = id == null ? 'tbd' : m.w == null ? '' : m.w === id ? 'win' : 'lose';
+  return '<div class="hf ' + c + (mine(id) ? ' me' : '') + '"><b>' + esc(id == null ? fromName(f, b) : N[id] || '—') + '</b>' + (m.s.length || m.w != null ? '<span class="sc num">' + (m.wo ? (m.w === id ? L('فوز', 'Win') : '—') : m.sc[k === 'a' ? 0 : 1]) + '</span>' : '') + '</div>'; }
+/* رقم كل لاعب في جهته: اللاعب الأول يميناً بالعربية ويساراً بالإنجليزية */
+function setTxt(q) { return '<bdi dir="ltr">' + (EN ? q[0] + '-' + q[1] : q[1] + '-' + q[0]) + '</bdi>'; }
+function rows(ms, N, b, res) { var last = null; return '<ul class="rw">' + ms.map(function (m) { var hd = !res && m.date !== last ? '<li class="dt">' + (m.date ? day(m.date) : L('لم يُحدد الموعد', 'Date to be set')) + '</li>' : ''; last = m.date;
+  function n(k) { return '<b class="' + (m.w == null ? '' : m.w === m[k] ? 'w' : 'l') + (mine(m[k]) ? ' me' : '') + '">' + esc(N[m[k]]) + '</b>'; }
+  return hd + '<li>' + n('a') + '<span class="num">' + (m.wo ? L('انسحاب', 'W/O') : m.s.length ? setTxt(m.sc) : L('ضد', 'v')) + '</span>' + n('b') + '<small>' + matchName(m) + L('، المباراة ', ', match ') + m.no + (m.s.length ? L('. الأشواط ', '. Games ') + m.s.map(setTxt).join(L('، ', ', ')) : '') + '</small></li>'; }).join('') + '</ul>'; }
+function card(m, N, b) { var st = m.wo ? L('انسحاب', 'Walkover') : m.s.length ? m.s.map(function (q) { return setTxt(q); }).join(L('، ', ', ')) : m.date ? day(m.date) : L('لم يُحدد الموعد', 'Date to be set');
+  return '<article><div class="tb">' + half(m, 'a', N, b) + half(m, 'b', N, b) + '</div><div class="mt"><span><b>' + matchName(m) + '</b>' + L('، المباراة ', ', match ') + m.no + '</span><span>' + (m.w == null && m.s.length ? '<span class="live">' + L('تُلعب الآن', 'In play') + '</span> ' : '') + st + '</span></div></article>'; }
+function mini(m, N, b) { function row(k) { var id = m[k]; if (m.bye && id == null) return '<div class="t"><span>' + L('تأهل مباشرة', 'Straight through') + '</span></div>'; return '<div class="' + (id == null ? 't' : m.w == null || m.bye ? '' : m.w === id ? 'w' : 'l') + (mine(id) ? ' me' : '') + '"><span>' + esc(id == null ? fromName(k === 'a' ? m.fa : m.fb, b) : N[id] || '—') + '</span><span class="num">' + (m.bye || (!m.s.length && !m.wo) ? '' : m.wo ? (m.w === id ? '✓' : '') : m.sc[k === 'a' ? 0 : 1]) + '</span></div>'; }
+  return '<div class="mi' + (m.bye ? ' by' : '') + '">' + (m.bye ? '' : '<small>' + L('مباراة ', 'Match ') + m.no + '</small>') + row('a') + row('b') + '</div>'; }
+function render() {
+  var ks = TT.divKeys(S); if (ks.indexOf(DIV) < 0) DIV = ks[0];
+  var open = regOpen(S), any = ks.some(function (k) { return S.divs[k]; }), can = open && ks.some(function (k) { return !S.divs[k]; }), N = TT.names(S.players, EN), st = S.settings;
+  $('register').hidden = !can && !REG.ok; $('cta').textContent = can ? L('سجّل اسمك', 'Sign up') : any ? L('شاهد المباريات', 'See the matches') : L('شاهد اللاعبين', 'See the players'); $('cta').href = can ? '#register' : '#league';
+  $('say').innerHTML = can ? L('المسجّلون حتى الآن ', 'Signed up so far: ') + '<b class="num">' + S.players.length + '</b><br>' + L('يغلق التسجيل ', 'Sign-up closes ') + dayTime(st.close_at) : any ? '' : L('أُغلق التسجيل. ينطلق الدوري ', 'Sign-up is closed. The league starts ') + day(st.start);
+  $('lh').textContent = L('الدوري', 'The league');
+  $('seg').hidden = ks.length < 2; $('seg').innerHTML = ks.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === DIV) + '"><bdi>' + TT.DIVS[k].en + '</bdi></button>'; }).join('');
+  $('seg').querySelectorAll('button').forEach(function (b) { b.onclick = function () { DIV = b.dataset.k; keep(); render(); }; });
+  var d = S.divs[DIV], P = TT.inDiv(S.players, DIV), h = '', note = L(st.note_ar, st.note_en) || st.note_ar || st.note_en;
+  if (note) h += '<p style="margin-top:14px;white-space:pre-line">' + esc(note) + '</p>';
+  if (d) { var b = TT.build(d), t = today();
+    if (b.champion != null) h += '<div class="ch"><p>' + L('بطل الدوري', 'League champion') + '</p><b>' + esc(N[b.champion]) + '</b><p>' + L('المركز الثاني: ', 'Runner-up: ') + esc(N[b.second]) + (b.third != null ? '<br>' + L('المركز الثالث: ', 'Third place: ') + esc(N[b.third]) : '') + '</p></div>';
+    P.filter(function (p) { return mine(p.id); }).forEach(function (p) { var m = b.all.find(function (m) { return m.w == null && (m.a === p.id || m.b === p.id); }); if (!m) return; var o = m.a === p.id ? 'b' : 'a';
+      h += '<div class="mine"><b>' + esc(N[p.id]) + L('، مباراتك القادمة ضد ', ', your next match is against ') + esc(m[o] != null ? N[m[o]] : fromName(o === 'a' ? m.fa : m.fb, b)) + '</b><span>' + matchName(m) + (m.date ? L('، ', ', ') + day(m.date) : '') + '</span></div>'; });
+    var left = b.all.filter(function (m) { return m.w == null; }), nd = left.filter(function (m) { return m.date >= t; }).map(function (m) { return m.date; }).sort()[0], td = b.all.some(function (m) { return m.date === t; }) ? t : nd;
+    var up = td ? b.all.filter(function (m) { return m.date === td && (td === t || m.w == null); }) : left.slice(0, 4);
+    if (up.length) h += '<section><h3>' + (td === t ? L('مباريات اليوم', 'Today’s matches') : L('المباريات القادمة', 'Next matches')) + '</h3><div class="ms">' + up.map(function (m) { return card(m, N, b); }).join('') + '</div></section>';
+    if (b.groups.length) h += '<section><h3>' + L('المجموعات', 'Groups') + '</h3><div class="gs">' + b.groups.map(function (g) { return '<table><thead><tr><th>' + (b.groups.length > 1 ? L('المجموعة ' + GN[0][g.i], 'Group ' + GN[1][g.i]) : L('الترتيب', 'Table')) + '</th><th>' + L('لعب', 'P') + '</th><th>' + L('فاز', 'W') + '</th><th>' + L('الأشواط', 'Games') + '</th><th>' + L('نقاط', 'Pts') + '</th></tr></thead><tbody>' + g.table.map(function (r, i) { return '<tr class="' + (i < 2 ? 'up' : '') + (mine(r.id) ? ' me' : '') + '"><td>' + esc(N[r.id]) + '</td><td>' + r.p + '</td><td>' + r.w + '</td><td><bdi>' + r.gf + '-' + r.ga + '</bdi></td><td>' + r.pts + '</td></tr>'; }).join('') + '</tbody></table>'; }).join('') + '</div><p class="no" style="margin-top:14px">' + (b.groups.length > 1 ? L('يتأهل الأول والثاني من كل مجموعة. الفوز نقطتان، والخسارة نقطة، والانسحاب صفر.', 'The top two in each group go through. A win is 2 points, a loss 1, a walkover 0.') : L('يلعب الأول والثاني المباراة النهائية. الفوز نقطتان، والخسارة نقطة، والانسحاب صفر.', 'The top two play the final. A win is 2 points, a loss 1, a walkover 0.')) + '</p></section>';
+    h += '<section><h3>' + L('طريق الكأس', 'Road to the cup') + '</h3><div class="br" tabindex="0" role="region" aria-label="' + L('طريق الكأس', 'Road to the cup') + '">' + b.rounds.map(function (r) { return '<div class="co"><h4>' + roundName(r.size) + '</h4><div class="st">' + r.ms.map(function (m) { return mini(m, N, b); }).join('') + '</div></div>'; }).join('') + (b.thirdM ? '<div class="co"><h4>' + L('المركز الثالث', 'Third place') + '</h4><div class="st">' + mini(b.thirdM, N, b) + '</div></div>' : '') + '</div></section>';
+    var rest = b.all.filter(function (m) { return up.indexOf(m) < 0 && m.ready; }).sort(function (x, y) { return (x.w == null) - (y.w == null) || (x.w == null ? (x.date || '') < (y.date || '') ? -1 : 1 : y.no - x.no); });
+    var dn = rest.filter(function (m) { return m.w != null || m.s.length; }), so = rest.filter(function (m) { return m.w == null && !m.s.length; });
+    if (dn.length) h += '<section><h3>' + L('النتائج', 'Results') + '</h3>' + rows(dn, N, b, 1) + '</section>';
+    if (so.length) h += '<section><h3>' + L('بقية المباريات', 'Later matches') + '</h3>' + rows(so, N, b, 0) + '</section>';
+    h += '<p style="margin-top:34px"><button class="btn line" id="rep" type="button">' + L('أعد مشاهدة القرعة', 'Watch the draw again') + '</button></p>';
+  } else h += '<section style="margin-top:22px"><p class="no">' + (P.length ? L('هؤلاء هم اللاعبون حتى الآن. تُسحب القرعة عشوائياً بعد إغلاق التسجيل، وتظهر المباريات هنا.', 'These are the players so far. The random draw takes place after sign-up closes, and the matches appear here.') : can ? L('لم يسجّل أحد في هذه الفئة بعد. كن أول لاعب.', 'No one has signed up in this division yet. Be the first.') : L('لا يوجد لاعبون في هذه الفئة.', 'There are no players in this division.')) + '</p></section>';
+  if (P.length) h += '<section><h3>' + L('اللاعبون', 'Players') + ' <bdi>(' + P.length + ')</bdi></h3><ul class="pl">' + P.map(function (p) { return '<li class="' + (mine(p.id) ? 'me' : '') + '"><span>' + esc(N[p.id]) + '</span><small>' + esc(p.g) + '</small></li>'; }).join('') + '</ul></section>';
+  var br = document.querySelector('.br'), sx = br ? br.scrollLeft : 0; $('out').innerHTML = h; if (sx && document.querySelector('.br')) document.querySelector('.br').scrollLeft = sx;
+  if ($('rep')) $('rep').onclick = function () { show(DIV); };
+}
+
+/* حفل القرعة: كل كرة تنزل على الطاولة فتكشف اسماً */
+var DT = [], DF = null;
+function show(k) { var d = S && S.divs[k]; if (!d) return; var N = TT.names(S.players, EN), q = [], cells = '', still = matchMedia('(prefers-reduced-motion:reduce)').matches; DF = document.activeElement;
+  $('dwh').textContent = L('قرعة ', 'The draw: ') + TT.DIVS[k].en;
+  if (d.fmt === 'groups') d.groups.forEach(function (g, i) { cells += '<div><p>' + L('المجموعة ' + GN[0][i], 'Group ' + GN[1][i]) + '</p>' + g.map(function (x, j) { q.push([j, i, x, L('المجموعة ' + GN[0][i], 'Group ' + GN[1][i])]); return '<span data-x="' + x + '"></span>'; }).join('') + '</div>'; }), q.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  else { var no = 0, by = ''; for (var i = 0; i < d.slots.length; i += 2) { var a = d.slots[i], b = d.slots[i + 1]; if (a != null && b != null) { no++; var t = L('المباراة ', 'Match ') + no; cells += '<div><p>' + t + '</p><span data-x="' + a + '"></span><span data-x="' + b + '"></span></div>'; q.push([0, no, a, t], [0, no, b, t]); } else { by += '<span data-x="' + (a != null ? a : b) + '"></span>'; q.push([1, 0, a != null ? a : b, L('يتأهل مباشرة إلى الدور التالي', 'Straight through to the next round')]); } } q.sort(function (x, y) { return x[0] - y[0]; }); if (by) cells += '<div><p>' + L('يتأهلون مباشرة', 'Straight through') + '</p>' + by + '</div>'; }
+  $('bd').innerHTML = cells; $('n').innerHTML = ''; $('dw').hidden = false; document.body.style.overflow = 'hidden'; if (window.TTScene) TTScene.hold = true; $('dwx').focus();
+  function put(e) { var c = $('bd').querySelector('[data-x="' + e[2] + '"]'); c.textContent = N[e[2]]; c.className = 'in2'; c.scrollIntoView({ block: 'nearest' }); }
+  function end() { $('o').className = 'o'; $('n').className = 'n'; $('n').innerHTML = '<small>' + L('اكتملت القرعة', 'The draw is complete') + '</small>' + L('بالتوفيق للجميع', 'Good luck to all'); }
+  if (still) { q.forEach(put); return end(); }
+  var ms = Math.max(900, Math.min(2300, 60000 / q.length)), o = $('o'), n = $('n'); $('dw').style.setProperty('--t', ms + 'ms');
+  (function go(i) { if ($('dw').hidden) return; if (i === q.length) { DT.push(setTimeout(end, 700)); return; } n.innerHTML = '<small>' + q[i][3] + '</small>' + esc(N[q[i][2]]); o.className = 'o'; n.className = 'n'; void o.offsetWidth; o.className = 'o go'; n.className = 'n go'; DT.push(setTimeout(function () { put(q[i]); }, ms * .82), setTimeout(function () { go(i + 1); }, ms * 1.12)); })(0);
+}
+function shut() { DT.forEach(clearTimeout); DT = []; $('dw').hidden = true; document.body.style.overflow = ''; if (window.TTScene) TTScene.hold = false; if (/^#draw/.test(location.hash)) history.replaceState(null, '', location.pathname); if (DF && DF.focus) DF.focus(); }
+$('dwx').onclick = shut; addEventListener('keydown', function (e) { if ($('dw').hidden) return; if (e.key === 'Escape') shut(); if (e.key === 'Tab') { e.preventDefault(); $('dwx').focus(); } });
+function hash() { var m = /^#draw-(a|b|all)$/.exec(location.hash); if (m && S) { DIV = m[1].toUpperCase(); render(); show(DIV); } }
+addEventListener('hashchange', hash);
+
+function load() { return rpc('tt_public').then(function (r) { SKEW = Date.parse(r.now) - Date.now(); var old = S, sg = JSON.stringify([r.rev, r.players, regOpen(r), today()]); S = r; if (sg !== SIG) { SIG = sg; render(); if (!old) { flow(); } else if (REG.sid == null && !REG.ok) { if ($('nl') && !r.divs[divOf(REG.g)]) list(); else if (document.activeElement !== $('find')) flow(); } } return r; })
+  .catch(function (e) { if (!S) { $('out').innerHTML = '<p class="no" role="alert">' + L('تعذّر تحميل الدوري. ', 'Couldn’t load the league. ') + '</p><p><button class="btn sm" type="button" id="re">' + L('إعادة المحاولة', 'Try again') + '</button></p>'; $('re').onclick = load; } }); }
+$('lang').onclick = function () { EN = 1 - EN; try { localStorage.setItem('nv_lang', EN ? 'en' : 'ar'); } catch (e) {} statics(); if (S) { render(); flow(); } };
+statics(); load().then(function () { hash(); if (/^#(register|league)$/.test(location.hash)) { var e = document.querySelector(location.hash); if (e) e.scrollIntoView(); } });
+setInterval(function () { if (!document.hidden) load(); }, 20000); document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+</script>
+<script src="../lib/three-0.159.0.min.js" defer></script><script src="scene.js?v=1" defer></script>
+<script>addEventListener('DOMContentLoaded', function () { try { if (TTScene.start($('cv'))) $('cv').classList.add('on'); } catch (e) { console.warn(e); } });</script>
+</body></html>
