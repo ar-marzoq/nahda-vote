@@ -18,16 +18,16 @@ input[type=checkbox],input[type=radio]{width:21px;height:21px;accent-color:var(-
 @media(max-width:620px){header h1{flex:1 1 calc(100% - 110px);font-size:20px}}
 </style></head><body>
 <header><div class="in"><img src="../../lib/logo-light.png" alt="أكاديمية نهضة العالمية"><h1>إدارة دوري تنس الطاولة</h1><a class="btn line sm" href="../">صفحة الدوري</a><button class="btn line sm" id="out" type="button" hidden>خروج</button></div></header>
-<form class="lo in" id="lo" hidden><h2>دخول</h2><p>كلمة المرور نفسها المستخدمة في لوحات النتائج.</p><label class="f" for="pin">كلمة المرور<input id="pin" type="password" autocomplete="current-password" required></label><button class="btn">دخول</button><p class="bad" id="le" role="alert"></p></form>
+<form class="lo in" id="lo" hidden><h2>دخول</h2><p>كلمة المرور الخاصة بدوري تنس الطاولة.</p><label class="f" for="pin">كلمة المرور<input id="pin" type="password" dir="ltr" autocomplete="current-password" required></label><button class="btn">دخول</button><p class="bad" id="le" role="alert"></p></form>
 <main class="in" id="app"></main><div id="msg" role="status"></div>
 <script src="../engine.js?v=1"></script><script src="../common.js?v=1"></script>
 <script>
 EN = 0; var S = null, TOK = '', K = null, OPEN = null, ROST = {}, SURE = null, MT, F = { fmt: {}, per: 4, days: [0, 1, 2, 3], start: '', skip: '2026-12-30، 2026-12-31، 2027-01-06' };
-try { TOK = sessionStorage.getItem('nv_tok') || ''; } catch (e) {}
+try { TOK = sessionStorage.getItem('tt_tok') || ''; } catch (e) {}
 function say(t) { $('msg').textContent = t; clearTimeout(MT); MT = setTimeout(function () { $('msg').textContent = ''; }, 4500); }
-function login() { TOK = ''; try { sessionStorage.removeItem('nv_tok'); } catch (e) {} $('app').innerHTML = ''; $('lo').hidden = false; $('out').hidden = true; }
-$('lo').onsubmit = function (e) { e.preventDefault(); $('le').textContent = 'لحظة…'; rpc('ald_login', { p_pin: $('pin').value }).then(function (r) { if (!r.ok) { $('le').textContent = r.locked ? 'محاولات كثيرة. انتظر 10 دقائق ثم حاول.' : 'كلمة المرور غير صحيحة.'; return; } TOK = r.token; try { sessionStorage.setItem('nv_tok', TOK); } catch (e) {} $('pin').value = ''; $('le').textContent = ''; call('get'); }).catch(function () { $('le').textContent = 'تعذّر الاتصال. حاول مرة أخرى.'; }); };
-$('out').onclick = function () { rpc('ald_logout', { p_token: TOK }).catch(function () {}); login(); };
+function login() { TOK = ''; try { sessionStorage.removeItem('tt_tok'); } catch (e) {} $('app').innerHTML = ''; $('lo').hidden = false; $('out').hidden = true; }
+$('lo').onsubmit = function (e) { e.preventDefault(); $('le').textContent = 'لحظة…'; rpc('tt_login', { p_pin: $('pin').value.trim().replace(/[٠-٩]/g, function (c) { return c.charCodeAt(0) - 1632; }) }).then(function (r) { if (!r.ok) { $('le').textContent = r.locked ? 'محاولات كثيرة. انتظر 10 دقائق ثم حاول.' : 'كلمة المرور غير صحيحة.'; return; } TOK = r.token; try { sessionStorage.setItem('tt_tok', TOK); } catch (e) {} $('pin').value = ''; $('le').textContent = ''; call('get'); }).catch(function () { $('le').textContent = 'تعذّر الاتصال. حاول مرة أخرى.'; }); };
+$('out').onclick = function () { rpc('tt_logout', { p_token: TOK }).catch(function () {}); login(); };
 var WHY = { conflict: 'عُدّل الدوري من جهاز آخر. حُدّثت البيانات، فأعد ما كنت تفعله.', stale: 'تغيّرت قائمة اللاعبين أثناء القرعة. حُدّثت القائمة، فاسحب القرعة مرة أخرى.', dup: 'هذا اللاعب مسجّل من قبل.', drawn: 'أُجريت القرعة. ألغها أولاً، أو سجّل انسحاب اللاعب في مبارياته.', name: 'اكتب اسم اللاعب.', notfound: 'لم يُعثر على الطالب.', bad: 'لم تُقبل البيانات.' };
 var BUSY = false;
 function call(a, p, ok) { if (BUSY) return Promise.resolve(false); BUSY = true; return rpc('tt_admin', { p_token: TOK, p_action: a, p: p || {} }).then(function (r) { BUSY = false; if (r.expired) { login(); return false; } if (r.players) { S = r; SKEW = Date.parse(r.now) - Date.now(); } if (!r.ok) { say(WHY[r.why] || 'لم يُحفظ.'); if (r.players) draw(); return false; } $('lo').hidden = true; $('out').hidden = false; draw(); if (ok) say(ok); return true; }).catch(function () { BUSY = false; say('تعذّر الاتصال، ولم يُحفظ شيء. حاول مرة أخرى.'); if (!S) $('app').innerHTML = '<p style="margin-top:40px"><button class="btn" onclick="call(\'get\')">إعادة المحاولة</button></p>'; return false; }); }
